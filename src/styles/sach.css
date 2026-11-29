@@ -192,18 +192,7 @@ th { font-family: var(--chu-nhan); font-size: 0.78rem; font-weight: 600; letter-
 .tac-gia p { margin: 0; min-width: 0; }
 .tac-gia b { color: var(--muc); }
 
-/* Lật trang giữa hai trang thật (View Transitions giữa hai tài liệu): trang cũ gập sang trái như giấy,
-   câu hỏi ở nút cuối trang trước bay lên thành dòng câu hỏi đầu trang mới (cùng view-transition-name q-N). */
-@view-transition { navigation: auto; }
-@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
-@media (prefers-reduced-motion: no-preference) {
-  ::view-transition-old(trang) { animation: gap-di .6s cubic-bezier(.55,.05,.7,.3) both; transform-origin: left center; }
-  ::view-transition-new(trang) { animation: mo-ra .5s .25s cubic-bezier(.2,.7,.3,1) both; }
-  ::view-transition-group(*) { animation-duration: .65s; }
-  @keyframes gap-di { to { transform: perspective(1800px) rotateY(-70deg); opacity: 0; } }
-  @keyframes mo-ra { from { transform: translateX(40px); opacity: 0; } }
-}
-.khung-trang { view-transition-name: trang; }
+/* Chuyển trang bình thường, không hiệu ứng lật (Novian 29/11: hiệu ứng rối, gây khó chịu). */
 .so-trang { font-family: var(--chu-nhan); font-size: 0.8rem; color: var(--muc-nhat); margin-left: auto; align-self: center; }
 .nut-hoi { text-decoration: none; }
 .nhieu-cau-hoi { display: grid; gap: 0.6rem; }
