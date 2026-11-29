@@ -26,6 +26,7 @@ Câu hỏi đó thành tiêu đề trang mới (trang 15, cha mặc định là 
 | `CLAUDE.md` | Luật của cuốn sách + cách thêm một trang + luật kỹ thuật |
 | `docs/van-phong.md` | 19 điều câu chữ + bảng lỗi đã gặp. Soát mọi trang mới theo file này |
 | `docs/nghien-cuu/ghi-chu-noi-dung.md` | Bảng trang 1–9 (câu hỏi, ý chính, trò tương tác), dàn ý dự phòng cho các trang sau (Coase, Ostrom, Diamond–Dybvig, Friedman, Solow, Romer, Krugman…), nguồn nền |
+| `docs/nghien-cuu/2026-11-29-ban-do-pham-vi.md` | Bản đồ 14 trang so với 36 chương Mankiw (~1/3 nhập môn). Chỉ để tham khảo, không dùng để lấp chỗ trống |
 | `docs/nghien-cuu/2026-11-27-tro-tuong-tac.md` | Nghiên cứu kiểu trò tương tác hợp Novian (explorable explanations, trò mặc cả kiểu Vernon Smith) |
 | `docs/soat/` | Các lượt soát từ vựng đã làm |
 | `src/trang/*/meta.json` | Câu hỏi, cha, khái niệm của từng trang. Nguồn đầy đủ nằm trong `details` nguồn cuối mỗi `Trang.astro` |
@@ -66,6 +67,7 @@ Câu hỏi xuyên suốt "+100k / −100k sao không phải tổng bằng không
 
 ## 5. Gu của Novian (học được qua góp ý, giữ nguyên)
 
+- **Mục tiêu là thỏa mãn sự tò mò, không phải phủ hết giáo trình** (Novian 29/11). Phần trăm phủ được là chuyện vô tình. Không tự đẩy câu hỏi hay gợi ý chỉ để lấp ô trống trong bản đồ phạm vi.
 - "Mỗi lần lật trang là một lần wow": mỗi trang một ý ngắn + một thứ bấm được.
 - Trò chơi là **bấm chuột + điền tham số** (ô số −/+, chọn mẫu luật), KHÔNG bắt viết code (PR #10 → #11).
 - Mô phỏng phải nói rõ mỗi ô, mỗi điểm, mỗi đường biểu diễn cái gì. Không "phù phép", không có đường nào "từ hư vô" (PR #15, #22).
