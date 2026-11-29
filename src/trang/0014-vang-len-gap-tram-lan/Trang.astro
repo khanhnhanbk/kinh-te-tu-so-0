@@ -1,0 +1,156 @@
+---
+// Trang 14: Vàng lên gấp trăm lần. Câu hỏi, số dân, trang cha nằm ở meta.json cùng thư mục.
+import KN from '../../components/KN.astro';
+---
+
+  <p class="dan-nhap">Chưa đúng. Phép chia thì đúng: từ 35 lên khoảng 3.500 đô la là gấp chừng 100 lần. Nhưng cùng thời gian đó, giá chung của mọi thứ ở Mỹ chỉ tăng khoảng 8 lần. Phần 8 lần đó mới là lạm phát. Phần còn lại, gấp chừng 12 lần, là vàng đắt lên thật so với các thứ khác.</p>
+
+  <h2>Lạm phát đo bằng cả giỏ, không bằng một món</h2>
+  <p><KN id="lam-phat">Lạm phát</KN> là khi <em>hầu hết</em> mọi thứ cùng đắt lên, tức mỗi đồng tiền mua được ít hơn. Muốn đo nó thì không thể nhìn một món. Một món có thể đắt lên vì riêng nó: được mùa thì lúa rẻ, mất mùa thì lúa đắt, như trang 10.</p>
+  <p>Vì vậy các nước đo bằng một cái giỏ. Ở Mỹ, Cục Thống kê Lao động theo dõi giá của hàng trăm món một gia đình thường mua: đồ ăn, tiền nhà, xăng, quần áo, khám bệnh. Con số đó là <strong id="kn-chi-so-gia-tieu-dung">chỉ số giá tiêu dùng</strong> <em class="tn">(consumer price index, CPI)</em>. Năm 1971 chỉ số này là 40,5. Năm 2025 nó là khoảng 322. Chia ra thì giỏ hàng đắt lên khoảng 8 lần. Ở Việt Nam, Cục Thống kê cũng đo một giỏ như vậy, gọi là CPI.</p>
+  <p>Vậy mỗi đô la năm 2025 chỉ mua được chừng một phần tám số hàng của năm 1971. Đó là câu trả lời cho “lạm phát bao nhiêu lần”: khoảng 8 lần, không phải 100 lần.</p>
+
+  <h2>Mua vàng năm nào, bán năm nào?</h2>
+  <p>Giờ thử giữ vàng thay cho đô la. Chọn năm mua và năm bán. Ô kết quả cho biết số vàng đó lúc bán mua được nhiều hay ít giỏ hàng hơn lúc mua.</p>
+
+  <div class="thu" id="t14v">
+    <p class="nhan">Giữ vàng hay giữ đô la?</p>
+    <div class="hanh-dong" id="t14v-canh" role="group" aria-label="Cảnh mẫu">
+      <button type="button" class="chip" data-m="0" data-b="12" aria-pressed="true">1971 → 2025</button>
+      <button type="button" class="chip" data-m="2" data-b="6" aria-pressed="false">1980 → 2000</button>
+      <button type="button" class="chip" data-m="6" data-b="12" aria-pressed="false">2000 → 2025</button>
+    </div>
+    <div class="thanh">
+      <label for="t14v-mua"><span>Mua năm</span><output id="t14v-ra-mua">1971</output></label>
+      <input type="range" id="t14v-mua" min="0" max="12" step="1" value="0">
+    </div>
+    <div class="thanh">
+      <label for="t14v-ban"><span>Bán năm</span><output id="t14v-ra-ban">2025</output></label>
+      <input type="range" id="t14v-ban" min="0" max="12" step="1" value="12">
+    </div>
+    <svg class="bieu-do" id="t14v-bd" viewBox="0 0 600 220" role="img" aria-labelledby="t14v-bd-ten"><title id="t14v-bd-ten">Giá vàng và giá chung ở Mỹ từ 1971 đến 2025, tính theo số lần so với năm 1971</title></svg>
+    <p class="chu-giai"><span><i class="dau an"></i>Giá vàng (số lần so với 1971)</span><span><i class="dau chi"></i>Giá chung, CPI (số lần so với 1971)</span></p>
+    <div class="do" aria-live="polite" style="margin-top:0.75rem">
+      <div class="vang-chu"><b id="t14v-vang">×98</b><span>số đô la của vàng</span></div>
+      <div><b id="t14v-gio">×8</b><span>giá giỏ hàng</span></div>
+      <div><b id="t14v-thuc">×12,3</b><span>số giỏ vàng mua được</span></div>
+    </div>
+    <p class="ket-luan" id="t14v-ket" aria-live="polite"></p>
+  </div>
+  <p class="chu-nho">Số liệu: giá vàng là giá trung bình cả năm ở London, riêng năm 1971 lấy giá chính thức 35 đô la (giá ngoài chợ năm đó khoảng 41 đô la). CPI là chỉ số giá tiêu dùng trung bình cả năm của Mỹ. Số giỏ vàng mua được = (giá vàng lúc bán ÷ giá vàng lúc mua) ÷ (CPI lúc bán ÷ CPI lúc mua).</p>
+
+  <p>Bấm “1980 → 2000”: người mua vàng năm 1980 chờ 20 năm, số đô la còn chưa bằng một nửa, trong khi giỏ hàng đã đắt gấp đôi. Tính ra số vàng ấy chỉ còn mua được khoảng một phần năm số hàng lúc mua. Vàng có lúc giữ giá rất tốt, có lúc làm người giữ mất phần lớn của cải.</p>
+  <p>Con số đứng giữa hai thứ đó gọi là <strong id="kn-gia-thuc">giá thực</strong> <em class="tn">(real price)</em>: giá của một món tính bằng số giỏ hàng nó đổi được. Con số ghi bằng tiền thì gọi là giá danh nghĩa. Giá danh nghĩa của vàng lên khoảng 100 lần; giá thực chỉ lên khoảng 12 lần, và trên đường đi có lúc rớt gần bốn phần năm.</p>
+
+  <h2>Vì sao vàng lên nhanh hơn giỏ hàng</h2>
+  <ul class="gon">
+    <li><strong>35 đô la không phải giá chợ.</strong> Đó là giá Mỹ hứa giữ từ năm 1934. Từ 1934 đến 1971, giỏ hàng ở Mỹ đã đắt lên khoảng ba lần mà giá vàng chính thức đứng yên. Khi Mỹ thôi giữ lời hứa ở trang 13, giá vàng phải đuổi theo phần đã bị giữ lại suốt 37 năm.</li>
+    <li><strong>Vàng là thứ để cất, không phải thứ để dùng.</strong> Giá của nó đi theo nỗi lo của người cất. Thế giới bất ổn, lạm phát cao, người ta đổ vào vàng; lãi suất cao thì người ta bỏ vàng sang gửi lấy lãi, vì vàng không sinh lãi. Vì vậy vàng lên đỉnh năm 1980 rồi rớt dài khi Volcker đẩy lãi suất lên.</li>
+    <li><strong>Ngân hàng trung ương mua vào.</strong> Mấy năm gần đây, nhiều ngân hàng trung ương muốn bớt phụ thuộc vào đô la. Theo Hội đồng Vàng Thế giới, họ mua hơn 1.000 tấn vàng mỗi năm trong ba năm 2022–2024, mức cao nhất trong nhiều thập niên.</li>
+  </ul>
+  <p>Vậy câu đúng là: đô la mất giá khoảng 8 lần (lạm phát), và vàng đắt lên thật khoảng 12 lần so với hàng hóa. Nhân hai số đó lại thì ra khoảng 100 lần bạn thấy.</p>
+
+  <h2>Trả lời gọn</h2>
+  <ul class="gon">
+    <li>Vàng lên khoảng 100 lần tính bằng đô la, nhưng lạm phát ở Mỹ từ 1971 đến 2025 chỉ khoảng 8 lần.</li>
+    <li>Lạm phát đo bằng giá cả giỏ hàng (CPI), không đo bằng giá một món.</li>
+    <li>Phần chênh, khoảng 12 lần, là giá thực của vàng tăng: vì giá 35 đô la bị giữ cố định quá lâu, và vì người ta đổ vào vàng mỗi khi lo.</li>
+  </ul>
+
+  <div class="cau-hoi-lon">
+    <p class="nhan">Mảnh ghép thứ mười bốn cho câu hỏi ngây thơ</p>
+    <p>Giá vàng lên không làm thế giới có thêm thứ gì. Năm 2000 hay năm 2025 vẫn là chừng ấy vàng nằm trong kho, chỉ có con số ghi giá đổi đi. Người bán vàng năm 1980 và người mua vàng năm 1980 chia nhau phần chênh: một bên +, một bên −. Đây là chỗ gần với trò tổng bằng không nhất từ đầu sách đến giờ. So với cái thuyền ở trang 11: thuyền đóng xong thì đánh được cá thật, còn vàng đổi tay thì không đánh được con cá nào. Có lẽ câu hỏi của bạn đến từ những thứ giống vàng: giá lên xuống, người này được thì người kia mất, mà không ai làm ra thêm gì.</p>
+  </div>
+
+  <details class="gap">
+    <summary>Ghi nhớ và từ khóa</summary>
+    <ul class="gon">
+      <li>Lạm phát đo bằng giá của cả giỏ hàng (CPI), không bằng giá một món.</li>
+      <li>Từ 1971 đến 2025, CPI của Mỹ tăng khoảng 8 lần (40,5 lên khoảng 322); giá vàng tăng khoảng 100 lần.</li>
+      <li>Giá thực = giá danh nghĩa đã trừ phần mọi giá cùng tăng. Giá thực của vàng lên khoảng 12 lần nhưng có lúc rớt gần bốn phần năm (1980–2000).</li>
+      <li>Giá vàng lên không làm ra thêm hàng thật; người mua và người bán chia nhau phần chênh.</li>
+    </ul>
+    <div class="bang"><table>
+      <thead><tr><th>Tiếng Việt</th><th>Tiếng Anh</th><th>Nghĩa ngắn</th></tr></thead>
+      <tbody>
+        <tr><td>Chỉ số giá tiêu dùng</td><td>consumer price index, CPI</td><td>Giá của một giỏ hàng gia đình hay mua</td></tr>
+        <tr><td>Giá danh nghĩa</td><td>nominal price</td><td>Con số ghi bằng tiền</td></tr>
+        <tr><td>Giá thực</td><td>real price</td><td>Đổi được bao nhiêu giỏ hàng</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+  <details class="gap">
+    <summary>Tự kiểm tra (3 câu)</summary>
+    <p><strong>1.</strong> Giá một món tăng gấp đôi, còn giỏ hàng cũng tăng gấp đôi. Giá thực của món đó thay đổi thế nào?</p>
+    <details class="nho-mo"><summary>Đáp án</summary><p>Không đổi. Nó vẫn đổi được đúng chừng ấy giỏ hàng; chỉ có con số ghi bằng tiền lớn lên.</p></details>
+    <p style="margin-top:1rem"><strong>2.</strong> Vì sao không đo lạm phát bằng giá vàng?</p>
+    <details class="nho-mo"><summary>Đáp án</summary><p>Vì giá vàng lên xuống theo chuyện riêng của vàng: nỗi lo của người cất, lãi suất, ngân hàng trung ương mua bán. Lạm phát phải đo bằng nhiều món người ta thật sự mua để sống.</p></details>
+    <p style="margin-top:1rem"><strong>3.</strong> Mua vàng năm 1980 giá 615 đô la, bán năm 2000 giá 279 đô la, trong khi giỏ hàng đắt lên khoảng 2,1 lần. Sức mua của số vàng đó còn bao nhiêu phần?</p>
+    <details class="nho-mo"><summary>Đáp án</summary><p>Khoảng một phần năm. Số đô la còn 279 ÷ 615 ≈ 0,45; chia tiếp cho 2,1 thì còn khoảng 0,22.</p></details>
+  </details>
+  <details class="gap nguon">
+    <summary>Nguồn</summary>
+    <ol>
+      <li>U.S. Bureau of Labor Statistics, CPI-U trung bình năm (1934: 13,4; 1971: 40,5; 2025: khoảng 322). <a href="https://www.bls.gov/cpi/" target="_blank" rel="noopener">bls.gov</a>.</li>
+      <li>LBMA, giá vàng London trung bình năm; tổng hợp ở <a href="https://metalcharts.org/gold-price-history/2020s" target="_blank" rel="noopener">metalcharts.org</a> và <a href="https://www.statista.com/statistics/675890/average-prices-gold-worldwide" target="_blank" rel="noopener">Statista (World Bank)</a>.</li>
+      <li>World Gold Council, <em>Gold Demand Trends</em> các năm 2022–2024 (ngân hàng trung ương mua vàng). <a href="https://www.gold.org/goldhub/research/gold-demand-trends" target="_blank" rel="noopener">gold.org</a>.</li>
+      <li>Gold Reserve Act 1934 (giá vàng chính thức 35 đô la một ounce). Federal Reserve History, "Gold Reserve Act of 1934". <a href="https://www.federalreservehistory.org/essays/gold-reserve-act" target="_blank" rel="noopener">federalreservehistory.org</a>.</li>
+      <li>N. Gregory Mankiw, <em>Principles of Economics</em>, chương “Measuring the Cost of Living” (CPI, giá danh nghĩa và giá thực).</li>
+    </ol>
+  </details>
+
+<script is:inline>
+(function () {
+/* Trang 14: giá vàng (USD/ounce, TB năm) và CPI-U Mỹ (TB năm). 1971 lấy giá chính thức 35. */
+var NAM = [1971, 1975, 1980, 1985, 1990, 1995, 2000, 2005, 2010, 2015, 2020, 2024, 2025];
+var VANG = [35, 161, 615, 317, 384, 384, 279, 445, 1225, 1160, 1770, 2388, 3432];
+var CPI = [40.5, 53.8, 82.4, 107.6, 130.7, 152.4, 172.2, 195.3, 218.1, 237.0, 258.8, 313.7, 322.2];
+var NS = "http://www.w3.org/2000/svg";
+function o(id) { return document.getElementById(id); }
+function so(v, k) { return v.toLocaleString("vi-VN", { maximumFractionDigits: k == null ? 1 : k }); }
+var bd = o("t14v-bd");
+function ve() {
+  var m = +o("t14v-mua").value, b = +o("t14v-ban").value;
+  o("t14v-ra-mua").textContent = NAM[m]; o("t14v-ra-ban").textContent = NAM[b];
+  var xv = VANG[b] / VANG[m], xg = CPI[b] / CPI[m], xt = xv / xg;
+  o("t14v-vang").textContent = "×" + so(xv, xv < 10 ? 2 : 0);
+  o("t14v-gio").textContent = "×" + so(xg, 2);
+  o("t14v-thuc").textContent = "×" + so(xt, 2);
+  var ket;
+  if (m === b) ket = "<b>Mua và bán cùng năm.</b> Kéo năm bán ra xa hơn.";
+  else {
+    ket = "<b>Mua năm " + NAM[m] + " giá " + so(VANG[m], 0) + " đô la, bán năm " + NAM[b] + " giá " + so(VANG[b], 0) + " đô la.</b> Số đô la thành ×" + so(xv, 2) + (xv < 1 ? ", còn giỏ hàng lại đắt lên ×" : ", nhưng giỏ hàng cũng đắt lên ×") + so(xg, 2) + ". ";
+    if (xt >= 1.05) ket += "Số vàng đó mua được nhiều giỏ hàng hơn lúc mua: ×" + so(xt, 2) + ". Vàng thắng lạm phát.";
+    else if (xt <= 0.95) ket += "Số vàng đó chỉ còn mua được " + so(xt * 100, 0) + "% số hàng lúc mua. Giữ vàng mà vẫn mất " + so((1 - xt) * 100, 0) + "% sức mua.";
+    else ket += "Sức mua gần như giữ nguyên.";
+  }
+  o("t14v-ket").innerHTML = ket;
+  veBD(m, b);
+}
+function veBD(m, b) {
+  while (bd.lastChild && bd.lastChild.nodeName !== "title") bd.removeChild(bd.lastChild);
+  var W = 600, H = 220, L = 40, R = 14, T = 12, B = 26, max = 100;
+  function x(n) { return L + (W - L - R) * (n - 1971) / (2025 - 1971); }
+  function y(v) { return T + (H - T - B) * (1 - Math.min(v, max) / max); }
+  function el(t, at, txt) { var e = document.createElementNS(NS, t); for (var a in at) e.setAttribute(a, at[a]); if (txt != null) e.textContent = txt; bd.appendChild(e); return e; }
+  [0, 25, 50, 75, 100].forEach(function (v) { el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), "class": "luoi" }); if (v) el("text", { x: L - 6, y: y(v) + 4, "text-anchor": "end", "class": "truc" }, "×" + v); });
+  [1971, 1980, 1990, 2000, 2010, 2025].forEach(function (n) { el("text", { x: x(n), y: H - 8, "text-anchor": "middle", "class": "truc" }, n); });
+  el("polyline", { points: NAM.map(function (n, i) { return x(n) + "," + y(VANG[i] / 35); }).join(" "), "class": "duong an" });
+  el("polyline", { points: NAM.map(function (n, i) { return x(n) + "," + y(CPI[i] / 40.5); }).join(" "), "class": "duong chi" });
+  [m, b].forEach(function (i) {
+    el("line", { x1: x(NAM[i]), x2: x(NAM[i]), y1: T, y2: H - B, "class": "luoi", "stroke-dasharray": "4 4" });
+    el("circle", { cx: x(NAM[i]), cy: y(VANG[i] / 35), r: 5, "class": "cham-doi" });
+  });
+}
+function boCanh() { o("t14v-canh").querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", "false"); }); }
+o("t14v-mua").addEventListener("input", function () { if (+this.value > +o("t14v-ban").value) o("t14v-ban").value = this.value; boCanh(); ve(); });
+o("t14v-ban").addEventListener("input", function () { if (+this.value < +o("t14v-mua").value) o("t14v-mua").value = this.value; boCanh(); ve(); });
+o("t14v-canh").querySelectorAll(".chip").forEach(function (c) {
+  c.addEventListener("click", function () {
+    o("t14v-mua").value = c.getAttribute("data-m"); o("t14v-ban").value = c.getAttribute("data-b");
+    boCanh(); c.setAttribute("aria-pressed", "true"); ve();
+  });
+});
+ve();
+})();
+</script>

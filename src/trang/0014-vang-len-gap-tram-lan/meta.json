@@ -1,0 +1,19 @@
+{
+  "so": 14,
+  "slug": "vang-len-gap-tram-lan",
+  "ten": "Vàng lên gấp trăm lần",
+  "cauHoi": "Xưa 35 đô la một ounce vàng, bây giờ hơn 3.000 đô la. Vậy là lạm phát 100 lần, đúng không?",
+  "cha": "my-dong-kho-vang",
+  "danSo": 100,
+  "ngay": "2026-11-29",
+  "moTa": "Vàng lên khoảng 100 lần, nhưng giá chung chỉ lên khoảng 8 lần. Lạm phát đo bằng cả giỏ hàng, không bằng một món. Tự chọn năm mua và năm bán vàng để thấy vàng có giữ giá thật không.",
+  "goiY": [
+    "Vậy người Việt giữ vàng có khôn không?",
+    "Lạm phát bao nhiêu mỗi năm là vừa?",
+    "Sao giá vàng ở Việt Nam lại cao hơn giá thế giới?"
+  ],
+  "khaiNiem": [
+    { "id": "chi-so-gia-tieu-dung", "ten": "Chỉ số giá tiêu dùng", "en": "consumer price index, CPI", "nghia": "Con số theo dõi giá của một giỏ hàng mà một hộ gia đình thường mua: ăn, ở, đi lại, chữa bệnh. Giỏ này đắt lên bao nhiêu phần trăm thì lạm phát là bấy nhiêu." },
+    { "id": "gia-thuc", "ten": "Giá thực", "en": "real price", "nghia": "Giá của một món tính bằng số giỏ hàng nó đổi được, tức đã trừ phần mọi giá cùng tăng. Đối lập với giá danh nghĩa, là con số ghi bằng tiền." }
+  ]
+}
