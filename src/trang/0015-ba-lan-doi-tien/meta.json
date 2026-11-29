@@ -1,0 +1,21 @@
+{
+  "so": 15,
+  "slug": "ba-lan-doi-tien",
+  "ten": "Ba lần đổi tiền",
+  "cauHoi": "Kể lại giúp mình mấy lần đổi tiền ở Việt Nam, khoảng 1976 đến 1999.",
+  "cha": "vang-len-gap-tram-lan",
+  "danSo": 100,
+  "ngay": "2026-11-29",
+  "moTa": "Việt Nam đổi tiền ba lần: 1975, 1978 và 1985. Bỏ số 0 không làm ai giàu nghèo; hạn mức đổi và lạm phát sau đó mới làm. Thử đổi tiền ngày 14/9/1985 và thử gửi tiết kiệm năm 1986.",
+  "goiY": [
+    "Vì sao in thêm tiền lại dễ hơn thu thuế?",
+    "Đổi Mới năm 1986 đã đổi những gì?",
+    "Vì sao một đô la bây giờ đổi được hơn 25.000 đồng?"
+  ],
+  "khaiNiem": [
+    { "id": "doi-menh-gia", "ten": "Đổi mệnh giá", "en": "redenomination", "nghia": "Việc thay tiền cũ bằng tiền mới theo một tỷ lệ cố định, như 10 đồng cũ lấy 1 đồng mới. Nếu giá, lương, nợ và tiền trong túi đều chia cùng một số thì không ai giàu hay nghèo đi." },
+    { "id": "doi-tien-co-han-muc", "ten": "Đổi tiền có hạn mức", "en": "currency conversion with limits", "nghia": "Cuộc đổi tiền mà mỗi người chỉ được đổi ngay đến một mức; phần trên mức phải gửi lại hoặc chờ xét. Người giữ nhiều tiền mặt mất quyền dùng một phần tiền của mình." },
+    { "id": "lam-phat-phi-ma", "ten": "Lạm phát phi mã", "en": "galloping inflation", "nghia": "Mức lạm phát hàng chục đến hàng trăm phần trăm mỗi năm. Khi giá tăng trên 50% mỗi tháng thì gọi là siêu lạm phát." },
+    { "id": "lai-suat-thuc", "ten": "Lãi suất thực", "en": "real interest rate", "nghia": "Phần sức mua thật mà người gửi tiền được thêm: lãi suất ghi trên sổ trừ đi lạm phát. Lãi suất thực âm nghĩa là gửi càng lâu càng mua được ít hàng hơn." }
+  ]
+}

@@ -1,0 +1,225 @@
+---
+// Trang 15: Ba lần đổi tiền. Câu hỏi, số dân, trang cha nằm ở meta.json cùng thư mục.
+import KN from '../../components/KN.astro';
+---
+
+  <p class="dan-nhap">Có ba lần, và cả ba đều rơi vào khoảng 1975–1985: tháng 9/1975 ở miền Nam, tháng 5/1978 trên cả nước, tháng 9/1985 trên cả nước. Từ 1985 đến nay Việt Nam không đổi tiền nữa. Bài học lớn nhất lại nằm ở chuyện xảy ra <em>sau</em> lần thứ ba: giá cả năm 1986 tăng gần chín lần.</p>
+
+  <h2>Ba lần, mỗi lần một lý do</h2>
+  <div class="bang"><table>
+    <thead><tr><th>Ngày</th><th>Tỷ lệ</th><th>Hạn mức</th></tr></thead>
+    <tbody>
+      <tr><td>22/9/1975, miền Nam</td><td>500 đồng Sài Gòn cũ lấy 1&nbsp;đồng mới</td><td>khoảng 200 đồng mới mỗi gia đình</td></tr>
+      <tr><td>3/5/1978, cả nước</td><td>1 đồng miền Bắc lấy 1&nbsp;đồng mới; 0,8 đồng miền Nam lấy 1&nbsp;đồng mới</td><td>theo số người trong hộ</td></tr>
+      <tr><td>14/9/1985, cả nước</td><td>10 đồng cũ lấy 1&nbsp;đồng mới</td><td>2.000 đồng mới mỗi hộ</td></tr>
+    </tbody>
+  </table></div>
+  <ul class="gon">
+    <li><strong>1975: bỏ đồng tiền cũ của miền Nam.</strong> Sau tháng 4/1975, tiền của chính quyền Sài Gòn bị thu lại trong một ngày và thay bằng tiền mới, chỉ dùng ở miền Nam. Lúc này đất nước vẫn có hai đồng tiền: một ở miền Bắc, một ở miền Nam.</li>
+    <li><strong>1978: gộp hai đồng tiền thành một.</strong> Hai miền đã thống nhất nên tiền cũng thống nhất. Một đồng miền Nam được đổi nhiều hơn một đồng miền Bắc một chút: 0,8 đồng miền Nam đã lấy được 1&nbsp;đồng mới.</li>
+    <li><strong>1985: bỏ một số 0.</strong> Lần này nằm trong cuộc điều chỉnh “giá – lương – tiền”. Giá ghi trên giấy và giá ngoài chợ đã cách nhau quá xa, nên nhà nước muốn định lại cả ba thứ cùng lúc, và rút bớt tiền đang lưu thông để chống <KN id="lam-phat">lạm phát</KN>.</li>
+  </ul>
+
+  <h2>Bỏ một số 0 thì ai nghèo đi?</h2>
+  <p>Nếu chỉ bỏ số 0 thì không ai cả. Hôm trước bạn có 50.000 đồng và ký gạo giá 100 đồng; hôm sau bạn có 5.000 đồng và ký gạo giá 10 đồng. Bạn vẫn mua được 500 ký. Lương chia 10, nợ cũng chia 10. Cách này gọi là <strong id="kn-doi-menh-gia">đổi mệnh giá</strong> <em class="tn">(redenomination)</em>. Nó giống chuyện ở trang 14: chỉ con số ghi bằng tiền đổi đi, còn <KN id="gia-thuc">giá thực</KN> của mọi thứ đứng yên.</p>
+  <p>Cả ba lần ở Việt Nam đều có thêm một luật: mỗi nhà chỉ được đổi ngay đến một mức. Phần trên mức không được cầm về. Đó là <strong id="kn-doi-tien-co-han-muc">đổi tiền có hạn mức</strong> <em class="tn">(currency conversion with limits)</em>. Hạn mức mới là chỗ làm thay đổi ai giàu ai nghèo: nhà nào giữ nhiều tiền mặt thì một phần tiền ấy không dùng được ngay nữa. Thử đổi giúp một nhà ngày 14/9/1985.</p>
+
+  <div class="thu" id="t15d">
+    <p class="nhan">Ngày 14/9/1985, nhà bạn mang tiền đi đổi</p>
+    <div class="hanh-dong" id="t15d-ho" role="group" aria-label="Loại hộ">
+      <button type="button" class="chip" data-m="2000" data-k="gd" aria-pressed="true">Hộ gia đình</button>
+      <button type="button" class="chip" data-m="1500" data-k="dt" aria-pressed="false">Hộ một người</button>
+      <button type="button" class="chip" data-m="5000" data-k="kd" aria-pressed="false">Hộ buôn bán lớn</button>
+    </div>
+    <div class="thanh">
+      <label for="t15d-tien"><span>Tiền cũ trong nhà</span><output id="t15d-ra-tien">50.000 đồng</output></label>
+      <input type="range" id="t15d-tien" min="0" max="100000" step="1000" value="50000">
+    </div>
+    <div class="hanh-dong">
+      <button type="button" class="chip" id="t15d-bo" aria-pressed="false">Chỉ bỏ số 0, không hạn mức</button>
+    </div>
+    <div class="do" aria-live="polite">
+      <div><b id="t15d-moi">5.000</b><span>đồng mới theo tỷ lệ 10 : 1</span></div>
+      <div class="vang-chu"><b id="t15d-cam">2.000</b><span>đồng mới cầm về ngay</span></div>
+      <div><b id="t15d-cho">3.000</b><span>đồng mới phải chờ</span></div>
+    </div>
+    <p class="ket-luan" id="t15d-ket" aria-live="polite"></p>
+  </div>
+  <p class="chu-nho">Hạn mức theo Quyết định 02-HĐBT/TĐ ngày 13/9/1985: hộ gia đình 2.000 đồng mới; hộ một người và mỗi người trong đơn vị tập thể 1.500 đồng; hộ kinh doanh bậc 1 và 2 là 5.000 đồng. Hai mức của 1975 và 1978 khác, xem bảng ở trên.</p>
+
+  <h2>Đổi xong, giá lại chạy</h2>
+  <p>Đổi tiền năm 1985 rút được tiền ra khỏi túi người dân trong vài ngày. Nhưng cùng lúc đó, lương được tăng 20% rồi tăng lên 100%, và ngân sách phải in tiền để trả. Theo Tạp chí Công Thương, đến cuối năm 1985 lượng tiền lưu hành đã gấp 1,7 lần trước ngày đổi. Đó chính là chuyện của <KN id="thuyet-so-luong-tien">thuyết số lượng tiền</KN> ở trang 7: tiền chạy nhanh hơn hàng thì giá đi lên. Đổi tiền chỉ lau bảng một lần; máy in vẫn chạy.</p>
+  <p>Năm 1986, giá tháng 12 cao hơn tháng 12 năm trước khoảng 774%, tức gấp gần chín lần. Mức lạm phát hàng chục đến hàng trăm phần trăm một năm gọi là <strong id="kn-lam-phat-phi-ma">lạm phát phi mã</strong> <em class="tn">(galloping inflation)</em>, như ngựa phi. Còn khi giá tăng trên 50% <em>mỗi tháng</em> thì nhà kinh tế Phillip Cagan (1956) gọi là siêu lạm phát. Việt Nam năm 1986 vào khoảng 20% mỗi tháng: chưa tới ngưỡng siêu lạm phát, nhưng cứ chừng bốn tháng giá lại gấp đôi.</p>
+
+  <h2>Gửi tiết kiệm hay ôm hàng?</h2>
+  <p>Lúc giá chạy như vậy, ngân hàng trả <KN id="lai-suat">lãi</KN> tiết kiệm khoảng 2–3% mỗi tháng. Nghe thì cao, nhưng thử so với giá xem.</p>
+
+  <div class="thu" id="t15l">
+    <p class="nhan">Gửi 100 đồng một năm, rút ra mua được mấy giỏ hàng?</p>
+    <div class="hanh-dong" id="t15l-canh" role="group" aria-label="Cảnh mẫu">
+      <button type="button" class="chip" data-g="20" data-l="3" aria-pressed="true">Năm 1986</button>
+      <button type="button" class="chip" data-g="3" data-l="3" aria-pressed="false">Lãi bằng giá</button>
+      <button type="button" class="chip" data-g="3" data-l="5" aria-pressed="false">Lãi cao hơn giá</button>
+    </div>
+    <div class="thanh">
+      <label for="t15l-gia"><span>Giá tăng mỗi tháng</span><output id="t15l-ra-gia">20%</output></label>
+      <input type="range" id="t15l-gia" min="0" max="50" step="0.5" value="20">
+    </div>
+    <div class="thanh">
+      <label for="t15l-lai"><span>Lãi tiết kiệm mỗi tháng</span><output id="t15l-ra-lai">3%</output></label>
+      <input type="range" id="t15l-lai" min="0" max="50" step="0.5" value="3">
+    </div>
+    <svg class="bieu-do" id="t15l-bd" viewBox="0 0 600 220" role="img" aria-labelledby="t15l-bd-ten"><title id="t15l-bd-ten">Giá giỏ hàng và số tiền tiết kiệm qua 12 tháng, tính theo số lần so với lúc gửi</title></svg>
+    <p class="chu-giai"><span><i class="dau chi"></i>Giá giỏ hàng (số lần)</span><span><i class="dau an"></i>Tiền gửi tiết kiệm (số lần)</span></p>
+    <div class="do" aria-live="polite" style="margin-top:0.75rem">
+      <div><b id="t15l-gio">×8,9</b><span>giá giỏ hàng sau 12 tháng</span></div>
+      <div><b id="t15l-gui">×1,43</b><span>tiền gửi sau 12 tháng</span></div>
+      <div class="vang-chu"><b id="t15l-thuc">16%</b><span>số giỏ còn mua được</span></div>
+    </div>
+    <p class="ket-luan" id="t15l-ket" aria-live="polite"></p>
+  </div>
+  <p class="chu-nho">Mô hình: giá và lãi đều cộng dồn theo tháng, giữ nguyên suốt 12 tháng. Hai cảnh “lãi bằng giá” và “lãi cao hơn giá” là số giả định để so sánh, không phải số của một năm cụ thể. Số giỏ còn mua được = tiền gửi sau 12 tháng ÷ giá giỏ hàng sau 12 tháng.</p>
+
+  <p>Ở cảnh “Năm 1986”, người gửi 100 đồng nhận về khoảng 143 đồng, nhưng số đó chỉ mua được chừng một phần sáu số hàng lúc gửi. Phần lãi người gửi thật sự được thêm, tính bằng hàng, gọi là <strong id="kn-lai-suat-thuc">lãi suất thực</strong> <em class="tn">(real interest rate)</em>: lãi ghi trên sổ trừ đi lạm phát. Năm 1986 nó âm khoảng 84% một năm. Vì vậy ai có tiền cũng vội đổi ra gạo, vàng, đô la hoặc bất cứ món gì <KN id="cat-giu-gia-tri">cất giữ được giá trị</KN>. Đó là một lý do người Việt quen giữ vàng đến tận bây giờ.</p>
+
+  <h2>Cái gì dừng được lạm phát?</h2>
+  <p>Không phải một lần đổi tiền nữa. Từ tháng 3/1989, theo các báo cáo của Quỹ Tiền tệ Quốc tế, Việt Nam làm một loạt việc cùng lúc: bỏ phần lớn giá do nhà nước định để giá theo chợ, nâng lãi suất lên cao hơn lạm phát cho người gửi được lãi thật, bớt bù lỗ cho doanh nghiệp nhà nước để ngân sách không phải in tiền, và hạ giá đồng tiền về gần giá chợ. Lạm phát tụt từ mức ba chữ số xuống khoảng 8% vào năm 1993. Từ đó đến nay không cần đổi tiền nữa; thay vào đó là in thêm tờ mệnh giá lớn hơn, như tờ 500.000 đồng bây giờ.</p>
+
+  <h2>Trả lời gọn</h2>
+  <ul class="gon">
+    <li>Ba lần đổi tiền: 22/9/1975 (miền Nam, 500 : 1), 3/5/1978 (thống nhất tiền hai miền), 14/9/1985 (cả nước, 10 : 1). Sau 1985 không đổi nữa.</li>
+    <li>Chỉ bỏ số 0 thì không ai giàu nghèo hơn. Hạn mức đổi ngay mới làm người giữ nhiều tiền mặt mất quyền dùng một phần tiền.</li>
+    <li>Đổi tiền 1985 không chặn được lạm phát vì tiền vẫn được in ra để trả lương và bù lỗ. Năm 1986 giá tăng khoảng 774%, lãi tiết kiệm thua xa giá.</li>
+    <li>Lạm phát chỉ dừng sau năm 1989, khi giá theo chợ, lãi suất cao hơn lạm phát và ngân sách thôi dựa vào máy in.</li>
+  </ul>
+
+  <div class="cau-hoi-lon">
+    <p class="nhan">Mảnh ghép thứ mười lăm cho câu hỏi ngây thơ</p>
+    <p>Sáng 14/9/1985 và tối 14/9/1985, đất nước có đúng chừng ấy gạo, vải, nhà cửa. Đổi tiền chỉ chia lại quyền dùng những thứ đó: nhà giữ nhiều tiền mặt trên hạn mức thì −, phần ấy về phía nhà nước thì +. Lạm phát năm 1986 cũng chia lại tương tự: người gửi tiết kiệm −, người đang nợ +, vì món nợ cũ tự teo đi. Nhưng lần này có thêm một phần mà không ai được: khi giá chạy, người ta lo chạy tiền, ôm hàng, xếp hàng mua, thay vì làm ra thêm hàng. Tức là ở đây tổng không bằng không, mà còn <em>nhỏ hơn</em> không.</p>
+  </div>
+
+  <details class="gap">
+    <summary>Ghi nhớ và từ khóa</summary>
+    <ul class="gon">
+      <li>Việt Nam đổi tiền ba lần: 1975 (miền Nam), 1978 (thống nhất), 1985 (bỏ một số 0).</li>
+      <li>Đổi mệnh giá thuần không làm ai giàu nghèo; hạn mức đổi mới chia lại của cải.</li>
+      <li>Đổi tiền không chặn được lạm phát nếu máy in vẫn chạy. Năm 1986 giá tăng khoảng 774%, khoảng 20% mỗi tháng.</li>
+      <li>Lãi suất thực = lãi ghi trên sổ trừ lạm phát. Âm thì người ta bỏ gửi tiền, chuyển sang giữ hàng, vàng, đô la.</li>
+    </ul>
+    <div class="bang"><table>
+      <thead><tr><th>Tiếng Việt</th><th>Tiếng Anh</th><th>Nghĩa ngắn</th></tr></thead>
+      <tbody>
+        <tr><td>Đổi mệnh giá</td><td>redenomination</td><td>Bỏ số 0, mọi thứ chia đều</td></tr>
+        <tr><td>Đổi tiền có hạn mức</td><td>currency conversion with limits</td><td>Mỗi nhà chỉ đổi ngay đến một mức</td></tr>
+        <tr><td>Lạm phát phi mã</td><td>galloping inflation</td><td>Giá tăng hàng trăm % một năm</td></tr>
+        <tr><td>Siêu lạm phát</td><td>hyperinflation</td><td>Giá tăng trên 50% mỗi tháng</td></tr>
+        <tr><td>Lãi suất thực</td><td>real interest rate</td><td>Lãi ghi trên sổ trừ lạm phát</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+  <details class="gap">
+    <summary>Tự kiểm tra (3 câu)</summary>
+    <p><strong>1.</strong> Một nước bỏ ba số 0: giá, lương, nợ, tiền trong túi đều chia 1.000. Ai nghèo đi?</p>
+    <details class="nho-mo"><summary>Đáp án</summary><p>Không ai. Mọi con số chia cùng một số nên mỗi người vẫn mua được đúng chừng ấy hàng. Chỉ khi có hạn mức, hoặc có thứ không được chia theo, thì mới có người được người mất.</p></details>
+    <p style="margin-top:1rem"><strong>2.</strong> Vì sao đổi tiền năm 1985 không chặn được lạm phát?</p>
+    <details class="nho-mo"><summary>Đáp án</summary><p>Vì lượng tiền lại tăng nhanh ngay sau đó: lương tăng, ngân sách in tiền để trả. Đến cuối năm 1985, tiền lưu hành đã gấp 1,7 lần trước ngày đổi, còn hàng thì không tăng kịp.</p></details>
+    <p style="margin-top:1rem"><strong>3.</strong> Lãi tiết kiệm 3% mỗi tháng, giá tăng 20% mỗi tháng. Lãi suất thực dương hay âm? Người có tiền sẽ làm gì?</p>
+    <details class="nho-mo"><summary>Đáp án</summary><p>Âm. Sau một năm tiền gửi thành khoảng 1,43 lần nhưng giá thành khoảng 8,9 lần, nên chỉ còn mua được chừng 16% số hàng. Người có tiền sẽ đổi ngay ra hàng, vàng hoặc đô la thay vì gửi.</p></details>
+  </details>
+  <details class="gap nguon">
+    <summary>Nguồn</summary>
+    <ol>
+      <li>Tạp chí Công Thương, “Cuộc tổng điều chỉnh giá – lương – tiền năm 1985” (2023): Quyết định 02-HĐBT/TĐ, tỷ lệ 10 : 1, hạn mức 2.000/1.500/5.000 đồng, tiền lưu hành cuối 1985 gấp 1,7 lần, lạm phát 1986. <a href="https://tapchicongthuong.vn/cuoc-tong-dieu-chinh-gia-luong-tien-nam-1985-111705.htm" target="_blank" rel="noopener">tapchicongthuong.vn</a>.</li>
+      <li>Báo Đại biểu Nhân dân, “Bài học từ cuộc cải cách giá – lương – tiền” (2017): tăng lương 100%, lãi tiết kiệm 2–3% mỗi tháng. <a href="https://daibieunhandan.vn/bai-hoc-tu-cuoc-cai-cach-gia-luong-tien-10198804.html" target="_blank" rel="noopener">daibieunhandan.vn</a>.</li>
+      <li>Hội đồng Chính phủ, Quyết định 87-CP và 88-CP tháng 4/1978 về thu đổi tiền thống nhất (1 đồng miền Bắc, 0,8 đồng miền Nam lấy 1 đồng mới; hạn mức theo nhân khẩu). <a href="https://vbpl.moj.gov.vn/TW/Lists/vbpq/Attachments/30828/87.CP1.doc" target="_blank" rel="noopener">vbpl.moj.gov.vn</a>.</li>
+      <li>VietnamPlus, “Chuyện chưa kể về đồng tiền sau ngày toàn thắng 30/4/1975” (2025): đổi tiền ngày 22/9/1975. <a href="https://www.vietnamplus.vn/chuyen-chua-ke-ve-dong-tien-sau-ngay-toan-thang-3041975-post1035441.vnp" target="_blank" rel="noopener">vietnamplus.vn</a>.</li>
+      <li>RFA, “Ba lần đổi tiền” (2015), bài hồi ký: tỷ lệ 500 : 1 và mức 100.000 đồng cũ (200 đồng mới) mỗi gia đình năm 1975. Chưa đối chiếu được văn bản gốc. <a href="https://www.rfa.org/vietnamese/SpecialTopic/40years-april30/change-money-haminhthao-04242015124546.html" target="_blank" rel="noopener">rfa.org</a>.</li>
+      <li>Wikipedia, “Vietnamese đồng” (ngày 3/5/1978 thống nhất tiền). <a href="https://en.wikipedia.org/wiki/Vietnamese_%C4%91%E1%BB%93ng" target="_blank" rel="noopener">en.wikipedia.org</a>.</li>
+      <li>Erich Spitäller và Gabrielle Lipworth, “Viet Nam: Reform and Stabilization, 1986–92”, IMF Working Paper 93/46 (1993); IMF, “Working Together: Vietnam and the IMF” (lạm phát khoảng 8% năm 1993). <a href="https://www.imf.org/en/Publications/WP/Issues/2016/12/30/Viet-Nam-Reform-and-Stabilization-1986-1992-1196" target="_blank" rel="noopener">imf.org</a>.</li>
+      <li>Phillip Cagan, “The Monetary Dynamics of Hyperinflation”, trong M. Friedman (chủ biên), <em>Studies in the Quantity Theory of Money</em> (1956): ngưỡng 50% mỗi tháng.</li>
+      <li>N. Gregory Mankiw, <em>Principles of Economics</em>, chương “Money Growth and Inflation” (lãi suất danh nghĩa và lãi suất thực).</li>
+    </ol>
+  </details>
+
+<script is:inline>
+(function () {
+var NS = "http://www.w3.org/2000/svg";
+function o(id) { return document.getElementById(id); }
+function so(v, k) { return v.toLocaleString("vi-VN", { maximumFractionDigits: k == null ? 1 : k }); }
+
+/* Trò 1: đổi tiền 14/9/1985, tỷ lệ 10 : 1, hạn mức theo loại hộ. */
+var hanMuc = 2000, loaiHo = "gd", boSo0 = false;
+var CHO = {
+  gd: "Cán bộ, công nhân, người dân được đổi tiếp phần còn lại ở ngân hàng trong vòng một tháng; phần không chứng minh được thì chờ xét sau.",
+  dt: "Người trong đơn vị tập thể (bộ đội, công nhân, học sinh…) được đổi tiếp ở ngân hàng trong vòng một tháng; phần không chứng minh được thì chờ xét sau.",
+  kd: "Hộ kinh doanh phải gửi phần còn lại vào tài khoản ngân hàng, rút ra theo quy định quản lý tiền mặt."
+};
+function veD() {
+  var cu = +o("t15d-tien").value, moi = cu / 10;
+  var cam = boSo0 ? moi : Math.min(moi, hanMuc), cho = moi - cam;
+  o("t15d-ra-tien").textContent = so(cu, 0) + " đồng";
+  o("t15d-moi").textContent = so(moi, 0);
+  o("t15d-cam").textContent = so(cam, 0);
+  o("t15d-cho").textContent = so(cho, 0);
+  var ket;
+  if (boSo0) ket = "<b>Không hạn mức: cầm về đủ " + so(moi, 0) + " đồng mới.</b> Giá cũng chia 10, nên nhà bạn mua được đúng chừng ấy hàng như hôm qua. Đây là đổi mệnh giá thuần.";
+  else if (cho <= 0) ket = "<b>Dưới hạn mức, cầm về đủ.</b> Nhà ít tiền mặt gần như không bị ảnh hưởng bởi hạn mức. Kéo số tiền lên quá " + so(hanMuc * 10, 0) + " đồng cũ xem sao.";
+  else ket = "<b>Chỉ cầm về được " + so(cam / moi * 100, 0) + "% số tiền.</b> " + CHO[loaiHo] + " Trong lúc chờ, giá vẫn có thể lên.";
+  o("t15d-ket").innerHTML = ket;
+}
+o("t15d-ho").querySelectorAll(".chip").forEach(function (c) {
+  c.addEventListener("click", function () {
+    o("t15d-ho").querySelectorAll(".chip").forEach(function (d) { d.setAttribute("aria-pressed", "false"); });
+    c.setAttribute("aria-pressed", "true");
+    hanMuc = +c.getAttribute("data-m"); loaiHo = c.getAttribute("data-k"); veD();
+  });
+});
+o("t15d-bo").addEventListener("click", function () { boSo0 = !boSo0; this.setAttribute("aria-pressed", boSo0 ? "true" : "false"); veD(); });
+o("t15d-tien").addEventListener("input", veD);
+veD();
+
+/* Trò 2: 12 tháng, giá và lãi cộng dồn theo tháng. */
+var bd = o("t15l-bd");
+function veL() {
+  var g = +o("t15l-gia").value / 100, l = +o("t15l-lai").value / 100;
+  o("t15l-ra-gia").textContent = so(g * 100, 1) + "%";
+  o("t15l-ra-lai").textContent = so(l * 100, 1) + "%";
+  var gio = Math.pow(1 + g, 12), gui = Math.pow(1 + l, 12), thuc = gui / gio;
+  o("t15l-gio").textContent = "×" + so(gio, gio < 10 ? 2 : 0);
+  o("t15l-gui").textContent = "×" + so(gui, gui < 10 ? 2 : 0);
+  o("t15l-thuc").textContent = so(thuc * 100, 0) + "%";
+  var ket = "<b>Gửi 100 đồng, sau 12 tháng rút ra " + so(100 * gui, 0) + " đồng, mua được " + so(thuc * 100, 0) + "% số hàng lúc gửi.</b> ";
+  if (thuc < 0.95) ket += "Lãi suất thực âm khoảng " + so((1 - thuc) * 100, 0) + "% một năm: gửi càng lâu càng mất. Người có tiền sẽ đổi ngay ra hàng.";
+  else if (thuc > 1.05) ket += "Lãi suất thực dương khoảng " + so((thuc - 1) * 100, 0) + "% một năm: gửi tiền được thêm hàng thật, người ta mới chịu gửi.";
+  else ket += "Lãi vừa đủ bù giá: gửi không được thêm gì, nhưng cũng không mất.";
+  o("t15l-ket").innerHTML = ket;
+  veBD(g, l);
+}
+function veBD(g, l) {
+  while (bd.lastChild && bd.lastChild.nodeName !== "title") bd.removeChild(bd.lastChild);
+  var W = 600, H = 220, L = 44, R = 14, T = 12, B = 26;
+  var max = Math.max(Math.pow(1 + g, 12), Math.pow(1 + l, 12), 1.5);
+  var buoc = max > 40 ? 20 : max > 20 ? 10 : max > 8 ? 2 : max > 4 ? 1 : 0.5;
+  max = Math.ceil(max / buoc) * buoc;
+  function x(t) { return L + (W - L - R) * t / 12; }
+  function y(v) { return T + (H - T - B) * (1 - v / max); }
+  function el(t, at, txt) { var e = document.createElementNS(NS, t); for (var a in at) e.setAttribute(a, at[a]); if (txt != null) e.textContent = txt; bd.appendChild(e); return e; }
+  for (var v = 0; v <= max + 1e-9; v += buoc) { el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), "class": "luoi" }); if (v) el("text", { x: L - 6, y: y(v) + 4, "text-anchor": "end", "class": "truc" }, "×" + so(v, 1)); }
+  [0, 3, 6, 9, 12].forEach(function (t) { el("text", { x: x(t), y: H - 8, "text-anchor": t === 12 ? "end" : t ? "middle" : "start", "class": "truc" }, t ? "tháng " + t : "lúc gửi"); });
+  var pg = [], pl = [];
+  for (var t = 0; t <= 12; t++) { pg.push(x(t) + "," + y(Math.pow(1 + g, t))); pl.push(x(t) + "," + y(Math.pow(1 + l, t))); }
+  el("polyline", { points: pg.join(" "), "class": "duong chi" });
+  el("polyline", { points: pl.join(" "), "class": "duong an" });
+}
+function boCanh() { o("t15l-canh").querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", "false"); }); }
+o("t15l-gia").addEventListener("input", function () { boCanh(); veL(); });
+o("t15l-lai").addEventListener("input", function () { boCanh(); veL(); });
+o("t15l-canh").querySelectorAll(".chip").forEach(function (c) {
+  c.addEventListener("click", function () {
+    o("t15l-gia").value = c.getAttribute("data-g"); o("t15l-lai").value = c.getAttribute("data-l");
+    boCanh(); c.setAttribute("aria-pressed", "true"); veL();
+  });
+});
+veL();
+})();
+</script>
