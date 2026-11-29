@@ -67,6 +67,7 @@ Câu hỏi xuyên suốt "+100k / −100k sao không phải tổng bằng không
 
 ## 5. Gu của Novian (học được qua góp ý, giữ nguyên)
 
+- Chuyển trang bình thường, không hiệu ứng lật (Novian 29/11: hiệu ứng rối, gây khó chịu).
 - **Mục tiêu là thỏa mãn sự tò mò, không phải phủ hết giáo trình** (Novian 29/11). Phần trăm phủ được là chuyện vô tình. Không tự đẩy câu hỏi hay gợi ý chỉ để lấp ô trống trong bản đồ phạm vi.
 - "Mỗi lần lật trang là một lần wow": mỗi trang một ý ngắn + một thứ bấm được.
 - Trò chơi là **bấm chuột + điền tham số** (ô số −/+, chọn mẫu luật), KHÔNG bắt viết code (PR #10 → #11).

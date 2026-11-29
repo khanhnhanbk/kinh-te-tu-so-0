@@ -13,7 +13,7 @@ const trangCha = cha && cha !== 'bia' ? timTrang(cha) : undefined;
     <div class="nhieu-cau-hoi">
       {con.map((c) => (
         <a class="nut-hoi" href={duongDan(c.slug)}>
-          <span style={`view-transition-name: q-${c.so}`}>{c.cauHoi}</span><span class="mui" aria-hidden="true">→</span>
+          <span>{c.cauHoi}</span><span class="mui" aria-hidden="true">→</span>
         </a>
       ))}
     </div>
