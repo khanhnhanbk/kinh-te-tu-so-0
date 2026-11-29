@@ -29,3 +29,4 @@ Chạy ở máy: `pnpm install`, rồi `pnpm dev`. Mỗi trang là một thư m�
 | 12 | Cái phiếu nợ và cái tiền giấy khác nhau chỗ nào? | Phiếu nợ thành tiền giấy | 11 |
 | 13 | Từ năm 1971, tiền giấy lớn không đổi ra vàng nữa. Tại sao Mỹ có thể làm điều này, và tại sao người ta vẫn tin đô la Mỹ? | Mỹ đóng kho vàng | 12 |
 | 14 | Xưa 35 đô la một ounce vàng, bây giờ hơn 3.000 đô la. Vậy là lạm phát 100 lần, đúng không? | Vàng lên gấp trăm lần | 13 |
+| 15 | Kể lại giúp mình mấy lần đổi tiền ở Việt Nam, khoảng 1976 đến 1999. | Ba lần đổi tiền | 14 |
