@@ -1,0 +1,341 @@
+---
+// Story chia sẻ: vẽ ảnh 1080×1920 bằng canvas ngay trên trình duyệt, không thư viện, không máy chủ.
+// Tự gắn nút vào mọi trang, không phải sửa trang cũ:
+//   - cuối trang (trước .lat): story "câu hỏi" (câu hỏi + tên trang + đoạn mở đầu)
+//   - mỗi khối .thu: story "kết quả" (tham số người đọc vừa chỉnh, biểu đồ svg.bieu-do, ô số .do, câu .ket-luan)
+//   - mỗi khối .cau-hoi-lon: story "mảnh ghép" (câu hỏi xuyên suốt + mảnh của trang)
+// Khối nào không muốn có nút thì thêm thuộc tính data-khong-story.
+// Điện thoại: nút "Chia sẻ" mở bảng chia sẻ của máy (Web Share API với tệp ảnh) -> Facebook -> Tin.
+// Máy tính / trình duyệt không hỗ trợ: tải ảnh PNG.
+import { duongTep } from '../lib/trang';
+const anhTacGia = duongTep('tac-gia.webp');
+---
+<dialog class="story-hop" id="story-hop" aria-labelledby="story-tieu-de">
+  <p class="nhan" id="story-tieu-de">Ảnh story của bạn</p>
+  <div class="story-khung"><img id="story-anh" alt="Ảnh story vừa tạo"></div>
+  <div class="story-nut">
+    <button type="button" class="nut-nho story-chinh" id="story-chia-se">Chia sẻ</button>
+    <a class="nut-nho" id="story-tai" download>Tải ảnh</a>
+    <button type="button" class="nut-nho" id="story-link">Chép link</button>
+  </div>
+  <p class="chu-nho" id="story-meo">Trên điện thoại: bấm Chia sẻ, chọn Facebook rồi chọn <b>Tin</b>. Muốn bạn bè bấm vào được thì chép link, rồi thêm nhãn dán <b>Liên kết</b> trong Tin.</p>
+  <button type="button" class="story-dong" id="story-dong" aria-label="Đóng">×</button>
+</dialog>
+
+<script is:inline define:vars={{ anhTacGia }}>
+(function () {
+  var hop = document.getElementById("story-hop");
+  if (!hop || !window.HTMLCanvasElement) return;
+  var W = 1080, H = 1920, LE = 96;
+  var MAU = { nen: "#151b26", nen2: "#0b1017", chu: "#e9edf1", nhat: "#a3adbb", bien: "#7cc4b9", vang: "#e0b76a", khoi: "#212a39", vien: "#2f3b4f" };
+  var F = {
+    td: function (s) { return "600 " + s + "px Fraunces, Georgia, serif"; },
+    sach: function (s, b, i) { return (i ? "italic " : "") + (b ? "600 " : "400 ") + s + "px Literata, Georgia, serif"; },
+    nhan: function (s, b) { return (b ? "600 " : "500 ") + s + "px 'Be Vietnam Pro', system-ui, sans-serif"; }
+  };
+  var URL_SACH = location.origin + (document.body.getAttribute("data-base") || "/");
+  var urlTrang = location.origin + location.pathname;
+
+  function chu(el) { return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; }
+  // Lấy chữ có định dạng: [{t, b (đậm), i (nghiêng)}], để tô màu phần <b>/<strong>/<em> trên ảnh.
+  function doan(el) {
+    var ra = [];
+    (function di(n, b, i) {
+      n.childNodes.forEach(function (c) {
+        if (c.nodeType === 3) ra.push({ t: c.textContent.replace(/\s+/g, " "), b: b, i: i });
+        else if (c.nodeType === 1) { var tg = c.tagName; di(c, b || tg === "B" || tg === "STRONG", i || tg === "EM" || tg === "I"); }
+      });
+    })(el, false, false);
+    return ra;
+  }
+  function catCau(s, toiDa) {
+    if (s.length <= toiDa) return s;
+    var c = s.slice(0, toiDa), d = c.lastIndexOf(". ");
+    return d > toiDa * 0.45 ? c.slice(0, d + 1) : c.replace(/\s+\S*$/, "") + "…";
+  }
+
+  /* Ngắt dòng cho chữ nhiều kiểu. kieu(seg) trả về font. Trả về mảng dòng, mỗi dòng là mảng mẩu {t, seg, w}. */
+  function ngatDong(ctx, segs, rong, kieu) {
+    var dong = [[]], x = 0;
+    segs.forEach(function (s) {
+      s.t.split(/(\s+)/).forEach(function (tu) {
+        if (!tu) return;
+        ctx.font = kieu(s);
+        var cach = /^\s+$/.test(tu);
+        if (cach) { if (x > 0) { var wc = ctx.measureText(" ").width; dong[dong.length - 1].push({ t: " ", seg: s, w: wc }); x += wc; } return; }
+        var w = ctx.measureText(tu).width;
+        if (x + w > rong && x > 0) {
+          var cu = dong[dong.length - 1];
+          while (cu.length && cu[cu.length - 1].t === " ") { x -= cu.pop().w; }
+          dong.push([]); x = 0;
+        }
+        dong[dong.length - 1].push({ t: tu, seg: s, w: w }); x += w;
+      });
+    });
+    return dong.filter(function (d) { return d.length; });
+  }
+  function veDong(ctx, dong, x, y, cao, kieu, mau, canh) {
+    dong.forEach(function (d, k) {
+      var tong = d.reduce(function (a, m) { return a + m.w; }, 0), xx = canh === "giua" ? x - tong / 2 : x;
+      d.forEach(function (m) { ctx.font = kieu(m.seg); ctx.fillStyle = mau(m.seg); ctx.fillText(m.t, xx, y + cao * k); xx += m.w; });
+    });
+  }
+  function tron(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+
+  /* Khối chữ: đo trước (cao), vẽ sau. tile = tỉ lệ cỡ chữ chung, giảm dần khi nội dung tràn. */
+  function khoiChu(segs, kieuCo, coChu, heSoDong, mau, toiDaDong) {
+    return {
+      cao: function (ctx, ti) { var s = coChu * ti, d = ngatDong(ctx, segs, W - 2 * LE, function (g) { return kieuCo(s, g); }); this._d = toiDaDong ? d.slice(0, toiDaDong) : d; this._s = s; return this._d.length * s * heSoDong; },
+      ve: function (ctx, y) { var s = this._s; veDong(ctx, this._d, LE, y + s * 0.95, s * heSoDong, function (g) { return kieuCo(s, g); }, mau); }
+    };
+  }
+  function khoiCach(px) { return { cao: function (c, ti) { return px * ti; }, ve: function () {} }; }
+
+  function veNen(ctx) {
+    var g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, MAU.nen); g.addColorStop(1, MAU.nen2);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    var r1 = ctx.createRadialGradient(W * 0.95, 180, 0, W * 0.95, 180, 760); r1.addColorStop(0, "rgba(124,196,185,0.20)"); r1.addColorStop(1, "rgba(124,196,185,0)");
+    ctx.fillStyle = r1; ctx.fillRect(0, 0, W, H);
+    var r2 = ctx.createRadialGradient(0, H - 260, 0, 0, H - 260, 820); r2.addColorStop(0, "rgba(224,183,106,0.16)"); r2.addColorStop(1, "rgba(224,183,106,0)");
+    ctx.fillStyle = r2; ctx.fillRect(0, 0, W, H);
+    // Chữ "0" khổng lồ mờ phía sau: dấu của cuốn sách "từ số 0"
+    ctx.save(); ctx.globalAlpha = 0.045; ctx.fillStyle = MAU.chu; ctx.font = F.td(1500); ctx.textAlign = "center"; ctx.fillText("0", W * 0.62, H * 0.78); ctx.restore();
+  }
+  function veDau(ctx, nhanPhai) {
+    ctx.textBaseline = "alphabetic";
+    ctx.font = F.nhan(30, true); ctx.fillStyle = MAU.chu; ctx.letterSpacing = "4px";
+    ctx.fillText("KINH TẾ TỪ SỐ 0", LE, 250);
+    if (nhanPhai) { ctx.fillStyle = MAU.nhat; ctx.textAlign = "right"; ctx.fillText(nhanPhai.toUpperCase(), W - LE, 250); ctx.textAlign = "left"; }
+    ctx.letterSpacing = "0px";
+    ctx.fillStyle = MAU.vang; ctx.fillRect(LE, 276, 64, 5);
+  }
+  function veChan(ctx, anh, loiMoi) {
+    var y = H - 340;
+    ctx.strokeStyle = MAU.vien; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(LE, y); ctx.lineTo(W - LE, y); ctx.stroke();
+    var r = 42, cx = LE + r, cy = y + 82;
+    if (anh) { ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.clip(); ctx.drawImage(anh, cx - r, cy - r, 2 * r, 2 * r); ctx.restore(); }
+    var x = anh ? cx + r + 26 : LE;
+    ctx.font = F.nhan(30, true); ctx.fillStyle = MAU.chu; ctx.fillText(loiMoi, x, cy - 8);
+    ctx.font = F.nhan(27); ctx.fillStyle = MAU.bien; ctx.fillText(URL_SACH.replace(/^https?:\/\//, "").replace(/\/$/, ""), x, cy + 34);
+  }
+
+  /* Xếp các khối vào vùng [tren, duoi], tự thu nhỏ chữ cho vừa, rồi căn giữa theo chiều dọc. */
+  function xep(ctx, khoi, tren, duoi) {
+    var ti = 1, tong;
+    for (ti = 1.3; ti > 0.55; ti -= 0.05) { tong = khoi.reduce(function (a, k) { return a + k.cao(ctx, ti); }, 0); if (tong <= duoi - tren) break; }
+    var y = tren + Math.max(0, (duoi - tren - tong) / 2) * 0.8;
+    khoi.forEach(function (k) { var h = k.cao(ctx, ti); k.ve(ctx, y, h); y += h; });
+  }
+
+  function taiAnh(src) { return new Promise(function (ok) { if (!src) return ok(null); var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = src; }); }
+  function choFont() {
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    var mau = "Kinh tế từ số 0 Ếệ ộ ữ ỹ 0123456789";
+    return Promise.all([F.td(80), F.sach(40), F.sach(40, true), F.sach(40, false, true), F.nhan(30), F.nhan(30, true)].map(function (f) { return document.fonts.load(f, mau).catch(function () {}); }));
+  }
+
+  /* Biểu đồ SVG của trang -> ảnh: chép màu đã tính (đã giải biến CSS) vào từng phần tử, vì ảnh SVG không đọc được CSS của trang. */
+  // Đọc màu theo nền tối (story luôn tối): đổi tạm data-theme, tắt transition, đọc xong trả lại ngay trong cùng một nhịp, nên màn hình không nháy.
+  function voiNenToi(fn) {
+    var r = document.documentElement, cu = r.getAttribute("data-theme");
+    r.classList.add("story-chup"); r.setAttribute("data-theme", "dark");
+    try { return fn(); } finally { if (cu === null) r.removeAttribute("data-theme"); else r.setAttribute("data-theme", cu); r.classList.remove("story-chup"); }
+  }
+  var THUOC_TINH = ["fill", "stroke", "stroke-width", "stroke-dasharray", "stroke-linejoin", "stroke-linecap", "opacity", "fill-opacity", "stroke-opacity", "font-size", "font-weight", "text-anchor", "dominant-baseline"];
+  function svgThanhAnh(svg) {
+    var vb = svg.viewBox && svg.viewBox.baseVal; if (!vb || !vb.width) return Promise.resolve(null);
+    var c = svg.cloneNode(true), goc = svg.querySelectorAll("*"), ban = c.querySelectorAll("*");
+    voiNenToi(function () { goc.forEach(function (e, k) { var cs = getComputedStyle(e), o = ban[k]; if (!o) return; THUOC_TINH.forEach(function (p) { o.style.setProperty(p, cs.getPropertyValue(p)); }); o.style.fontFamily = "system-ui, sans-serif"; }); });
+    c.setAttribute("xmlns", "http://www.w3.org/2000/svg"); c.setAttribute("width", vb.width * 2); c.setAttribute("height", vb.height * 2);
+    var t = c.querySelector("title"); if (t) t.remove();
+    var url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(c)], { type: "image/svg+xml" }));
+    return taiAnh(url).then(function (i) { URL.revokeObjectURL(url); return i ? { anh: i, w: vb.width, h: vb.height } : null; });
+  }
+
+  /* Lưới ô kiểu .cho-100 (chợ 100 người, làng 99 người): chép màu nền, viền và chữ của từng ô để vẽ lại trên canvas. */
+  function layLuoi(el) {
+    var g = Array.prototype.find.call(el.querySelectorAll(".cho-100"), function (x) { return x.getBoundingClientRect().width > 0; });
+    if (!g) return null;
+    var o = g.children, cot = getComputedStyle(g).gridTemplateColumns.split(" ").length || 10;
+    var ds = voiNenToi(function () {
+      return Array.prototype.map.call(o, function (e) { var cs = getComputedStyle(e); return { t: e.textContent.trim(), nen: cs.backgroundColor, vien: cs.outlineStyle !== "none" ? cs.outlineColor : (cs.boxShadow.match(/rgba?\([^)]*\)|#\w+/) || [null])[0], chu: cs.color }; });
+    });
+    return { cot: cot, o: ds };
+  }
+  var thongTin = {
+    cauHoi: chu(document.querySelector(".cau-hoi-mo")),
+    ten: chu(document.querySelector(".trang h1")),
+    soTrang: chu(document.querySelector(".so-trang")),
+    danSo: chu(document.getElementById("so-nguoi"))
+  };
+
+  /* --- Ba kiểu story --- */
+  function storyCauHoi(ctx) {
+    veDau(ctx, thongTin.soTrang);
+    var mo = chu(document.querySelector(".dan-nhap"));
+    var khoi = [
+      khoiChu([{ t: "CÂU HỎI NGÂY THƠ" }], function (s) { return F.nhan(s, true); }, 30, 1.3, function () { return MAU.vang; }),
+      khoiCach(28),
+      khoiChu([{ t: thongTin.cauHoi }], function (s) { return F.td(s); }, 92, 1.14, function () { return MAU.chu; }),
+      khoiCach(70),
+      khoiChu([{ t: "Trang trả lời: " }, { t: thongTin.ten, b: true }], function (s, g) { return F.nhan(s, g.b); }, 36, 1.35, function () { return MAU.bien; }),
+      khoiCach(22),
+      khoiChu([{ t: catCau(mo, 240) }], function (s) { return F.sach(s); }, 40, 1.5, function () { return MAU.nhat; }, 7)
+    ];
+    if (thongTin.danSo) khoi.push(khoiCach(40), khoiChu([{ t: thongTin.danSo, b: true }, { t: "  người trên hành tinh ở trang này" }], function (s, g) { return g.b ? F.td(s * 1.6) : F.nhan(s); }, 30, 1.6, function (g) { return g.b ? MAU.bien : MAU.nhat; }));
+    xep(ctx, khoi, 350, H - 390);
+    return "Bạn sẽ trả lời thế nào?";
+  }
+
+  function storyManh(ctx, el) {
+    veDau(ctx, thongTin.soTrang || "Bìa");
+    var p = el.querySelectorAll("p:not(.nhan)"), cuoi = p[p.length - 1];
+    var segs = cuoi ? doan(cuoi) : [{ t: "" }], tong = segs.reduce(function (a, s) { return a + s.t.length; }, 0);
+    if (tong > 520) segs = [{ t: catCau(chu(cuoi), 520) }];
+    var laBia = !thongTin.soTrang;
+    var khoi = [
+      khoiChu([{ t: chu(el.querySelector(".nhan")).toUpperCase() }], function (s) { return F.nhan(s, true); }, 28, 1.35, function () { return MAU.vang; }),
+      khoiCach(30),
+      laBia ? khoiCach(0) : khoiChu([{ t: "Được cộng 100 nghìn thì người kia bị trừ 100 nghìn. Sao kinh tế lại không phải trò chơi tổng bằng không?" }], function (s) { return F.td(s); }, 58, 1.18, function () { return MAU.chu; }),
+      khoiCach(laBia ? 10 : 56),
+      { cao: function (c, ti) { this._t = ti; return 70 * ti; }, ve: function (c, y) { c.font = F.td(150 * this._t); c.fillStyle = MAU.vang; c.fillText("“", LE - 8, y + 105 * this._t); } },
+      khoiChu(segs, function (s, g) { return laBia ? F.td(s * 1.45) : F.sach(s, g.b, g.i); }, 42, laBia ? 1.74 : 1.5, function (g) { return g.b || g.i ? MAU.vang : MAU.chu; })
+    ];
+    xep(ctx, khoi, 350, H - 390);
+    return "Câu hỏi này chưa có lời đáp. Đi tìm cùng mình?";
+  }
+
+  function storyKetQua(ctx, el, bd) {
+    veDau(ctx, thongTin.soTrang);
+    var khoi = [];
+    if (thongTin.cauHoi) khoi.push(khoiChu([{ t: thongTin.cauHoi }], function (s) { return F.nhan(s); }, 30, 1.4, function () { return MAU.bien; }, 3), khoiCach(36));
+    khoi.push(
+      khoiChu([{ t: "MÌNH VỪA THỬ" }], function (s) { return F.nhan(s, true); }, 28, 1.3, function () { return MAU.vang; }),
+      khoiCach(16),
+      khoiChu([{ t: chu(el.querySelector(":scope > .nhan")) || thongTin.ten }], function (s) { return F.td(s); }, 64, 1.16, function () { return MAU.chu; }, 4)
+    );
+    // Tham số người đọc đã chọn: nút đang bấm + thanh kéo
+    var thamSo = [];
+    el.querySelectorAll('.chip[aria-pressed="true"], .chon-che-do [aria-checked="true"]').forEach(function (c) { if (c.offsetParent) thamSo.push(chu(c)); });
+    el.querySelectorAll(".thanh").forEach(function (t) { if (!t.offsetParent) return; var a = chu(t.querySelector("label span")), b = chu(t.querySelector("output")); if (a && b) thamSo.push(a + " · " + b); });
+    thamSo = thamSo.slice(0, 6);
+    if (thamSo.length) khoi.push(khoiCach(34), {
+      cao: function (c, ti) {
+        var s = 28 * ti, x = 0, hang = 1, rong = W - 2 * LE; c.font = F.nhan(s, true); this._s = s; this._vt = [];
+        var self = this;
+        thamSo.forEach(function (t) { var w = c.measureText(t).width + 40 * ti; if (x + w > rong && x > 0) { hang++; x = 0; } self._vt.push({ t: t, x: x, hang: hang - 1, w: w }); x += w + 14; });
+        this._h = s * 2; return hang * (this._h + 14);
+      },
+      ve: function (c, y) {
+        var s = this._s, h = this._h; c.font = F.nhan(s, true);
+        this._vt.forEach(function (v) { var yy = y + v.hang * (h + 14); tron(c, LE + v.x, yy, v.w, h, h / 2); c.fillStyle = "rgba(124,196,185,0.14)"; c.fill(); c.strokeStyle = "rgba(124,196,185,0.55)"; c.lineWidth = 2; c.stroke(); c.fillStyle = MAU.bien; c.fillText(v.t, LE + v.x + 20 * (s / 28), yy + h * 0.66); });
+      }
+    });
+    if (bd) khoi.push(khoiCach(34), {
+      cao: function (c, ti) { this._w = (W - 2 * LE) * Math.max(0.75, ti); this._h = this._w * bd.h / bd.w; return this._h + 32; },
+      ve: function (c, y) { var x = (W - this._w) / 2, p = 16; tron(c, x - p, y, this._w + 2 * p, this._h + 2 * p, 22); c.fillStyle = MAU.khoi; c.fill(); c.strokeStyle = MAU.vien; c.lineWidth = 2; c.stroke(); c.drawImage(bd.anh, x, y + p, this._w, this._h); }
+    });
+    var luoi = layLuoi(el);
+    if (luoi && !bd) khoi.push(khoiCach(34), {
+      cao: function (c, ti) { var rong = (W - 2 * LE) * Math.min(1, 0.8 * ti); this._k = rong / luoi.cot; this._r = rong; return Math.ceil(luoi.o.length / luoi.cot) * this._k; },
+      ve: function (c, y) {
+        var k = this._k, x0 = (W - this._r) / 2, p = Math.max(2, k * 0.06);
+        c.textAlign = "center"; c.textBaseline = "middle"; c.font = (k * 0.5) + "px system-ui, 'Noto Color Emoji', sans-serif";
+        luoi.o.forEach(function (v, i) {
+          var x = x0 + (i % luoi.cot) * k, yy = y + Math.floor(i / luoi.cot) * k;
+          tron(c, x + p, yy + p, k - 2 * p, k - 2 * p, k * 0.16);
+          c.fillStyle = v.nen && v.nen !== "rgba(0, 0, 0, 0)" ? v.nen : MAU.khoi; c.fill();
+          if (v.vien) { c.strokeStyle = v.vien; c.lineWidth = Math.max(2, k * 0.05); c.stroke(); }
+          if (v.t) { c.fillStyle = v.chu || MAU.chu; c.fillText(v.t, x + k / 2, yy + k / 2 + 1); }
+        });
+        c.textAlign = "left"; c.textBaseline = "alphabetic";
+      }
+    });
+    // Ô số liệu
+    var o = [];
+    el.querySelectorAll(".do > div").forEach(function (d) { if (d.offsetParent && d.querySelector("b")) o.push({ so: chu(d.querySelector("b")), nhan: chu(d.querySelector("span")), vang: d.classList.contains("vang-chu") }); });
+    o = o.slice(0, 4);
+    if (o.length) khoi.push(khoiCach(34), {
+      cao: function (c, ti) {
+        var cot = o.length === 4 ? 2 : o.length, gap = 20, rong = (W - 2 * LE - gap * (cot - 1)) / cot, s = 76 * ti * (cot === 3 ? 0.82 : 1), sn = 27 * ti;
+        this._c = { cot: cot, gap: gap, rong: rong, s: s, sn: sn };
+        var self = this, caoMax = 0;
+        o.forEach(function (v) { v._d = ngatDong(c, [{ t: v.nhan }], rong - 44, function () { return F.nhan(sn); }).slice(0, 4); caoMax = Math.max(caoMax, s * 1.15 + v._d.length * sn * 1.35 + 56); });
+        this._oh = caoMax; return Math.ceil(o.length / cot) * (caoMax + gap);
+      },
+      ve: function (c, y) {
+        var k = this._c, oh = this._oh;
+        o.forEach(function (v, i) {
+          var x = LE + (i % k.cot) * (k.rong + k.gap), yy = y + Math.floor(i / k.cot) * (oh + k.gap);
+          tron(c, x, yy, k.rong, oh, 22); c.fillStyle = v.vang ? "rgba(224,183,106,0.12)" : MAU.khoi; c.fill(); c.strokeStyle = v.vang ? "rgba(224,183,106,0.6)" : MAU.vien; c.lineWidth = 2; c.stroke();
+          c.font = F.td(k.s); c.fillStyle = v.vang ? MAU.vang : MAU.chu;
+          var so = v.so; while (c.measureText(so).width > k.rong - 44 && so.length > 2) { c.font = F.td(k.s *= 0.92); }
+          c.fillText(so, x + 22, yy + 22 + k.s * 0.95);
+          veDong(c, v._d, x + 22, yy + 34 + k.s * 1.15 + k.sn * 0.9, k.sn * 1.35, function () { return F.nhan(k.sn); }, function () { return MAU.nhat; });
+        });
+      }
+    });
+    var kl = el.querySelector(".ket-luan");
+    if (kl && chu(kl)) {
+      var segs = doan(kl); if (chu(kl).length > 330) segs = [{ t: catCau(chu(kl), 330) }];
+      khoi.push(khoiCach(40), khoiChu(segs, function (s, g) { return F.sach(s, g.b, g.i); }, 40, 1.48, function (g) { return g.b ? MAU.vang : MAU.chu; }));
+    }
+    xep(ctx, khoi, 340, H - 390);
+    return "Thử tự tay chỉnh số ở trang " + (thongTin.soTrang.replace(/\D/g, "") || "này");
+  }
+
+  /* --- Tạo ảnh, mở hộp xem trước --- */
+  var tepHienTai = null, urlAnh = null;
+  function taoStory(kieu, el, nut) {
+    nut.disabled = true; var chuCu = nut.innerHTML; nut.textContent = "Đang vẽ…";
+    var bdSvg = kieu === "kq" ? Array.prototype.find.call(el.querySelectorAll("svg.bieu-do"), function (s) { return s.getBoundingClientRect().width > 0; }) : null;
+    Promise.all([choFont(), taiAnh(anhTacGia), bdSvg ? svgThanhAnh(bdSvg) : null]).then(function (r) {
+      var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+      var ctx = cv.getContext("2d"); veNen(ctx);
+      var loiMoi = kieu === "hoi" ? storyCauHoi(ctx) : kieu === "manh" ? storyManh(ctx, el) : storyKetQua(ctx, el, r[2]);
+      veChan(ctx, r[1], loiMoi);
+      cv.toBlob(function (b) {
+        nut.disabled = false; nut.innerHTML = chuCu;
+        if (!b) return;
+        var ten = "kinh-te-tu-so-0-" + (document.body.getAttribute("data-slug") || "story") + "-" + kieu + ".png";
+        tepHienTai = new File([b], ten, { type: "image/png" });
+        if (urlAnh) URL.revokeObjectURL(urlAnh);
+        urlAnh = URL.createObjectURL(b);
+        document.getElementById("story-anh").src = urlAnh;
+        var tai = document.getElementById("story-tai"); tai.href = urlAnh; tai.download = ten;
+        var coChiaSe = navigator.canShare && navigator.canShare({ files: [tepHienTai] });
+        document.getElementById("story-chia-se").hidden = !coChiaSe;
+        document.getElementById("story-meo").innerHTML = coChiaSe
+          ? "Bấm <b>Chia sẻ</b>, chọn Facebook rồi chọn <b>Tin</b>. Muốn bạn bè bấm vào được thì chép link, rồi thêm nhãn dán <b>Liên kết</b> trong Tin."
+          : "Tải ảnh về rồi đăng lên Tin Facebook. Trên điện thoại sẽ có nút <b>Chia sẻ</b> thẳng vào Facebook.";
+        hop.showModal();
+      }, "image/png");
+    }).catch(function () { nut.disabled = false; nut.innerHTML = chuCu; });
+  }
+
+  document.getElementById("story-chia-se").addEventListener("click", function () {
+    if (!tepHienTai) return;
+    navigator.share({ files: [tepHienTai] }).catch(function () {});
+  });
+  document.getElementById("story-link").addEventListener("click", function () {
+    var b = this, xong = function () { b.textContent = "Đã chép link"; setTimeout(function () { b.textContent = "Chép link"; }, 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(urlTrang).then(xong, function () { prompt("Chép link này:", urlTrang); });
+    else prompt("Chép link này:", urlTrang);
+  });
+  document.getElementById("story-dong").addEventListener("click", function () { hop.close(); });
+  hop.addEventListener("click", function (e) { if (e.target === hop) hop.close(); });
+
+  /* --- Gắn nút --- */
+  var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 15V8m0 0-3 3m3-3 3 3"/></svg>';
+  function nutStory(chuNut, kieu, el) {
+    var hang = document.createElement("div"); hang.className = "story-hang";
+    var n = document.createElement("button"); n.type = "button"; n.className = "nut-story"; n.innerHTML = ICON + "<span>" + chuNut + "</span>";
+    n.addEventListener("click", function () { taoStory(kieu, el, n); });
+    hang.appendChild(n); return hang;
+  }
+  document.querySelectorAll(".thu:not([data-khong-story])").forEach(function (el) { if (!el.querySelector(".do, svg.bieu-do, .cho-100, .ket-luan")) return; el.appendChild(nutStory("Story kết quả này", "kq", el)); });
+  document.querySelectorAll(".cau-hoi-lon:not([data-khong-story])").forEach(function (el) { el.appendChild(nutStory("Story mảnh ghép", "manh", el)); });
+  var lat = document.querySelector(".trang .lat");
+  if (lat && thongTin.cauHoi) { var h = nutStory("Chia sẻ câu hỏi này lên story", "hoi", null); h.classList.add("story-cuoi"); lat.parentNode.insertBefore(h, lat); }
+})();
+</script>

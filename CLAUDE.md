@@ -15,6 +15,8 @@ Dự án 100% AI code. Novian đặt câu hỏi, Claude dựng trang trả lời
 - Kiến thức chuẩn vi mô/vĩ mô, có nguồn thật; ưu tiên ý từ người đoạt Nobel kinh tế. Không bịa trích dẫn.
 - **Khái niệm nối trang.** Khái niệm mới của trang khai ở `khaiNiem` trong `meta.json` (`id`, `ten`, `en`, `nghia` 1–2 câu), chỗ định nghĩa trong `Trang.astro` mang `id="kn-<id>"`. Trang sau nhắc lại thì viết `<KN id="<id>">chữ</KN>` (import `../../components/KN.astro`), KHÔNG ghi kiểu "(…, trang 1)": bấm vào hiện thẻ định nghĩa ngay tại chỗ, kèm link về đúng đoạn ở trang cũ. `pnpm kiem` soát id.
 - **Câu chữ:** soát theo `docs/van-phong.md` (19 điều + bảng lỗi đã gặp) trước khi mở PR; gặp lỗi mới thì thêm vào bảng.
+- **Story chia sẻ** (`src/components/Story.astro`, gắn sẵn trong `Sach.astro`): tự thêm nút tạo ảnh 1080×1920 vào mọi khối `.thu` (có `.do`, `svg.bieu-do`, `.cho-100` hoặc `.ket-luan`), mọi `.cau-hoi-lon`, và cuối trang (câu hỏi). Trang mới cứ dùng đúng các lớp đó là có story, không viết thêm gì. Khối không muốn có nút: `data-khong-story`. Điện thoại mở bảng chia sẻ (Web Share API, tệp PNG) → Facebook → Tin; máy tính tải ảnh.
+- `cauHoi` viết gọn, rõ, một hai câu (Novian 30/11); nếu đoạn `.dan-nhap` đáp lại kiểu "Đúng một nửa" thì câu hỏi phải giữ phần "…, đúng không?" tương ứng.
 - Mục lục giấu sau nút ☰, chỉ hiện trang đã mở (lưu ở trình duyệt người đọc).
 
 ## Thêm một trang

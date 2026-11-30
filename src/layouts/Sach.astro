@@ -2,6 +2,7 @@
 // Khung chung của mọi trang: nút mục lục (giấu), nút sáng/tối (absolute), thẻ tác giả.
 import '../styles/sach.css';
 import { duongTep } from '../lib/trang';
+import Story from '../components/Story.astro';
 interface Props { tieuDe: string; moTa: string; slug: string }
 const { tieuDe, moTa, slug } = Astro.props;
 ---
@@ -50,6 +51,8 @@ const { tieuDe, moTa, slug } = Astro.props;
     <a class="kn-doc-lai" id="tkn-link" href="#"></a>
     <button class="kn-dong" type="button" popovertarget="the-kn" popovertargetaction="hide" aria-label="Đóng">×</button>
   </div>
+
+  <Story />
 
   <footer class="tac-gia">
     <img src={duongTep('tac-gia.webp')} alt="Ảnh chân dung Novian" width="52" height="52">
