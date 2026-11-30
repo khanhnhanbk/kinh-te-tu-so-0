@@ -15,18 +15,18 @@ Chạy ở máy: `pnpm install`, rồi `pnpm dev`. Mỗi trang là một thư m�
 | # | Câu hỏi mở trang | Tên trang | Trang cha |
 |---|---|---|---|
 | 0 | (bìa) | Kinh tế từ số 0 | |
-| 1 | Nếu thế giới chưa có một ai, thì có kinh tế không? | Thế giới không có gì cả | bìa |
-| 2 | Có người đầu tiên và một ngân hàng đầu tiên, thì tiền đã xuất hiện được chưa? | Ngân hàng của một người | 1 |
-| 3 | Người thứ hai xuất hiện: một người trồng rau, một người đánh cá, phải đổi cho nhau mới sống được. Tiền đóng vai trò gì? Vì sao họ đổi được với nhau, hay cả hai cùng chết? | Rau đổi cá | 2 |
-| 4 | Sao hai người lại trùng hợp bổ sung cho nhau vậy? Nếu một người vừa trồng rau vừa nuôi cá, còn người kia làm việc có vẻ không liên quan, như may áo hay xây nhà, thì có đổi được không, và người đó có sống được không? | Người may áo | 3 |
-| 5 | Tiền chưa xuất hiện vì chưa cần thiết, đúng không? Giờ thêm một người nữa, thế giới có ba người. Giúp mình dựng thế cân bằng trước đã. | Ba người, ba món | 4 |
-| 6 | Lên 100 hay 1.000 người thì đổi vòng rất khó. Đó có phải là lý do tiền xuất hiện, và đồng tiền đầu tiên ra đời thế nào? | Đồng tiền đầu tiên | 5 |
-| 7 | Muối thành tiền chung, nhưng ai làm ra muối đó? | Ai làm ra muối? | 6 |
-| 8 | Có 100 người thì sao phải đổi? Một người cướp hết của 99 người thì sao? | Kẻ cướp và 99 người | 6 |
-| 9 | Sao cướp 100% lại chẳng được gì, con số 35% từ đâu ra? Mà 99 người đâu có giống nhau. | Nhìn kỹ vụ cướp | 8 |
-| 10 | Ở trang người may áo, kết cục chỉ có hai: Chi đủ sống hoặc Chi không đủ sống. Còn An thì luôn đủ sống nếu làm ra đủ ăn, đúng không? Vậy sao trong cuộc sống hiện đại, nông dân lại nghèo hơn người làm dịch vụ? | Được mùa mất giá | 4 |
-| 11 | Muối được làm ra, có giá trị và đã thành tiền. Vậy ngân hàng ở đâu, có vai trò gì, và nó xuất hiện vì lý do gì? | Người giữ kho muối | 7 |
-| 12 | Cái phiếu nợ và cái tiền giấy khác nhau chỗ nào? | Phiếu nợ thành tiền giấy | 11 |
-| 13 | Từ năm 1971, tiền giấy lớn không đổi ra vàng nữa. Tại sao Mỹ có thể làm điều này, và tại sao người ta vẫn tin đô la Mỹ? | Mỹ đóng kho vàng | 12 |
-| 14 | Xưa 35 đô la một ounce vàng, bây giờ hơn 3.000 đô la. Vậy là lạm phát 100 lần, đúng không? | Vàng lên gấp trăm lần | 13 |
-| 15 | Kể lại giúp mình mấy lần đổi tiền ở Việt Nam, khoảng 1976 đến 1999. | Ba lần đổi tiền | 14 |
+| 1 | Nếu thế giới chưa có ai, thì có kinh tế không? | Thế giới không có gì cả | bìa |
+| 2 | Có một người và một ngân hàng, thì đã có tiền chưa? | Ngân hàng của một người | 1 |
+| 3 | Một người trồng rau, một người đánh cá: vì sao họ đổi được cho nhau, khi nào thì không, và tiền nằm ở đâu? | Rau đổi cá | 2 |
+| 4 | Hai người khớp nhau quá đẹp. Nếu một người tự lo đủ rau cá, người kia chỉ biết may áo, thì người may áo có sống được không? | Người may áo | 3 |
+| 5 | Hai người thì chưa cần tiền, đúng không? Thêm người thứ ba thì ba người đổi cho nhau thế nào? | Ba người, ba món | 4 |
+| 6 | Càng đông người, đổi vòng càng khó. Có phải vì vậy mà tiền ra đời, và đồng tiền đầu tiên ra đời thế nào? | Đồng tiền đầu tiên | 5 |
+| 7 | Sau 40 ngày, mọi ô đều thành muối, đúng không? Vậy ai làm ra muối? | Ai làm ra muối? | 6 |
+| 8 | Có 100 người thì sao phải đổi? Một người cướp hết của 99 người kia thì sao? | Kẻ cướp và 99 người | 6 |
+| 9 | Sao cướp hết lại chẳng được gì, con số 35% từ đâu ra? Mà 99 người đâu ai giống ai. | Nhìn kỹ vụ cướp | 8 |
+| 10 | Người làm ruộng luôn đủ ăn, đúng không? Vậy sao ngày nay nông dân lại nghèo hơn người làm dịch vụ? | Được mùa mất giá | 4 |
+| 11 | Muối đã thành tiền. Vậy ngân hàng ra đời từ đâu, và để làm gì? | Người giữ kho muối | 7 |
+| 12 | Phiếu nợ và tiền giấy khác nhau chỗ nào? | Phiếu nợ thành tiền giấy | 11 |
+| 13 | Từ năm 1971, đô la không đổi ra vàng nữa. Sao Mỹ làm được, và sao người ta vẫn tin đô la? | Mỹ đóng kho vàng | 12 |
+| 14 | Vàng từ 35 lên hơn 3.000 đô la một ounce. Vậy là lạm phát 100 lần, đúng không? | Vàng lên gấp trăm lần | 13 |
+| 15 | Việt Nam đã đổi tiền mấy lần, và mỗi lần ra sao? | Ba lần đổi tiền | 14 |
