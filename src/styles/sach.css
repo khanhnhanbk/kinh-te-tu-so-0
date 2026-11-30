@@ -398,3 +398,10 @@ strong[id^="kn-"]:target { outline: none; background: var(--vang-nen); box-shado
 .story-dong { position: absolute; top: 0.5rem; right: 0.5rem; width: 2.25rem; height: 2.25rem; border: 0; border-radius: 50%; background: none; color: var(--muc-nhat); font-size: 1.5rem; line-height: 1; cursor: pointer; }
 .story-dong:hover { background: var(--giay-2); }
 .story-chup *, .story-chup *::before, .story-chup *::after { transition: none !important; animation: none !important; }
+/* Trang 16: chợ đô la (vùng hàng rào ±5%, phần Nhà nước bù), bộ ba bất khả thi */
+.bieu-do .vung-rao { fill: var(--bien); opacity: 0.13; }
+.bieu-do .thieu { stroke: #c0504d; stroke-width: 5; stroke-linecap: round; }
+.bieu-do .cham-mo { fill: none; stroke: var(--muc-nhat); stroke-width: 2; stroke-dasharray: 3 3; }
+.chu-giai .dau.rao { background: var(--bien); opacity: 0.3; height: 0.7rem; }
+.chu-giai .dau.thieu { background: #c0504d; }
+.chip.bi-bo { text-decoration: line-through; opacity: 0.55; }

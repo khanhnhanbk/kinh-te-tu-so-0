@@ -30,3 +30,4 @@ Chạy ở máy: `pnpm install`, rồi `pnpm dev`. Mỗi trang là một thư m�
 | 13 | Từ năm 1971, đô la không đổi ra vàng nữa. Sao Mỹ làm được, và sao người ta vẫn tin đô la? | Mỹ đóng kho vàng | 12 |
 | 14 | Vàng từ 35 lên hơn 3.000 đô la một ounce. Vậy là lạm phát 100 lần, đúng không? | Vàng lên gấp trăm lần | 13 |
 | 15 | Việt Nam đã đổi tiền mấy lần, và mỗi lần ra sao? | Ba lần đổi tiền | 14 |
+| 16 | Tỷ giá hối đoái là gì, và ai quyết định nó? | Giá của đồng đô la | 15 |

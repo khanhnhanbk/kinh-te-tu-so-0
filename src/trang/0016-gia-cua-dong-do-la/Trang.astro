@@ -1,0 +1,245 @@
+---
+// Trang 16: Giá của đồng đô la. Câu hỏi, số dân, trang cha nằm ở meta.json cùng thư mục.
+import KN from '../../components/KN.astro';
+---
+
+  <p class="dan-nhap">Tỷ giá chỉ là một cái giá, giống giá ký gạo. Khác ở chỗ món hàng đem ra mua bán là một đồng tiền khác. Cuối tháng 11/2026, một đô la Mỹ đổi được khoảng 25.700 đồng. Ai quyết con số đó? Chợ quyết là chính; Ngân hàng Nhà nước dựng hàng rào hai bên và đứng sẵn với một kho đô la.</p>
+
+  <h2>Một cái giá, chỉ là món hàng lạ</h2>
+  <p>Khi 1 con cá đổi được 2 bó rau, ta có <KN id="gia-tuong-doi">giá tương đối</KN> giữa cá và rau. Tỷ giá là đúng thứ đó, chỉ thay cá và rau bằng hai đồng tiền: 1 đô la đổi 25.700 đồng. Giá của một đồng tiền tính bằng đồng tiền khác gọi là <strong id="kn-ty-gia-hoi-doai">tỷ giá hối đoái</strong> <em class="tn">(exchange rate)</em>, gọi tắt là tỷ giá.</p>
+  <p>Cách đọc dễ nhầm: con số đi lên nghĩa là <em>đô la</em> đắt lên, còn tiền đồng rẻ đi. Từ 24.000 lên 25.700 đồng một đô la, tức là cùng một đô la phải trả thêm 1.700 đồng, nên ta nói tiền đồng mất giá.</p>
+
+  <h2>Ai cần đô la, ai có đô la</h2>
+  <p>Giá ký gạo do người mua và người bán gạo kéo qua kéo lại. Giá đô la cũng vậy, chỉ là chợ của nó nằm trong hệ thống ngân hàng.</p>
+  <div class="bang"><table>
+    <thead><tr><th>Cần mua đô la</th><th>Mang đô la tới bán</th></tr></thead>
+    <tbody>
+      <tr><td>Công ty nhập xăng, máy móc, linh kiện</td><td>Công ty xuất điện thoại, quần áo, cà phê</td></tr>
+      <tr><td>Gia đình gửi con đi du học, người đi du lịch</td><td>Người nhà ở nước ngoài gửi tiền về (kiều hối)</td></tr>
+      <tr><td>Công ty trả nợ vay nước ngoài</td><td>Nhà đầu tư nước ngoài mang vốn vào mở nhà máy</td></tr>
+      <tr><td>Người muốn cất đô la, vàng để giữ giá trị</td><td>Khách nước ngoài sang Việt Nam du lịch</td></tr>
+    </tbody>
+  </table></div>
+  <p>Bên trái đông lên thì đô la đắt lên, bên phải đông lên thì đô la rẻ đi. Nếu không ai can thiệp, tỷ giá dừng ở mức mà lượng đô la người ta muốn mua đúng bằng lượng đô la người ta muốn bán: <KN id="can-bang">trạng thái cân bằng</KN> của <KN id="cho">chợ</KN> đô la.</p>
+
+  <h2>Hàng rào của Ngân hàng Nhà nước</h2>
+  <p>Ở Việt Nam, chợ không được chạy hoàn toàn tự do. Mỗi sáng từ ngày 4/1/2016, Ngân hàng Nhà nước công bố một mức mốc gọi là <strong id="kn-ty-gia-trung-tam">tỷ giá trung tâm</strong> <em class="tn">(central exchange rate)</em>. Mốc này tính từ tỷ giá bình quân các ngân hàng mua bán với nhau hôm trước, có tham chiếu tỷ giá của một số đồng tiền nước có buôn bán, vay nợ, đầu tư lớn với Việt Nam. Các ngân hàng thương mại chỉ được mua bán đô la trong khoảng ±5% quanh mốc đó (từ 17/10/2022; trước đó là ±3%). Với mốc khoảng 25.700, hàng rào nằm ở khoảng 24.400 và 27.000 đồng.</p>
+  <p>Nếu chợ muốn đẩy giá vượt hàng rào thì sao? Ngân hàng Nhà nước phải tự mang đô la ra bán cho đủ, lấy từ kho của mình. Kho ngoại tệ đó gọi là <strong id="kn-du-tru-ngoai-hoi">dự trữ ngoại hối</strong> <em class="tn">(foreign exchange reserves)</em>. Cuối năm 2025 kho của Việt Nam có khoảng 86 tỷ đô la, theo số liệu Ngân hàng Thế giới. Thử làm chợ đô la một tháng.</p>
+
+  <div class="thu" id="t16c">
+    <p class="nhan">Chợ đô la một tháng ở Việt Nam</p>
+    <div class="hanh-dong" id="t16c-canh" role="group" aria-label="Cảnh mẫu">
+      <button type="button" class="chip" data-c="40" data-b="40" aria-pressed="true">Tháng bình thường</button>
+      <button type="button" class="chip" data-c="46" data-b="38" aria-pressed="false">Mỹ tăng lãi suất, như 2022</button>
+      <button type="button" class="chip" data-c="40" data-b="48" aria-pressed="false">Xuất khẩu bùng nổ</button>
+      <button type="button" class="chip" data-c="55" data-b="40" aria-pressed="false">Đổ xô đi giữ đô la</button>
+    </div>
+    <div class="thanh">
+      <label for="t16c-cau"><span>Đô la người ta cần mua</span><output id="t16c-ra-cau">40 tỷ</output></label>
+      <input type="range" id="t16c-cau" min="25" max="60" step="1" value="40">
+    </div>
+    <div class="thanh">
+      <label for="t16c-cung"><span>Đô la người ta mang tới bán</span><output id="t16c-ra-cung">40 tỷ</output></label>
+      <input type="range" id="t16c-cung" min="25" max="60" step="1" value="40">
+    </div>
+    <div class="hanh-dong">
+      <button type="button" class="chip" id="t16c-rao" aria-pressed="true">Ngân hàng Nhà nước giữ hàng rào ±5%</button>
+    </div>
+    <svg class="bieu-do" id="t16c-bd" viewBox="0 0 600 300" role="img" aria-labelledby="t16c-bd-ten"><title id="t16c-bd-ten">Đường cầu và đường cung đô la theo tỷ giá, kèm vùng hàng rào ±5%</title></svg>
+    <p class="chu-giai"><span><i class="dau an"></i>Cầu: đô la muốn mua</span><span><i class="dau chi"></i>Cung: đô la muốn bán</span><span><i class="dau rao"></i>Vùng trong hàng rào</span><span><i class="dau thieu"></i>Phần Nhà nước bù</span></p>
+    <div class="do" aria-live="polite" style="margin-top:0.75rem">
+      <div><b id="t16c-cho">25.700</b><span>giá chợ muốn</span></div>
+      <div class="vang-chu"><b id="t16c-that">25.700</b><span>giá ngân hàng niêm yết</span></div>
+      <div><b id="t16c-bu">0</b><span id="t16c-bu-nhan">tỷ đô la Nhà nước bán ra</span></div>
+    </div>
+    <p class="ket-luan" id="t16c-ket" aria-live="polite"></p>
+  </div>
+  <p class="chu-nho">Mô hình, không phải số thật của một tháng cụ thể. Hai thanh kéo là lượng đô la mỗi bên muốn mua, muốn bán trong một tháng nếu giá đứng ở mốc 25.700. Cỡ 40 tỷ đô la mỗi tháng lấy gần bằng xuất khẩu của Việt Nam (khoảng 506 tỷ đô la năm 2025, theo Ngân hàng Thế giới). Giả định: đô la đắt thêm 1% thì bên mua bớt 1%, bên bán thêm 1%. Vì vậy giá chợ muốn = 25.700 × căn bậc hai của (cầu ÷ cung). Phần Nhà nước bù = cầu − cung tại hàng rào. Dự trữ 86 tỷ đô la.</p>
+
+  <p>Cảnh “Mỹ tăng lãi suất” không phải chuyện bịa. Năm 2022, Mỹ tăng lãi suất nhanh, tiền khắp thế giới chạy về đô la, đô la lên giá so với hầu hết các đồng tiền. Ở Việt Nam, Ngân hàng Nhà nước vừa nới hàng rào từ ±3% ra ±5%, vừa bán đô la ra chợ. Theo Ngân hàng Thế giới, dự trữ ngoại hối của Việt Nam từ khoảng 109 tỷ đô la cuối 2021 còn khoảng 87 tỷ cuối 2022: hơn 20 tỷ đô la đã đi ra trong một năm.</p>
+
+  <h2>Không ai có được cả ba</h2>
+  <p>Vì sao không giữ chặt tỷ giá luôn cho yên? Robert Mundell (giải Nobel kinh tế 1999) và Marcus Fleming chỉ ra từ những năm 1960 rằng một đồng tiền muốn ba thứ, nhưng chỉ được chọn hai. Muốn giữ tỷ giá cố định trong khi tiền ra vào tự do, thì lãi suất phải đi theo nước mình neo vào; muốn tự quyết lãi suất mà vẫn neo tỷ giá, thì phải chặn bớt tiền ra vào. Đó là <strong id="kn-bo-ba-bat-kha-thi">bộ ba bất khả thi</strong> <em class="tn">(impossible trinity)</em>. Bấm chọn hai thứ.</p>
+
+  <div class="thu" id="t16b">
+    <p class="nhan">Chọn hai trong ba thứ một đồng tiền muốn có</p>
+    <div class="hanh-dong" id="t16b-chon" role="group" aria-label="Ba thứ một đồng tiền muốn có">
+      <button type="button" class="chip" data-k="co-dinh" aria-pressed="false">Tỷ giá cố định</button>
+      <button type="button" class="chip" data-k="von" aria-pressed="false">Tiền ra vào tự do</button>
+      <button type="button" class="chip" data-k="lai" aria-pressed="false">Tự quyết lãi suất</button>
+    </div>
+    <p class="ket-luan" id="t16b-ket" aria-live="polite"></p>
+  </div>
+
+  <p>Ngày nay thế giới chia ba kiểu. Đô la Mỹ, đồng yên, đồng euro <em>thả nổi</em>: chợ quyết gần như hoàn toàn. Đô la Hồng Kông <em>neo cố định</em> vào đô la Mỹ từ năm 1983, giống cách cả thế giới neo vào đô la thời <KN id="he-thong-bretton-woods">Bretton Woods</KN> trước năm 1971. Việt Nam và Trung Quốc đứng giữa: <em>thả nổi có quản lý</em>, có mốc mỗi ngày, có hàng rào, và có kho đô la để giữ hàng rào.</p>
+
+  <h2>Vì sao 1 đô la bằng 25.000 đồng?</h2>
+  <p>Con số to không nói nước nào giàu. Một đô la đổi được hơn 100 yên Nhật và hơn 1.000 won Hàn Quốc, mà Nhật, Hàn đâu có nghèo. Con số to là dấu vết của lịch sử giá cả. Nhìn tỷ giá chính thức của tiền đồng theo năm:</p>
+  <div class="bang"><table>
+    <thead><tr><th>Năm</th><th>Tỷ giá</th><th>Chuyện gì xảy ra</th></tr></thead>
+    <tbody>
+      <tr><td>1986</td><td>khoảng 23</td><td>Ngay sau lần đổi tiền 1985; giá chính thức, chợ đen cao hơn nhiều</td></tr>
+      <tr><td>1989</td><td>khoảng 4.500</td><td>Hạ giá đồng tiền về gần giá chợ</td></tr>
+      <tr><td>1991</td><td>khoảng 10.100</td><td>Cuối thời <KN id="lam-phat-phi-ma">lạm phát phi mã</KN></td></tr>
+      <tr><td>2000</td><td>khoảng 14.200</td><td>Lạm phát đã xuống một chữ số</td></tr>
+      <tr><td>2010</td><td>khoảng 18.600</td><td>Lạm phát lên lại sau 2008</td></tr>
+      <tr><td>2024</td><td>khoảng 24.200</td><td>Tăng chậm, vài phần trăm mỗi năm</td></tr>
+      <tr><td>11/2026</td><td>khoảng 25.700</td><td>Tỷ giá trung tâm cuối tháng</td></tr>
+    </tbody>
+  </table></div>
+  <p>Phần lớn quãng đường từ 23 lên 25.700 đồng nằm trong 1986–1991, đúng những năm giá cả tăng gần chín lần một năm ở trang 15. Giá trong nước tăng gấp trăm gấp nghìn lần thì một đô la cũng phải đổi nhiều đồng hơn gấp chừng ấy, nếu không ai cũng mua hàng ngoại bằng đô la rẻ.</p>
+  <p>Ý đó có tên: <strong id="kn-ngang-gia-suc-mua">ngang giá sức mua</strong> <em class="tn">(purchasing power parity)</em>, do Gustav Cassel nêu năm 1918. Về lâu dài, giá ở nước nào tăng nhanh hơn thì tiền nước đó mất giá theo. Thử với số thật: từ 2000 đến 2024, <KN id="chi-so-gia-tieu-dung">chỉ số giá tiêu dùng</KN> của Việt Nam tăng từ 48,1 lên 189,7 (gấp 3,9 lần), của Mỹ từ 79,0 lên 143,9 (gấp 1,8 lần). Nếu tỷ giá chỉ đi theo chênh lệch giá, đô la phải đắt lên 3,9 ÷ 1,8 ≈ 2,2 lần, tức từ 14.168 lên khoảng 30.700 đồng. Thực tế năm 2024 chỉ khoảng 24.165 đồng, gấp 1,7 lần. Lực kéo có thật, nhưng không phải luật cứng: tiền đồng còn được đỡ bởi xuất khẩu và vốn đầu tư chảy vào.</p>
+
+  <h2>Trả lời gọn</h2>
+  <ul class="gon">
+    <li>Tỷ giá hối đoái là giá của một đồng tiền tính bằng đồng tiền khác. Số đồng đổi một đô la tăng lên nghĩa là tiền đồng mất giá.</li>
+    <li>Chợ quyết là chính: bên cần đô la (nhập khẩu, du học, trả nợ, cất giữ) và bên có đô la (xuất khẩu, kiều hối, vốn đầu tư, khách du lịch).</li>
+    <li>Ở Việt Nam, Ngân hàng Nhà nước công bố tỷ giá trung tâm mỗi sáng, cho ngân hàng mua bán trong ±5%, và bán hoặc mua đô la từ dự trữ để giữ giá trong hàng rào.</li>
+    <li>Không nước nào có cùng lúc tỷ giá cố định, tiền ra vào tự do và lãi suất tự quyết. Con số 25.000 to là dấu vết lạm phát 1986–1991, không nói nước nghèo hay giàu.</li>
+  </ul>
+
+  <div class="cau-hoi-lon">
+    <p class="nhan">Mảnh ghép thứ mười sáu cho câu hỏi ngây thơ</p>
+    <p>Đô la lên 5%: chị bán cà phê đổi mỗi đô la được thêm 5% tiền đồng, +. Anh nhập linh kiện và nhà có con du học phải trả thêm 5%, −. Nhìn đúng một ngày thì giống tổng bằng không: tiền chuyển từ người mua đô la sang người bán đô la. Nhưng vì sao ngay từ đầu chị chịu bán cà phê lấy đô la, anh chịu mua linh kiện bằng đô la? Vì cả hai phía của mỗi cuộc buôn bán đều được lợi, như <KN id="loi-the-so-sanh">lợi thế so sánh</KN> ở trang 3. Tỷ giá chỉ chia lại phần lợi đó. Cái bánh do buôn bán nướng ra; tỷ giá chỉ là con dao cắt bánh.</p>
+  </div>
+
+  <details class="gap">
+    <summary>Ghi nhớ và từ khóa</summary>
+    <ul class="gon">
+      <li>Tỷ giá là một cái giá; chợ ngoại tệ quyết là chính.</li>
+      <li>Việt Nam: tỷ giá trung tâm mỗi ngày (từ 2016), biên độ ±5% (từ 10/2022), dự trữ ngoại hối để giữ hàng rào.</li>
+      <li>Bộ ba bất khả thi: tỷ giá cố định, tiền ra vào tự do, lãi suất tự quyết; chỉ chọn được hai.</li>
+      <li>Ngang giá sức mua: về lâu dài, nước nào giá tăng nhanh hơn thì tiền mất giá theo.</li>
+    </ul>
+    <div class="bang"><table>
+      <thead><tr><th>Tiếng Việt</th><th>Tiếng Anh</th><th>Nghĩa ngắn</th></tr></thead>
+      <tbody>
+        <tr><td>Tỷ giá hối đoái</td><td>exchange rate</td><td>Giá của một đồng tiền tính bằng đồng khác</td></tr>
+        <tr><td>Tỷ giá trung tâm</td><td>central exchange rate</td><td>Mốc mỗi ngày của Ngân hàng Nhà nước</td></tr>
+        <tr><td>Biên độ tỷ giá</td><td>trading band</td><td>Hàng rào quanh mốc, đang là ±5%</td></tr>
+        <tr><td>Dự trữ ngoại hối</td><td>foreign exchange reserves</td><td>Kho ngoại tệ của ngân hàng trung ương</td></tr>
+        <tr><td>Thả nổi / neo cố định</td><td>floating / pegged</td><td>Chợ quyết / nhà nước giữ một mức</td></tr>
+        <tr><td>Bộ ba bất khả thi</td><td>impossible trinity</td><td>Ba thứ chỉ chọn được hai</td></tr>
+        <tr><td>Ngang giá sức mua</td><td>purchasing power parity</td><td>Tỷ giá đi theo chênh lệch giá cả</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+  <details class="gap">
+    <summary>Tự kiểm tra (3 câu)</summary>
+    <p><strong>1.</strong> Tỷ giá từ 25.000 lên 26.000 đồng một đô la. Tiền đồng lên giá hay mất giá? Ai vui, ai buồn?</p>
+    <details class="nho-mo"><summary>Đáp án</summary><p>Tiền đồng mất giá, vì một đô la đổi được nhiều đồng hơn. Người bán hàng ra nước ngoài và người nhận kiều hối vui; người nhập hàng, người trả nợ bằng đô la, nhà có con du học buồn.</p></details>
+    <p style="margin-top:1rem"><strong>2.</strong> Chợ muốn đẩy tỷ giá lên trên hàng rào ±5%. Ngân hàng Nhà nước làm gì để giữ, và cách đó dùng được mãi không?</p>
+    <details class="nho-mo"><summary>Đáp án</summary><p>Bán đô la từ dự trữ ngoại hối ra chợ cho đủ phần thiếu. Không dùng được mãi, vì kho có hạn; nên năm 2022 Ngân hàng Nhà nước vừa bán vừa nới hàng rào từ ±3% ra ±5%.</p></details>
+    <p style="margin-top:1rem"><strong>3.</strong> Hồng Kông neo tỷ giá và cho tiền ra vào tự do. Theo bộ ba bất khả thi, Hồng Kông phải bỏ thứ gì?</p>
+    <details class="nho-mo"><summary>Đáp án</summary><p>Quyền tự quyết lãi suất. Lãi suất ở Hồng Kông phải đi theo lãi suất Mỹ, nếu không tiền sẽ chạy sang nơi lãi cao hơn và phá mức neo.</p></details>
+  </details>
+  <details class="gap nguon">
+    <summary>Nguồn</summary>
+    <ol>
+      <li>Ngân hàng Nhà nước Việt Nam, Quyết định 2730/QĐ-NHNN (31/12/2015) về công bố tỷ giá trung tâm, áp dụng từ 4/1/2016. <a href="https://hethongphapluat.com/decision-no-2730-qd-nhnn-dated-december-31-2015.html" target="_blank" rel="noopener">hethongphapluat.com</a>.</li>
+      <li>Ngân hàng Nhà nước Việt Nam, Quyết định 1747/QĐ-NHNN (2022): biên độ tỷ giá giao ngay USD/VND từ ±3% lên ±5%, từ 17/10/2022. <a href="https://sbv.gov.vn/documents/d/sbv_portal/522040" target="_blank" rel="noopener">sbv.gov.vn</a>.</li>
+      <li>Vietstock, “Tỷ giá trung tâm USD/VND lên cao kỷ lục” (11/2026); Dân trí, “Tỷ giá trung tâm tiếp tục tăng, giá USD ngân hàng vượt 26.000 đồng” (23/11/2026). <a href="https://vietstock.vn/2026/11/ty-gia-trung-tam-usdvnd-len-cao-ky-luc-757-1517547.htm" target="_blank" rel="noopener">vietstock.vn</a>, <a href="https://dantri.com.vn/kinh-doanh/ty-gia-trung-tam-tiep-tuc-tang-gia-usd-ngan-hang-vuot-26000-dong-20261123134034948.htm" target="_blank" rel="noopener">dantri.com.vn</a>.</li>
+      <li>Ngân hàng Thế giới, World Development Indicators: tỷ giá chính thức bình quân năm (PA.NUS.FCRF), chỉ số giá tiêu dùng (FP.CPI.TOTL) của Việt Nam và Mỹ, dự trữ ngoại hối (FI.RES.TOTL.CD), xuất khẩu hàng hóa và dịch vụ (NE.EXP.GNFS.CD). <a href="https://data.worldbank.org/indicator/PA.NUS.FCRF?locations=VN" target="_blank" rel="noopener">data.worldbank.org</a>.</li>
+      <li>Robert Mundell, “Capital Mobility and Stabilization Policy under Fixed and Flexible Exchange Rates”, <em>Canadian Journal of Economics and Political Science</em> (1963); J. Marcus Fleming, “Domestic Financial Policies under Fixed and under Floating Exchange Rates”, <em>IMF Staff Papers</em> (1962). Mundell nhận giải Nobel kinh tế 1999. <a href="https://www.nobelprize.org/prizes/economic-sciences/1999/summary/" target="_blank" rel="noopener">nobelprize.org</a>.</li>
+      <li>Cơ quan Tiền tệ Hồng Kông, “Linked Exchange Rate System”: neo vào đô la Mỹ từ 17/10/1983, khoảng 7,75–7,85 đô la Hồng Kông. <a href="https://www.hkma.gov.hk/eng/key-functions/money/linked-exchange-rate-system/" target="_blank" rel="noopener">hkma.gov.hk</a>.</li>
+      <li>Gustav Cassel, “Abnormal Deviations in International Exchanges”, <em>The Economic Journal</em> (1918): ngang giá sức mua.</li>
+      <li>N. Gregory Mankiw, <em>Principles of Economics</em>, chương “Open-Economy Macroeconomics: Basic Concepts” (tỷ giá danh nghĩa, tỷ giá thực, ngang giá sức mua).</li>
+    </ol>
+  </details>
+
+<script is:inline>
+(function () {
+var NS = "http://www.w3.org/2000/svg";
+function o(id) { return document.getElementById(id); }
+function so(v, k) { return v.toLocaleString("vi-VN", { maximumFractionDigits: k == null ? 1 : k }); }
+
+/* Trò 1: chợ đô la. Cầu D(p) = cầu × mốc/p, cung S(p) = cung × p/mốc (đô la đắt thêm 1% thì mua bớt 1%, bán thêm 1%).
+   Giá chợ muốn p* = mốc × căn(cầu/cung). Có hàng rào: giá bị kẹp trong ±5%, phần chênh cầu − cung ở hàng rào do Nhà nước bù. */
+var MOC = 25700, SAN = MOC * 0.95, TRAN = MOC * 1.05, KHO = 86, rao = true;
+var bd = o("t16c-bd");
+function cau(c, p) { return c * MOC / p; }
+function cung(b, p) { return b * p / MOC; }
+function lamTron(p) { return Math.round(p / 10) * 10; }
+function veC() {
+  var c = +o("t16c-cau").value, b = +o("t16c-cung").value;
+  o("t16c-ra-cau").textContent = c + " tỷ";
+  o("t16c-ra-cung").textContent = b + " tỷ";
+  var pCho = MOC * Math.sqrt(c / b), p = rao ? Math.min(TRAN, Math.max(SAN, pCho)) : pCho;
+  var bu = cau(c, p) - cung(b, p);
+  o("t16c-cho").textContent = so(lamTron(pCho), 0);
+  o("t16c-that").textContent = so(lamTron(p), 0);
+  o("t16c-bu").textContent = Math.abs(bu) < 0.05 ? "0" : so(Math.abs(bu), 1);
+  o("t16c-bu-nhan").textContent = bu < -0.05 ? "tỷ đô la Nhà nước mua vào" : "tỷ đô la Nhà nước bán ra";
+  var thang = KHO / bu, ket;
+  if (!rao) ket = "<b>Không có hàng rào: giá đứng ở " + so(lamTron(p), 0) + " đồng.</b> Chợ tự cân, Nhà nước không mua không bán. Đây là cách đô la Mỹ, đồng yên, đồng euro vận hành.";
+  else if (bu > 0.05) ket = "<b>Chợ muốn " + so(lamTron(pCho), 0) + " đồng, hàng rào giữ ở " + so(lamTron(p), 0) + ".</b> Ở giá đó người cần mua nhiều hơn người mang bán " + so(bu, 1) + " tỷ đô la, Nhà nước phải lấy từ kho ra bán. Kho 86 tỷ đô la chỉ đủ khoảng " + so(thang, 0) + " tháng như vậy.";
+  else if (bu < -0.05) ket = "<b>Chợ muốn " + so(lamTron(pCho), 0) + " đồng, thấp hơn hàng rào dưới.</b> Đô la thừa, Nhà nước mua vào " + so(-bu, 1) + " tỷ đô la mỗi tháng và cất vào kho: dự trữ ngoại hối tăng lên.";
+  else ket = "<b>Giá chợ nằm trong hàng rào: " + so(lamTron(p), 0) + " đồng.</b> Nhà nước không phải mua hay bán. Đẩy thanh “cần mua” lên cao xem hàng rào chịu tới đâu.";
+  o("t16c-ket").innerHTML = ket;
+  veBD(c, b, p, pCho, bu);
+}
+function veBD(c, b, p, pCho, bu) {
+  while (bd.lastChild && bd.lastChild.nodeName !== "title") bd.removeChild(bd.lastChild);
+  var W = 600, H = 300, L = 58, R = 14, T = 12, B = 30, QMAX = 80, PMIN = 18000, PMAX = 40000;
+  function x(q) { return L + (W - L - R) * q / QMAX; }
+  function y(v) { return T + (H - T - B) * (1 - (v - PMIN) / (PMAX - PMIN)); }
+  function el(t, at, txt) { var e = document.createElementNS(NS, t); for (var a in at) e.setAttribute(a, at[a]); if (txt != null) e.textContent = txt; bd.appendChild(e); return e; }
+  if (rao) el("rect", { x: L, y: y(TRAN), width: W - L - R, height: y(SAN) - y(TRAN), "class": "vung-rao" });
+  for (var v = 20000; v <= PMAX; v += 5000) { el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), "class": "luoi" }); el("text", { x: L - 6, y: y(v) + 4, "text-anchor": "end", "class": "truc" }, so(v, 0)); }
+  [0, 20, 40, 60, 80].forEach(function (q) { el("text", { x: x(q), y: H - 10, "text-anchor": q === 80 ? "end" : q ? "middle" : "start", "class": "truc" }, q ? q + " tỷ $" : "0"); });
+  var pd = [], ps = [];
+  for (var pp = PMIN; pp <= PMAX; pp += 250) {
+    var qd = cau(c, pp), qs = cung(b, pp);
+    if (qd <= QMAX) pd.push(x(qd) + "," + y(pp));
+    if (qs <= QMAX) ps.push(x(qs) + "," + y(pp));
+  }
+  el("polyline", { points: pd.join(" "), "class": "duong an" });
+  el("polyline", { points: ps.join(" "), "class": "duong chi" });
+  if (Math.abs(bu) > 0.05) {
+    el("line", { x1: x(cung(b, p)), x2: x(cau(c, p)), y1: y(p), y2: y(p), "class": "thieu" });
+    el("circle", { cx: x(cau(c, pCho)), cy: y(pCho), r: 5, "class": "cham-mo" });
+  }
+  el("circle", { cx: x(cau(c, p)), cy: y(p), r: 6, "class": "cham" });
+  el("text", { x: x(Math.max(cau(c, p), cung(b, p))) + 10, y: y(p) + 4, "class": "truc nhan-dinh" }, so(lamTron(p), 0));
+}
+function boCanh() { o("t16c-canh").querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", "false"); }); }
+o("t16c-cau").addEventListener("input", function () { boCanh(); veC(); });
+o("t16c-cung").addEventListener("input", function () { boCanh(); veC(); });
+o("t16c-rao").addEventListener("click", function () { rao = !rao; this.setAttribute("aria-pressed", rao ? "true" : "false"); veC(); });
+o("t16c-canh").querySelectorAll(".chip").forEach(function (c) {
+  c.addEventListener("click", function () {
+    o("t16c-cau").value = c.getAttribute("data-c"); o("t16c-cung").value = c.getAttribute("data-b");
+    boCanh(); c.setAttribute("aria-pressed", "true"); veC();
+  });
+});
+veC();
+
+/* Trò 2: bộ ba bất khả thi. Chọn tối đa hai; bấm thứ ba thì nhả cái chọn sớm nhất. */
+var chon = [];
+var KET = {
+  "co-dinh+von": "<b>Bỏ: tự quyết lãi suất.</b> Như Hồng Kông: đô la Hồng Kông neo trong khoảng 7,75–7,85 đổi 1 đô la Mỹ, tiền ra vào tự do. Lãi suất phải đi theo Mỹ; Hồng Kông đặt lãi thấp hơn thì tiền chạy sang Mỹ và phá mức neo.",
+  "lai+von": "<b>Bỏ: tỷ giá cố định.</b> Như Mỹ, Nhật, khu vực đồng euro: ngân hàng trung ương tự đặt lãi suất, tiền ra vào tự do. Cái giá là tỷ giá trôi theo chợ, có năm lên xuống rất mạnh.",
+  "co-dinh+lai": "<b>Bỏ: tiền ra vào tự do.</b> Như thời Bretton Woods trước 1971, và gần với Việt Nam, Trung Quốc hôm nay: giữ tỷ giá trong hàng rào, tự quyết lãi suất, nên phải hạn chế việc mua bán ngoại tệ và chuyển tiền ra nước ngoài, và phải có kho dự trữ để đỡ."
+};
+var CON = { "co-dinh": "Tỷ giá cố định", "von": "Tiền ra vào tự do", "lai": "Tự quyết lãi suất" };
+function veB() {
+  o("t16b-chon").querySelectorAll(".chip").forEach(function (c) {
+    var k = c.getAttribute("data-k"), co = chon.indexOf(k) >= 0;
+    c.setAttribute("aria-pressed", co ? "true" : "false");
+    c.classList.toggle("bi-bo", chon.length === 2 && !co);
+  });
+  var ket;
+  if (chon.length < 2) ket = chon.length ? "Đã chọn <b>" + CON[chon[0]] + "</b>. Chọn thêm một thứ nữa." : "Bấm chọn hai thứ bạn muốn đồng tiền của mình có.";
+  else ket = KET[chon.slice().sort().join("+")];
+  o("t16b-ket").innerHTML = ket;
+}
+o("t16b-chon").querySelectorAll(".chip").forEach(function (c) {
+  c.addEventListener("click", function () {
+    var k = c.getAttribute("data-k"), i = chon.indexOf(k);
+    if (i >= 0) chon.splice(i, 1); else { chon.push(k); if (chon.length > 2) chon.shift(); }
+    veB();
+  });
+});
+veB();
+})();
+</script>

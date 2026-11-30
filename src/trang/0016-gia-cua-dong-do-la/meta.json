@@ -1,0 +1,22 @@
+{
+  "so": 16,
+  "slug": "gia-cua-dong-do-la",
+  "ten": "Giá của đồng đô la",
+  "cauHoi": "Tỷ giá hối đoái là gì, và ai quyết định nó?",
+  "cha": "ba-lan-doi-tien",
+  "danSo": 100,
+  "ngay": "2026-11-30",
+  "moTa": "Tỷ giá là giá của một đồng tiền tính bằng đồng tiền khác. Chợ ngoại tệ quyết là chính, Ngân hàng Nhà nước rào biên độ ±5% và bán dự trữ khi cần. Thử làm chợ đô la và thử chọn hai trong bộ ba bất khả thi.",
+  "goiY": [
+    "Đồng tiền mất giá thì người xuất khẩu có lợi thật không?",
+    "Vì sao đô la ở tiệm vàng lại khác giá ở ngân hàng?",
+    "Dự trữ ngoại hối để làm gì, lỡ cạn thì sao?"
+  ],
+  "khaiNiem": [
+    { "id": "ty-gia-hoi-doai", "ten": "Tỷ giá hối đoái", "en": "exchange rate", "nghia": "Giá của một đồng tiền tính bằng một đồng tiền khác, như 1 đô la đổi được bao nhiêu đồng. Số đồng đổi một đô la tăng lên nghĩa là đô la lên giá, tiền đồng mất giá." },
+    { "id": "ty-gia-trung-tam", "ten": "Tỷ giá trung tâm", "en": "central exchange rate", "nghia": "Mức tỷ giá ngân hàng trung ương công bố mỗi ngày làm mốc; ngân hàng thương mại chỉ được mua bán ngoại tệ trong một biên độ quanh mốc đó." },
+    { "id": "du-tru-ngoai-hoi", "ten": "Dự trữ ngoại hối", "en": "foreign exchange reserves", "nghia": "Ngoại tệ và tài sản ngoại tệ ngân hàng trung ương cất giữ. Khi chợ thiếu ngoại tệ, nó bán ra để giữ tỷ giá; khi chợ thừa, nó mua vào." },
+    { "id": "bo-ba-bat-kha-thi", "ten": "Bộ ba bất khả thi", "en": "impossible trinity", "nghia": "Một nước không thể cùng lúc có tỷ giá cố định, vốn ra vào tự do và lãi suất tự quyết. Muốn hai thứ thì phải bỏ thứ thứ ba." },
+    { "id": "ngang-gia-suc-mua", "ten": "Ngang giá sức mua", "en": "purchasing power parity", "nghia": "Ý tưởng rằng về lâu dài, tỷ giá đi theo chênh lệch giá cả: giá ở nước nào tăng nhanh hơn thì tiền nước đó mất giá theo. Đây là lực kéo dài hạn, không phải luật cứng." }
+  ]
+}
