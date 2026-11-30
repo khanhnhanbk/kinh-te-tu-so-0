@@ -29,9 +29,10 @@ const anhTacGia = duongTep('tac-gia.webp');
   var W = 1080, H = 1920, LE = 96;
   var MAU = { nen: "#151b26", nen2: "#0b1017", chu: "#e9edf1", nhat: "#a3adbb", bien: "#7cc4b9", vang: "#e0b76a", khoi: "#212a39", vien: "#2f3b4f" };
   var F = {
-    td: function (s) { return "600 " + s + "px Fraunces, Georgia, serif"; },
-    sach: function (s, b, i) { return (i ? "italic " : "") + (b ? "600 " : "400 ") + s + "px Literata, Georgia, serif"; },
-    nhan: function (s, b) { return (b ? "600 " : "500 ") + s + "px 'Be Vietnam Pro', system-ui, sans-serif"; }
+    // Story fonts: narrow 9:16 canvas + dense text, so no serifs (Novian 30/11). Mali = bold handwriting for titles/numbers.
+    td: function (s) { return "700 " + s + "px Mali, 'Be Vietnam Pro', system-ui, sans-serif"; },
+    sach: function (s, b, i) { return (i ? "italic " : "") + (b ? "700 " : "600 ") + s + "px 'Be Vietnam Pro', system-ui, sans-serif"; },
+    nhan: function (s, b) { return (b ? "700 " : "500 ") + s + "px 'Be Vietnam Pro', system-ui, sans-serif"; }
   };
   var URL_SACH = location.origin + (document.body.getAttribute("data-base") || "/");
   var urlTrang = location.origin + location.pathname;
@@ -131,7 +132,7 @@ const anhTacGia = duongTep('tac-gia.webp');
   function choFont() {
     if (!document.fonts || !document.fonts.load) return Promise.resolve();
     var mau = "Kinh tế từ số 0 Ếệ ộ ữ ỹ 0123456789";
-    return Promise.all([F.td(80), F.sach(40), F.sach(40, true), F.sach(40, false, true), F.nhan(30), F.nhan(30, true)].map(function (f) { return document.fonts.load(f, mau).catch(function () {}); }));
+    return Promise.all([F.td(80), F.sach(40), F.sach(40, true), F.sach(40, false, true), F.nhan(30), F.nhan(30, true), F.td(40)].map(function (f) { return document.fonts.load(f, mau).catch(function () {}); }));
   }
 
   /* Biểu đồ SVG của trang -> ảnh: chép màu đã tính (đã giải biến CSS) vào từng phần tử, vì ảnh SVG không đọc được CSS của trang. */
@@ -198,7 +199,7 @@ const anhTacGia = duongTep('tac-gia.webp');
       khoiCach(30),
       laBia ? khoiCach(0) : khoiChu([{ t: "Được cộng 100 nghìn thì người kia bị trừ 100 nghìn. Sao kinh tế lại không phải trò chơi tổng bằng không?" }], function (s) { return F.td(s); }, 58, 1.18, function () { return MAU.chu; }),
       khoiCach(laBia ? 10 : 56),
-      { cao: function (c, ti) { this._t = ti; return 70 * ti; }, ve: function (c, y) { c.font = F.td(150 * this._t); c.fillStyle = MAU.vang; c.fillText("“", LE - 8, y + 105 * this._t); } },
+      { cao: function (c, ti) { this._t = ti; return 70 * ti; }, ve: function (c, y) { c.font = "700 " + (170 * this._t) + "px Georgia, serif"; c.fillStyle = MAU.vang; c.fillText("“", LE - 8, y + 105 * this._t); } },
       khoiChu(segs, function (s, g) { return laBia ? F.td(s * 1.45) : F.sach(s, g.b, g.i); }, 42, laBia ? 1.74 : 1.5, function (g) { return g.b || g.i ? MAU.vang : MAU.chu; })
     ];
     xep(ctx, khoi, 350, H - 390);
@@ -260,7 +261,11 @@ const anhTacGia = duongTep('tac-gia.webp');
         var cot = o.length === 4 ? 2 : o.length, gap = 20, rong = (W - 2 * LE - gap * (cot - 1)) / cot, s = 76 * ti * (cot === 3 ? 0.82 : 1), sn = 27 * ti;
         this._c = { cot: cot, gap: gap, rong: rong, s: s, sn: sn };
         var self = this, caoMax = 0;
-        o.forEach(function (v) { v._d = ngatDong(c, [{ t: v.nhan }], rong - 44, function () { return F.nhan(sn); }).slice(0, 4); caoMax = Math.max(caoMax, s * 1.15 + v._d.length * sn * 1.35 + 56); });
+        o.forEach(function (v) {
+          // Balanced wrap: shrink the width while the line count stays the same, so no lone last word ("yết").
+          var fn = function () { return F.nhan(sn); }, w = rong - 44, d = ngatDong(c, [{ t: v.nhan }], w, fn);
+          while (d.length > 1 && w > 80) { var d2 = ngatDong(c, [{ t: v.nhan }], w - 8, fn); if (d2.length !== d.length) break; w -= 8; d = d2; }
+          v._d = d.slice(0, 4); caoMax = Math.max(caoMax, s * 1.15 + v._d.length * sn * 1.35 + 56); });
         this._oh = caoMax; return Math.ceil(o.length / cot) * (caoMax + gap);
       },
       ve: function (c, y) {
