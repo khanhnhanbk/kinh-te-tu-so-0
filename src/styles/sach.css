@@ -405,3 +405,12 @@ strong[id^="kn-"]:target { outline: none; background: var(--vang-nen); box-shado
 .chu-giai .dau.rao { background: var(--bien); opacity: 0.3; height: 0.7rem; }
 .chu-giai .dau.thieu { background: #c0504d; }
 .chip.bi-bo { text-decoration: line-through; opacity: 0.55; }
+
+/* Trang 17: bàn nhậu, cột giá trị từng lon */
+.bieu-do .cot-v { fill: var(--vang); }
+.bieu-do .cot-ep { fill: var(--bien); opacity: 0.75; }
+.bieu-do .cot-ngoai { fill: #c0504d; }
+.bieu-do .mo { opacity: 0.22; }
+.bieu-do .truc-0 { stroke: var(--muc-nhat); }
+.bieu-do .vach-gia { stroke: var(--muc); stroke-width: 2; stroke-dasharray: 6 4; }
+.chu-giai .dau.gia { height: 0; border-top: 2px dashed var(--muc); border-radius: 0; }
