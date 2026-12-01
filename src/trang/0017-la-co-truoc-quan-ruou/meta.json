@@ -1,0 +1,20 @@
+{
+  "so": 17,
+  "slug": "la-co-truoc-quan-ruou",
+  "ten": "Lá cờ trước quán rượu",
+  "cauHoi": "“Nam vô tửu như kỳ vô phong” có phải là câu để quán rượu bán được nhiều rượu hơn không?",
+  "cha": "gia-cua-dong-do-la",
+  "danSo": 100,
+  "ngay": "2026-12-01",
+  "moTa": "Chưa ai tìm ra người đặt câu này, nên không thể nói quán rượu nghĩ ra nó. Nhưng một câu nói chung của cả xã hội làm được việc của quảng cáo: đẩy nhu cầu lên. Thử ngồi một bàn nhậu 6 người, xem ai được, ai chịu thiệt, và thuế mỗi lon đổi được gì.",
+  "goiY": [
+    "Quảng cáo có làm mình mua thứ mình không cần không?",
+    "Sao thuế thuốc lá, rượu bia cao mà nước ngọt lại thấp?",
+    "Hàng xóm hát karaoke tới khuya thì kinh tế học nói gì?"
+  ],
+  "khaiNiem": [
+    { "id": "chuan-muc-xa-hoi", "ten": "Chuẩn mực xã hội", "en": "social norm", "nghia": "Quy tắc ngầm về việc người trong một nhóm nên làm gì. Làm trái thì không bị phạt tiền nhưng bị chê, mất mặt, nên chuẩn mực đổi được điều người ta chọn mua." },
+    { "id": "ngoai-ung", "ten": "Ngoại ứng", "en": "externality", "nghia": "Phần lợi hay hại của một cuộc mua bán rơi vào người không tham gia mua bán đó. Giá thị trường không tính phần này, nên người mua và người bán không để ý tới nó." },
+    { "id": "thue-pigou", "ten": "Thuế Pigou", "en": "Pigouvian tax", "nghia": "Thuế đánh lên một món hàng đúng bằng phần hại nó gây ra cho người ngoài, để người mua tự gánh phần hại đó khi chọn mua bao nhiêu." }
+  ]
+}

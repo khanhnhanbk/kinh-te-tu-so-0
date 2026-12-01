@@ -1,6 +1,6 @@
 # Bàn giao: tiếp tục xây "Kinh tế từ số 0" từ bất cứ máy nào
 
-Cập nhật 30/11/2026, sau trang 16. File này để một phiên Claude mới (tài khoản mới, máy mới) đọc là làm tiếp được ngay, không phải nghiên cứu lại.
+Cập nhật 1/12/2026, sau trang 17. File này để một phiên Claude mới (tài khoản mới, máy mới) đọc là làm tiếp được ngay, không phải nghiên cứu lại.
 
 - Repo: https://github.com/khanhnhanbk/kinh-te-tu-so-0 (public)
 - Web: https://khanhnhanbk.github.io/kinh-te-tu-so-0/ (push `main` thì GitHub Actions tự build và đưa lên Pages)
@@ -17,7 +17,7 @@ khi đụng hướng nội dung. Mỗi trang một PR có ảnh chụp, CI xanh 
 Câu hỏi tiếp theo của mình: <viết câu hỏi ở đây>
 ```
 
-Câu hỏi đó thành tiêu đề trang mới (trang 17, cha mặc định là trang mới nhất Novian vừa đọc, xem cây ở mục 4). Không có câu hỏi thì chọn một trong ba gợi ý ở mục 4.
+Câu hỏi đó thành tiêu đề trang mới (trang 18, cha mặc định là trang mới nhất Novian vừa đọc, xem cây ở mục 4). Không có câu hỏi thì chọn một trong ba gợi ý ở mục 4.
 
 ## 2. Đọc gì, theo thứ tự
 
@@ -57,13 +57,14 @@ bìa
         │   │     └ 13 Mỹ đóng kho vàng
         │   │       └ 14 Vàng lên gấp trăm lần
         │   │         └ 15 Ba lần đổi tiền
-        │   │           └ 16 Giá của đồng đô la   ← trang mới nhất
+        │   │           └ 16 Giá của đồng đô la
+        │   │             └ 17 Lá cờ trước quán rượu   ← trang mới nhất
         │   └ 8 Kẻ cướp và 99 người
         │     └ 9 Nhìn kỹ vụ cướp
         └ 10 Được mùa mất giá
 ```
 
-Trang 10 (con của trang 4) có gợi ý: "Sao nông dân không bỏ ruộng lên phố hết cho nhanh?", "Nhà nước mua lúa giá cao cho nông dân thì sao?", "Máy móc làm được cả việc dịch vụ thì người ta làm gì?". Gợi ý đang hiện ở cuối trang 9: "Kẻ cướp ở lại thì có khác gì nhà nước thu thuế?" (Olson, kẻ cướp đứng yên, đã gieo ở trang 9), "Lật được kẻ cướp rồi, ai giữ trật tự?", "Người bỏ đi thì đi đâu, và nơi họ đến được gì?". Trang 16 (con của trang 15) có gợi ý: "Đồng tiền mất giá thì người xuất khẩu có lợi thật không?", "Vì sao đô la ở tiệm vàng lại khác giá ở ngân hàng?", "Dự trữ ngoại hối để làm gì, lỡ cạn thì sao?". Trang 15 (con của trang 14) có gợi ý: "Vì sao in thêm tiền lại dễ hơn thu thuế?", "Đổi Mới năm 1986 đã đổi những gì?", "Vì sao một đô la bây giờ đổi được hơn 25.000 đồng?". Trang 14 (con của trang 13) có gợi ý: "Vậy người Việt giữ vàng có khôn không?", "Lạm phát bao nhiêu mỗi năm là vừa?", "Sao giá vàng ở Việt Nam lại cao hơn giá thế giới?". Trang 13 (con của trang 12) có gợi ý: "Nếu Mỹ in quá nhiều đô la thì Việt Nam bị ảnh hưởng thế nào?", "Vì sao Việt Nam cũng giữ đô la và vàng?", "Một ngày nào đó thế giới có thể bỏ đô la không?". Trang 12 (con của trang 11) có gợi ý: "Nhà nước in thêm tiền giấy thì sao, có giống thợ muối không?", "Tiền trong tài khoản ngân hàng có phải là tiền giấy không?", "Nếu cả chợ thôi tin, tờ tiền giấy còn lại gì?". Trang 11 (con của trang 7) có gợi ý: "Ai đứng sau ngân hàng, và ngân hàng trung ương ra đời thế nào?", "Ngân hàng cho vay ra tiền mới thì có gây lạm phát như thợ muối không?", "Lãi suất cao hay thấp là do ai quyết?".
+Trang 10 (con của trang 4) có gợi ý: "Sao nông dân không bỏ ruộng lên phố hết cho nhanh?", "Nhà nước mua lúa giá cao cho nông dân thì sao?", "Máy móc làm được cả việc dịch vụ thì người ta làm gì?". Gợi ý đang hiện ở cuối trang 9: "Kẻ cướp ở lại thì có khác gì nhà nước thu thuế?" (Olson, kẻ cướp đứng yên, đã gieo ở trang 9), "Lật được kẻ cướp rồi, ai giữ trật tự?", "Người bỏ đi thì đi đâu, và nơi họ đến được gì?". Trang 17 (con của trang 16) có gợi ý: "Quảng cáo có làm mình mua thứ mình không cần không?", "Sao thuế thuốc lá, rượu bia cao mà nước ngọt lại thấp?", "Hàng xóm hát karaoke tới khuya thì kinh tế học nói gì?". Mảnh ghép 17 lần đầu cho thấy tổng có thể âm (ngoại ứng); bước tiếp hợp lý là Coase (mặc cả khi người chịu ảnh hưởng có mặt). Trang 16 (con của trang 15) có gợi ý: "Đồng tiền mất giá thì người xuất khẩu có lợi thật không?", "Vì sao đô la ở tiệm vàng lại khác giá ở ngân hàng?", "Dự trữ ngoại hối để làm gì, lỡ cạn thì sao?". Trang 15 (con của trang 14) có gợi ý: "Vì sao in thêm tiền lại dễ hơn thu thuế?", "Đổi Mới năm 1986 đã đổi những gì?", "Vì sao một đô la bây giờ đổi được hơn 25.000 đồng?". Trang 14 (con của trang 13) có gợi ý: "Vậy người Việt giữ vàng có khôn không?", "Lạm phát bao nhiêu mỗi năm là vừa?", "Sao giá vàng ở Việt Nam lại cao hơn giá thế giới?". Trang 13 (con của trang 12) có gợi ý: "Nếu Mỹ in quá nhiều đô la thì Việt Nam bị ảnh hưởng thế nào?", "Vì sao Việt Nam cũng giữ đô la và vàng?", "Một ngày nào đó thế giới có thể bỏ đô la không?". Trang 12 (con của trang 11) có gợi ý: "Nhà nước in thêm tiền giấy thì sao, có giống thợ muối không?", "Tiền trong tài khoản ngân hàng có phải là tiền giấy không?", "Nếu cả chợ thôi tin, tờ tiền giấy còn lại gì?". Trang 11 (con của trang 7) có gợi ý: "Ai đứng sau ngân hàng, và ngân hàng trung ương ra đời thế nào?", "Ngân hàng cho vay ra tiền mới thì có gây lạm phát như thợ muối không?", "Lãi suất cao hay thấp là do ai quyết?".
 
 Câu hỏi xuyên suốt "+100k / −100k sao không phải tổng bằng không?" vẫn CHƯA trả lời thẳng; mỗi trang gieo một mảnh trong khối `.cau-hoi-lon`.
 

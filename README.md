@@ -31,3 +31,4 @@ Chạy ở máy: `pnpm install`, rồi `pnpm dev`. Mỗi trang là một thư m�
 | 14 | Vàng từ 35 lên hơn 3.000 đô la một ounce. Vậy là lạm phát 100 lần, đúng không? | Vàng lên gấp trăm lần | 13 |
 | 15 | Việt Nam đã đổi tiền mấy lần, và mỗi lần ra sao? | Ba lần đổi tiền | 14 |
 | 16 | Tỷ giá hối đoái là gì, và ai quyết định nó? | Giá của đồng đô la | 15 |
+| 17 | “Nam vô tửu như kỳ vô phong” có phải là câu để quán rượu bán được nhiều rượu hơn không? | Lá cờ trước quán rượu | 16 |

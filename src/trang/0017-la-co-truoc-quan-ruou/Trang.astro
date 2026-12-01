@@ -1,0 +1,167 @@
+---
+// Trang 17: Lá cờ trước quán rượu. Câu hỏi, số dân, trang cha nằm ở meta.json cùng thư mục.
+import KN from '../../components/KN.astro';
+---
+
+  <p class="dan-nhap">Chưa ai chứng minh được điều đó. Mình chưa tìm thấy người đặt ra câu này, cũng không có nguồn nào nói quán rượu nghĩ ra nó. Nhưng câu này làm đúng việc của quảng cáo, có khi còn làm tốt hơn: nó đẩy người ta uống nhiều hơn, mà không quán nào phải trả tiền cho nó.</p>
+
+  <h2>Câu này từ đâu ra</h2>
+  <p>Đọc từng chữ Hán Việt: <em>nam</em> là đàn ông, <em>vô</em> là không có, <em>tửu</em> là rượu, <em>kỳ</em> là lá cờ, <em>phong</em> là gió. Cả câu: đàn ông không có rượu thì như lá cờ không có gió, rũ xuống, không ai để ý. Câu này được nhắc nhiều trên báo và trong chuyện bàn nhậu, nhưng mình chưa tìm thấy sách xưa nào ghi nó, cũng chưa thấy ai biết người đầu tiên nói ra.</p>
+  <p>Có một chi tiết thú vị. Quán rượu ở Trung Hoa xưa treo một lá cờ vải trước cửa, gọi là <em>tửu kỳ</em>, cờ rượu. Đó là bảng hiệu, cũng là quảng cáo của quán: thấy cờ bay là biết chỗ đó bán rượu. Nhà thơ Đỗ Mục đời Đường (thế kỷ 9) có câu “水村山郭酒旗风”, đọc là <em>thủy thôn sơn quách tửu kỳ phong</em>: làng ven nước, thành dưới núi, gió thổi cờ quán rượu (mình dịch thoáng). Câu “nam vô tửu” cũng có cờ, có gió, có rượu. Chưa ai chứng minh hai câu dính nhau; có thể chỉ là trùng hợp.</p>
+
+  <h2>Một câu nói làm việc của quảng cáo</h2>
+  <p>Quán rượu muốn bán nhiều hơn thì cần <KN id="nhu-cau">nhu cầu</KN> về rượu tăng lên: nhiều người muốn uống hơn, và chịu bỏ tiền ra. Quảng cáo là một cách. Một câu nói cả xã hội cùng tin là cách khác, mạnh hơn, vì nó gắn chuyện uống rượu vào chuyện “là đàn ông”.</p>
+  <p>Quy tắc ngầm về việc người trong một nhóm nên làm gì gọi là <strong id="kn-chuan-muc-xa-hoi">chuẩn mực xã hội</strong> <em class="tn">(social norm)</em>. Làm trái chuẩn mực thì không ai phạt tiền, nhưng bị chê “không phải đàn ông”, mất mặt với bạn bè. George Akerlof và Rachel Kranton (2000) đưa ý này vào kinh tế học: người ta không chỉ chọn món hàng, người ta còn chọn làm “kiểu người” nào. Làm trái hình mẫu của nhóm mình thì thấy mất một thứ có thật. Akerlof nhận giải Nobel kinh tế 2001 cho một nghiên cứu khác, về chợ xe cũ.</p>
+  <p>Gary Becker (giải Nobel kinh tế 1992) và Kevin Murphy (1993) nhìn quảng cáo theo cách tương tự: quảng cáo không chỉ báo tin, nó làm món hàng đáng giá hơn trong mắt người mua. Câu “nam vô tửu” làm đúng việc đó, mà còn hơn quảng cáo ở một chỗ: nó không thuộc quán nào, nên quán nào, hãng bia nào cũng được hưởng, không ai phải trả tiền. Mỗi người uống vì thấy người khác uống, giống <KN id="mo-hinh-nguong">mô hình ngưỡng</KN>: một bàn càng nhiều người ép, người còn lại càng khó từ chối.</p>
+  <p>Ở Việt Nam, người từ 15 tuổi trở lên uống trung bình 8,3 lít cồn nguyên chất năm 2016, theo Tổ chức Y tế Thế giới, cỡ 470 chai bia mỗi người một năm. Mức đó cao hơn mức chung của khu vực Tây Thái Bình Dương (7,3 lít). Thử ngồi vào một bàn nhậu.</p>
+
+  <div class="thu" id="t17a">
+    <p class="nhan">Một bàn nhậu 6 người</p>
+    <div class="thanh">
+      <label for="t17a-ep"><span>Người hay ép “trăm phần trăm”</span><output id="t17a-ra-ep">1 người</output></label>
+      <input type="range" id="t17a-ep" min="0" max="5" step="1" value="1">
+    </div>
+    <div class="hanh-dong" id="t17a-ve" role="group" aria-label="Về nhà bằng gì">
+      <button type="button" class="chip" data-xe="1" aria-pressed="true">Tự chạy xe máy về</button>
+      <button type="button" class="chip" data-xe="0" aria-pressed="false">Gọi xe về</button>
+    </div>
+    <div class="thanh">
+      <label for="t17a-thue"><span>Thuế thêm mỗi lon</span><output id="t17a-ra-thue">0 nghìn</output></label>
+      <input type="range" id="t17a-thue" min="0" max="20" step="2" value="0">
+    </div>
+    <svg class="bieu-do" id="t17a-bd" viewBox="0 0 600 300" role="img" aria-labelledby="t17a-bd-ten"><title id="t17a-bd-ten">Mỗi lon bia: giá trị với người uống, phần né mất mặt, giá phải trả và phần người ngoài bàn gánh</title></svg>
+    <p class="chu-giai"><span><i class="dau an"></i>Lon đó đáng bao nhiêu với người uống</span><span><i class="dau chi"></i>Cộng thêm: né mất mặt</span><span><i class="dau gia"></i>Giá phải trả mỗi lon</span><span><i class="dau thieu"></i>Người ngoài bàn gánh</span></p>
+    <div class="do" aria-live="polite" style="margin-top:0.75rem">
+      <div><b id="t17a-lon">4</b><span>lon mỗi người</span></div>
+      <div><b id="t17a-ngoai">−288</b><span>nghìn người ngoài bàn gánh</span></div>
+      <div class="vang-chu"><b id="t17a-tong">+48</b><span>nghìn cả bàn cộng lại</span></div>
+    </div>
+    <p class="ket-luan" id="t17a-ket" aria-live="polite"></p>
+  </div>
+  <p class="chu-nho">Mô hình, các số đều là giả định để thấy cách tính, không phải số đo thật. Mỗi lon ở quán giá 20 nghìn, quán lãi 6 nghìn một lon. Lon đầu đáng 40 nghìn với người uống, mỗi lon sau kém lon trước 8 nghìn (<KN id="ich-loi-can-bien-giam-dan">ích lợi cận biên giảm dần</KN>: khát thì lon đầu ngon nhất, tới lon thứ 7 uống vào chỉ thêm mệt). Mỗi người hay ép trên bàn làm việc từ chối một lon mất mặt cỡ 6 nghìn. Người ta uống thêm lon nữa khi giá trị của lon đó cộng phần né mất mặt còn bằng hoặc cao hơn giá cộng thuế. Tự chạy xe về thì mỗi lon để lại 12 nghìn rủi ro tai nạn cho người đi đường. “Cả bàn cộng lại” = phần lợi của người uống (giá trị trừ tiền trả) + tiền lãi của quán + tiền thuế − phần người ngoài gánh, nhân 6 người.</p>
+
+  <h2>Người không ngồi ở bàn</h2>
+  <p>Người uống và quán đều thấy có lợi, nên mới có cuộc mua bán. Người đi đường gặp xe của người say thì không được hỏi ý kiến, cũng không được trả đồng nào. Phần lợi hay hại của một cuộc mua bán rơi vào người không tham gia gọi là <strong id="kn-ngoai-ung">ngoại ứng</strong> <em class="tn">(externality)</em>. Giá ở quán không tính phần đó, nên bàn nhậu cũng không để ý tới nó.</p>
+  <p>Nhà kinh tế người Anh Arthur Pigou (1920) đề xuất cách sửa: đánh thuế lên món hàng đúng bằng phần hại nó gây cho người ngoài. Khi đó người uống tự gánh phần hại của mình lúc chọn uống mấy lon. Đó là <strong id="kn-thue-pigou">thuế Pigou</strong> <em class="tn">(Pigouvian tax)</em>. Thử đặt thanh thuế ở 12 nghìn, đúng bằng phần người đi đường gánh mỗi lon: số lon giảm, tổng cả bàn lên lại. Đặt tới 20 nghìn khi không ai ép thì tổng lại xuống, vì thuế cao quá chặn cả những lon người ta thật sự thích.</p>
+  <p>Việt Nam đang dùng cả ba cách. Luật Phòng, chống tác hại của rượu, bia (2019) cấm quảng cáo rượu bia trên truyền hình, phát thanh từ 18 giờ đến 21 giờ. Từ 1/1/2020, lái xe máy hay ô tô mà trong hơi thở có cồn là bị phạt, dù chỉ một lon. Luật Thuế tiêu thụ đặc biệt (2025) giữ thuế bia ở 65% năm 2026, rồi tăng dần lên 70% năm 2027 và 90% năm 2031. Thuế này tính trên giá bán ra của nhà máy, không phải giá ở quán, nên thuế 65% không có nghĩa lon bia ở quán đắt thêm 65%.</p>
+
+  <h2>Trả lời gọn</h2>
+  <ul class="gon">
+    <li>Chưa có bằng chứng quán rượu đặt ra câu “nam vô tửu như kỳ vô phong”. Người đặt ra nó và văn bản gốc đều chưa ai tìm thấy.</li>
+    <li>Dù ai đặt ra, câu này vẫn làm việc của quảng cáo: biến uống rượu thành chuẩn mực của đàn ông, đẩy nhu cầu lên, và mọi quán, mọi hãng bia cùng được hưởng.</li>
+    <li>Chuẩn mực có thể khiến người ta uống quá mức mình thật sự muốn, chỉ để khỏi mất mặt.</li>
+    <li>Phần hại rơi vào người ngoài bàn nhậu là ngoại ứng. Thuế Pigou, luật nồng độ cồn và giới hạn quảng cáo là những cách bắt cuộc mua bán tính tới người ngoài.</li>
+  </ul>
+
+  <div class="cau-hoi-lon">
+    <p class="nhan">Mảnh ghép thứ mười bảy cho câu hỏi ngây thơ</p>
+    <p>Từ trang 3 tới giờ, mỗi cuộc mua bán đều có hai dấu cộng: người mua +, người bán +. Bàn nhậu thêm một dấu thứ ba, của người không ngồi ở bàn: người đi đường, −. Kéo sức ép lên đủ cao thì tổng cả ba xuống dưới không. Đây là lần đầu cuốn sách cho thấy một cuộc mua bán hai bên đều muốn mà xã hội vẫn chịu thiệt. Vậy kinh tế không phải trò chơi tổng bằng không, nhưng cũng không tự động có tổng dương. Tổng dương khi mọi người chịu ảnh hưởng đều có mặt ở bàn mặc cả.</p>
+  </div>
+
+  <details class="gap">
+    <summary>Ghi nhớ và từ khóa</summary>
+    <ul class="gon">
+      <li>Chưa rõ ai đặt ra câu “nam vô tửu”; nhưng chuẩn mực xã hội đẩy nhu cầu lên giống quảng cáo.</li>
+      <li>Chuẩn mực làm việc từ chối có giá: mất mặt. Người ta có thể mua quá mức mình thật sự muốn.</li>
+      <li>Ngoại ứng: phần hại hay lợi rơi vào người ngoài cuộc mua bán; giá không tính nó.</li>
+      <li>Thuế Pigou: đánh thuế đúng bằng phần hại cho người ngoài. Thấp quá thì chưa đủ, cao quá thì chặn cả phần mua bán có lợi.</li>
+    </ul>
+    <div class="bang"><table>
+      <thead><tr><th>Tiếng Việt</th><th>Tiếng Anh</th><th>Nghĩa ngắn</th></tr></thead>
+      <tbody>
+        <tr><td>Chuẩn mực xã hội</td><td>social norm</td><td>Quy tắc ngầm của một nhóm</td></tr>
+        <tr><td>Kinh tế học bản sắc</td><td>identity economics</td><td>Người ta chọn cả “kiểu người” mình muốn làm</td></tr>
+        <tr><td>Ngoại ứng</td><td>externality</td><td>Lợi hay hại rơi vào người ngoài cuộc</td></tr>
+        <tr><td>Thuế Pigou</td><td>Pigouvian tax</td><td>Thuế bằng phần hại cho người ngoài</td></tr>
+        <tr><td>Thuế tiêu thụ đặc biệt</td><td>excise tax</td><td>Thuế riêng cho rượu, bia, thuốc lá…</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+  <details class="gap">
+    <summary>Tự kiểm tra (3 câu)</summary>
+    <p><strong>1.</strong> Không quán nào trả tiền cho câu “nam vô tửu”. Vì sao nó vẫn giúp quán bán được nhiều hơn?</p>
+    <details class="nho-mo"><summary>Đáp án</summary><p>Vì nó biến uống rượu thành chuẩn mực: từ chối thì mất mặt. Việc từ chối có giá, nên mỗi người uống thêm, nhu cầu cả chợ tăng, mọi quán cùng được hưởng.</p></details>
+    <p style="margin-top:1rem"><strong>2.</strong> Người uống và quán đều có lợi. Vậy sao cả xã hội vẫn có thể chịu thiệt?</p>
+    <details class="nho-mo"><summary>Đáp án</summary><p>Vì có ngoại ứng: người đi đường gánh rủi ro tai nạn mà không được hỏi, không được trả. Phần thiệt của họ có thể lớn hơn phần lợi của hai người trong cuộc.</p></details>
+    <p style="margin-top:1rem"><strong>3.</strong> Thuế Pigou nên đặt ở mức nào? Đặt cao gấp đôi thì sao?</p>
+    <details class="nho-mo"><summary>Đáp án</summary><p>Bằng phần hại mỗi lon gây ra cho người ngoài. Cao gấp đôi thì chặn luôn những lon người ta thật sự thích mà không gây hại nhiều, tổng lợi của xã hội lại giảm.</p></details>
+  </details>
+  <details class="gap nguon">
+    <summary>Nguồn</summary>
+    <ol>
+      <li>George A. Akerlof và Rachel E. Kranton, “Economics and Identity”, <em>The Quarterly Journal of Economics</em> 115(3) (2000). Akerlof nhận giải Nobel kinh tế 2001. <a href="https://www.nobelprize.org/prizes/economic-sciences/2001/summary/" target="_blank" rel="noopener">nobelprize.org</a>.</li>
+      <li>Gary S. Becker và Kevin M. Murphy, “A Simple Theory of Advertising as a Good or Bad”, <em>The Quarterly Journal of Economics</em> 108(4) (1993). Becker nhận giải Nobel kinh tế 1992.</li>
+      <li>Arthur C. Pigou, <em>The Economics of Welfare</em> (1920): thuế bù phần hại cho người ngoài.</li>
+      <li>Đỗ Mục, bài “Giang Nam xuân” (thế kỷ 9), câu “水村山郭酒旗风”.</li>
+      <li>Tổ chức Y tế Thế giới tại Việt Nam, “WHO calls for strong actions to tackle harmful use of alcohol” (18/7/2018): 8,3 lít cồn nguyên chất mỗi người lớn năm 2016, Tây Thái Bình Dương 7,3 lít. <a href="https://www.who.int/vietnam/news/detail/18-07-2018-who-calls-for-strong-actions-to-tackle-harmful-use-of-alcohol" target="_blank" rel="noopener">who.int</a>.</li>
+      <li>Tổ chức Y tế Thế giới tại Việt Nam, “Health wins as National Assembly passes law for prevention, control of alcohol-related harms” (25/6/2019): Luật Phòng, chống tác hại của rượu, bia, hiệu lực 1/1/2020, cấm quảng cáo 18–21 giờ. <a href="https://www.who.int/vietnam/news/detail/25-06-2019-health-wins-as-national-assembly-passes-law-for-prevention-control-of-alcohol-related-harms" target="_blank" rel="noopener">who.int</a>.</li>
+      <li>Nghị định 100/2019/NĐ-CP (hiệu lực 1/1/2020), nay thay bằng Nghị định 168/2024/NĐ-CP: phạt người lái xe có nồng độ cồn. <a href="https://luatvietnam.vn/hanh-chinh/muc-phat-nong-do-con-570-23461-article.html" target="_blank" rel="noopener">luatvietnam.vn</a>.</li>
+      <li>Luật Thuế tiêu thụ đặc biệt số 66/2025/QH15 (hiệu lực 1/1/2026): bia 65% năm 2026, 70% năm 2027, lên 90% năm 2031. <a href="https://vneconomy.vn/thue-tieu-thu-dac-biet-ruou-va-bia-tang-den-90-vao-nam-2031.htm" target="_blank" rel="noopener">vneconomy.vn</a>, <a href="https://luatvietnam.vn/tin-van-ban-moi/tang-thue-tieu-thu-dac-biet-voi-ruou-bia-thuoc-la-tu-01-01-2026-186-103035-article.html" target="_blank" rel="noopener">luatvietnam.vn</a>.</li>
+      <li>N. Gregory Mankiw, <em>Principles of Economics</em>, chương “Externalities” (ngoại ứng, thuế Pigou).</li>
+    </ol>
+  </details>
+
+<script is:inline>
+(function () {
+var NS = "http://www.w3.org/2000/svg";
+function o(id) { return document.getElementById(id); }
+/* Bàn nhậu 6 người. Đơn vị: nghìn đồng.
+   Lon thứ n đáng V(n) = 40 − 8(n−1) với người uống. Mỗi người hay ép cộng 6 vào việc uống (né mất mặt).
+   Uống lon n khi V(n) + 6·ép ≥ 20 + thuế. Quán lãi 6/lon. Tự chạy xe máy: mỗi lon để lại 12 cho người ngoài.
+   Cả bàn = 6 × [Σ(V − 20 − thuế) + 6n + thuế·n − ngoài]. */
+var GIA = 20, LAI = 6, MAT = 6, HAI = 12, NGUOI = 6, TOI_DA = 8;
+var xeMay = true, bd = o("t17a-bd");
+function V(n) { return 40 - 8 * (n - 1); }
+function dau(v) { return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toLocaleString("vi-VN"); }
+function tinh(ep, thue) {
+  var n = 0;
+  while (n < TOI_DA && V(n + 1) + MAT * ep >= GIA + thue) n++;
+  var uong = 0; for (var i = 1; i <= n; i++) uong += V(i) - GIA - thue;
+  var ngoai = xeMay ? HAI * n : 0;
+  return { n: n, uong: uong * NGUOI, quan: LAI * n * NGUOI, thue: thue * n * NGUOI, ngoai: ngoai * NGUOI, tong: (uong + LAI * n + thue * n - ngoai) * NGUOI };
+}
+function ve() {
+  var ep = +o("t17a-ep").value, thue = +o("t17a-thue").value, r = tinh(ep, thue);
+  o("t17a-ra-ep").textContent = ep + " người";
+  o("t17a-ra-thue").textContent = thue + " nghìn";
+  o("t17a-lon").textContent = r.n;
+  o("t17a-ngoai").textContent = r.ngoai ? "−" + r.ngoai.toLocaleString("vi-VN") : "0";
+  o("t17a-tong").textContent = dau(r.tong);
+  var ket = "<b>Mỗi người uống " + r.n + " lon.</b> Cả bàn cộng lại: người uống " + dau(r.uong) + " nghìn, quán " + dau(r.quan) + ", Nhà nước thu thuế " + dau(r.thue) + ", người ngoài bàn " + (r.ngoai ? "−" + r.ngoai.toLocaleString("vi-VN") : "0") + ". Tổng " + dau(r.tong) + " nghìn.";
+  if (r.n && V(r.n) < GIA + thue) ket += (V(r.n) < 0 ? " Lon thứ " + r.n + " uống vào chỉ thêm khó chịu (đáng " + dau(V(r.n)) + " nghìn)" : " Lon thứ " + r.n + " chỉ đáng " + V(r.n) + " nghìn với người uống") + " mà vẫn uống, vì từ chối thì mất mặt " + MAT * ep + " nghìn.";
+  if (r.tong < 0) ket += " <b>Hai bên đều muốn mua bán, mà xã hội vẫn chịu thiệt.</b>";
+  else if (!xeMay && ep >= 3) ket += " Gọi xe thì người đi đường thoát, nhưng người uống vẫn uống quá mức mình thật sự muốn.";
+  o("t17a-ket").innerHTML = ket;
+  veBD(ep, thue, r.n);
+}
+function veBD(ep, thue, n) {
+  while (bd.lastChild && bd.lastChild.nodeName !== "title") bd.removeChild(bd.lastChild);
+  var W = 600, H = 300, L = 46, R = 70, T = 14, B = 30, YMIN = -20, YMAX = 70, o_ = (W - L - R) / TOI_DA;
+  function y(v) { return T + (H - T - B) * (YMAX - v) / (YMAX - YMIN); }
+  function el(t, at, txt) { var e = document.createElementNS(NS, t); for (var a in at) e.setAttribute(a, at[a]); if (txt != null) e.textContent = txt; bd.appendChild(e); return e; }
+  function cot(x, w, a, b, cls) { el("rect", { x: x, width: w, y: Math.min(y(a), y(b)), height: Math.max(1, Math.abs(y(a) - y(b))), "class": cls }); }
+  for (var v = -20; v <= 60; v += 20) { el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), "class": v ? "luoi" : "luoi truc-0" }); el("text", { x: L - 6, y: y(v) + 4, "text-anchor": "end", "class": "truc" }, v ? v.toLocaleString("vi-VN") : "0"); }
+  for (var i = 1; i <= TOI_DA; i++) {
+    var x0 = L + (i - 1) * o_, mo = i > n ? " mo" : "", v0 = V(i);
+    cot(x0 + o_ * 0.1, o_ * 0.48, 0, v0, "cot-v" + mo);
+    // Shame bar sits on top of the real value; when the value is negative it starts at 0 so the two never overlap.
+    if (ep && v0 + MAT * ep > 0) cot(x0 + o_ * 0.1, o_ * 0.48, Math.max(v0, 0), v0 + MAT * ep, "cot-ep" + mo);
+    if (xeMay) cot(x0 + o_ * 0.62, o_ * 0.26, 0, -HAI, "cot-ngoai" + mo);
+    el("text", { x: x0 + o_ * 0.34, y: H - 10, "text-anchor": "middle", "class": "truc" }, "lon " + i);
+  }
+  el("line", { x1: L, x2: W - R, y1: y(GIA + thue), y2: y(GIA + thue), "class": "vach-gia" });
+  el("text", { x: W - R + 6, y: y(GIA + thue) + 4, "class": "truc nhan-dinh" }, "giá " + (GIA + thue) + "k");
+  el("text", { x: 4, y: y(YMAX) + 4, "class": "truc" }, "nghìn đồng");
+}
+o("t17a-ep").addEventListener("input", ve);
+o("t17a-thue").addEventListener("input", ve);
+o("t17a-ve").querySelectorAll(".chip").forEach(function (c) {
+  c.addEventListener("click", function () {
+    xeMay = c.getAttribute("data-xe") === "1";
+    o("t17a-ve").querySelectorAll(".chip").forEach(function (d) { d.setAttribute("aria-pressed", d === c ? "true" : "false"); });
+    ve();
+  });
+});
+ve();
+})();
+</script>
