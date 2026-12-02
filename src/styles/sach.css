@@ -414,3 +414,23 @@ strong[id^="kn-"]:target { outline: none; background: var(--vang-nen); box-shado
 .bieu-do .truc-0 { stroke: var(--muc-nhat); }
 .bieu-do .vach-gia { stroke: var(--muc); stroke-width: 2; stroke-dasharray: 6 4; }
 .chu-giai .dau.gia { height: 0; border-top: 2px dashed var(--muc); border-radius: 0; }
+
+/* Phụ lục thuật ngữ (src/pages/thuat-ngu.astro) */
+.tn-tim { display: grid; gap: 0.35rem; margin: 1.25rem 0 0.75rem; font-family: var(--chu-nhan); }
+.tn-tim label { font-weight: 600; }
+.tn-tim input { font: inherit; font-size: 1rem; padding: 0.6rem 0.8rem; border-radius: 8px; border: 1px solid var(--vien); background: var(--giay-2); color: var(--muc); width: 100%; box-sizing: border-box; }
+.tn-tim .chu-nho { margin: 0; min-height: 1.2em; }
+.tn-chu { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0 0 1rem; font-family: var(--chu-nhan); }
+.tn-chu a { min-width: 2.1rem; text-align: center; padding: 0.25rem 0.4rem; border-radius: 6px; border: 1px solid var(--vien); text-decoration: none; color: var(--bien); font-weight: 600; }
+.tn-chu a:hover { background: var(--giay-2); }
+.tn-nhom h2 { margin: 1.75rem 0 0.5rem; color: var(--bien); }
+.tn-muc { padding: 0.8rem 1rem; margin: 0 0 0.6rem; border: 1px solid var(--vien); border-left: 4px solid var(--bien); border-radius: 10px; background: var(--giay); scroll-margin-top: 1rem; }
+.tn-muc:target { background: var(--vang-nen); }
+.tn-muc p { margin: 0; }
+.tn-muc .kn-ten { font-size: 1.1rem; }
+.tn-muc .tn-nghia { margin-top: 0.3rem; }
+.tn-muc .tn-nguon { margin-top: 0.4rem; font-family: var(--chu-nhan); font-size: 0.88rem; color: var(--muc-nhat); }
+.tn-muc .tn-nguon a { color: var(--bien); }
+.muc-luc .phu-luc { margin: 0.5rem 0 0; padding-top: 0.5rem; border-top: 1px solid var(--vien); }
+.muc-luc .phu-luc a { grid-template-columns: 2.2rem 1fr; }
+.the-kn .kn-phu-luc { margin-left: 0.9rem; color: var(--muc-nhat); }

@@ -17,6 +17,7 @@ Dự án 100% AI code. Novian đặt câu hỏi, Claude dựng trang trả lời
 - **Câu chữ:** soát theo `docs/van-phong.md` (19 điều + bảng lỗi đã gặp) trước khi mở PR; gặp lỗi mới thì thêm vào bảng.
 - **Story chia sẻ** (`src/components/Story.astro`, gắn sẵn trong `Sach.astro`): tự thêm nút tạo ảnh 1080×1920 vào mọi khối `.thu` (có `.do`, `svg.bieu-do`, `.cho-100` hoặc `.ket-luan`), mọi `.cau-hoi-lon`, và cuối trang (câu hỏi). Trang mới cứ dùng đúng các lớp đó là có story, không viết thêm gì. Khối không muốn có nút: `data-khong-story`. Điện thoại mở bảng chia sẻ (Web Share API, tệp PNG) → Facebook → Tin; máy tính tải ảnh.
 - `cauHoi` viết gọn, rõ, một hai câu (Novian 30/11); nếu đoạn `.dan-nhap` đáp lại kiểu "Đúng một nửa" thì câu hỏi phải giữ phần "…, đúng không?" tương ứng.
+- **Phụ lục thuật ngữ** (`src/pages/thuat-ngu.astro`, `/thuat-ngu/`) tự gom mọi `khaiNiem` (xếp A–Z tiếng Việt, tìm được không dấu) và tự đếm trang nào nhắc lại bằng `<KN>`. Trang mới không phải làm gì thêm. Hiện đủ mọi từ, kể cả từ ở trang người đọc chưa mở (Novian 2/12).
 - Mục lục giấu sau nút ☰, chỉ hiện trang đã mở (lưu ở trình duyệt người đọc).
 
 ## Thêm một trang

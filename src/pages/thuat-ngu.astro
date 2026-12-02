@@ -1,0 +1,82 @@
+---
+// Phụ lục thuật ngữ: tự gom mọi khaiNiem của mọi trang (meta.json), không phải sửa gì khi thêm trang.
+// "Nhắc lại ở trang" lấy bằng cách đọc thô từng Trang.astro, tìm <KN id="...">.
+import Sach from '../layouts/Sach.astro';
+import { tatCa, khaiNiem, duongDan } from '../lib/trang';
+
+const tho = import.meta.glob<string>('../trang/*/Trang.astro', { query: '?raw', import: 'default', eager: true });
+const nhacLai = new Map<string, Set<string>>();
+for (const [duong, noiDung] of Object.entries(tho)) {
+  const slug = duong.split('/')[2].replace(/^\d+-/, '');
+  for (const m of noiDung.matchAll(/<KN id="([^"]+)"/g)) {
+    if (!nhacLai.has(m[1])) nhacLai.set(m[1], new Set());
+    nhacLai.get(m[1])!.add(slug);
+  }
+}
+const theoSlug = new Map(tatCa.map((t) => [t.slug, t]));
+const ss = new Intl.Collator('vi', { sensitivity: 'base' });
+// Chữ cái đầu theo bảng chữ cái tiếng Việt: bỏ dấu thanh, giữ Ă Â Ê Ô Ơ Ư Đ.
+const chuDau = (s: string) => s.trim()[0].toUpperCase().normalize('NFD').replace(/[̣̀́̃̉]/g, '').normalize('NFC');
+const timKhongDau = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+
+const ds = [...khaiNiem.entries()]
+  .map(([id, k]) => ({
+    id, ...k,
+    lai: [...(nhacLai.get(id) ?? [])].map((s) => theoSlug.get(s)!).filter((t) => t && t.slug !== k.trang.slug).sort((a, b) => a.so - b.so),
+  }))
+  .sort((a, b) => ss.compare(a.ten, b.ten));
+const nhom: { chu: string; muc: typeof ds }[] = [];
+for (const k of ds) {
+  const c = chuDau(k.ten);
+  if (!nhom.length || nhom[nhom.length - 1].chu !== c) nhom.push({ chu: c, muc: [] });
+  nhom[nhom.length - 1].muc.push(k);
+}
+const soTrang = new Set(ds.map((k) => k.trang.slug)).size;
+---
+<Sach tieuDe="Phụ lục thuật ngữ · Kinh tế từ số 0" moTa={`${ds.length} thuật ngữ kinh tế Việt–Anh của cuốn sách, mỗi từ kèm nghĩa ngắn và link về đúng trang định nghĩa.`} slug="thuat-ngu">
+  <p class="nhan">Phụ lục</p>
+  <h1>Thuật ngữ</h1>
+  <p class="dan-nhap">{ds.length} thuật ngữ, gom từ {soTrang} trang. Mỗi từ có tên tiếng Anh, nghĩa ngắn, và link về đúng đoạn định nghĩa nó. Trang mới có từ mới thì phụ lục tự thêm.</p>
+
+  <div class="tn-tim">
+    <label for="tn-o">Tìm thuật ngữ</label>
+    <input type="search" id="tn-o" placeholder="vd: lạm phát, lam phat, inflation" autocomplete="off">
+    <p class="chu-nho" id="tn-dem" aria-live="polite"></p>
+  </div>
+  <nav class="tn-chu" aria-label="Nhảy tới chữ cái">
+    {nhom.map((n) => <a href={`#tn-chu-${n.chu}`}>{n.chu}</a>)}
+  </nav>
+
+  {nhom.map((n) => (
+    <section class="tn-nhom" id={`tn-chu-${n.chu}`}>
+      <h2>{n.chu}</h2>
+      {n.muc.map((k) => (
+        <article class="tn-muc" id={`tn-${k.id}`} data-tim={timKhongDau(`${k.ten} ${k.en}`)}>
+          <p class="kn-ten"><b>{k.ten}</b> <em class="tn">({k.en})</em></p>
+          <p class="tn-nghia">{k.nghia}</p>
+          <p class="tn-nguon">
+            <a href={`${duongDan(k.trang.slug)}#kn-${k.id}`}>Định nghĩa ở trang {k.trang.so}: {k.trang.ten}&nbsp;→</a>
+            {k.lai.length > 0 && <span> · Nhắc lại ở trang {k.lai.map((t, i) => <>{i > 0 && ', '}<a href={duongDan(t.slug)} title={t.ten}>{t.so}</a></>)}</span>}
+          </p>
+        </article>
+      ))}
+    </section>
+  ))}
+  <p class="chu-nho" id="tn-khong" hidden>Chưa có thuật ngữ nào khớp. Có thể sách chưa tới trang đó: hỏi một câu để mở trang mới.</p>
+
+<script is:inline>
+(function () {
+  var o = document.getElementById("tn-o"), dem = document.getElementById("tn-dem"), khong = document.getElementById("tn-khong");
+  var muc = [].slice.call(document.querySelectorAll(".tn-muc")), nhom = [].slice.call(document.querySelectorAll(".tn-nhom"));
+  function boDau(s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase().trim(); }
+  function loc() {
+    var q = boDau(o.value), n = 0;
+    muc.forEach(function (m) { var co = !q || m.getAttribute("data-tim").indexOf(q) >= 0; m.hidden = !co; if (co) n++; });
+    nhom.forEach(function (g) { g.hidden = !g.querySelector(".tn-muc:not([hidden])"); });
+    dem.textContent = q ? n + " / " + muc.length + " thuật ngữ khớp" : "";
+    khong.hidden = n > 0;
+  }
+  o.addEventListener("input", loc);
+})();
+</script>
+</Sach>
