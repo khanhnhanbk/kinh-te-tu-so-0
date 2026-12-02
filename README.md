@@ -32,3 +32,4 @@ Chạy ở máy: `pnpm install`, rồi `pnpm dev`. Mỗi trang là một thư m�
 | 15 | Việt Nam đã đổi tiền mấy lần, và mỗi lần ra sao? | Ba lần đổi tiền | 14 |
 | 16 | Tỷ giá hối đoái là gì, và ai quyết định nó? | Giá của đồng đô la | 15 |
 | 17 | “Nam vô tửu như kỳ vô phong” có phải là câu để quán rượu bán được nhiều rượu hơn không? | Lá cờ trước quán rượu | 16 |
+| 18 | Vì sao giá vàng 2–3 năm nay lên xuống bất thường như vậy? | Ba năm vàng chao đảo | 14 |

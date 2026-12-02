@@ -9,7 +9,8 @@
     "preview": "astro preview",
     "kiem": "node scripts/kiem-trang.mjs",
     "chup": "node scripts/chup-anh.mjs",
-    "soat": "node scripts/soat-rot-dong.mjs"
+    "soat": "node scripts/soat-rot-dong.mjs",
+    "story": "node scripts/story-thu.mjs"
   },
   "dependencies": {
     "astro": "7.4.7"

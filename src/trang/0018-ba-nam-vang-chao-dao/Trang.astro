@@ -1,0 +1,219 @@
+---
+// Trang 18: Ba năm vàng chao đảo. Câu hỏi, số dân, trang cha nằm ở meta.json cùng thư mục.
+import KN from '../../components/KN.astro';
+---
+
+  <p class="dan-nhap">Bất thường thật. Năm 2025 giá vàng lên khoảng 63%, năm mạnh nhất kể từ 1979. Cuối tháng 1/2026 nó lên gần 5.600 đô la một ounce, rồi rơi khoảng 9% chỉ trong một ngày. Tới giữa tháng 11/2026, giá còn khoảng 3.770 đô la. Có ba lực chồng lên nhau: ai đang mua, lãi suất đi đâu, và có bao nhiêu người mua bằng tiền vay.</p>
+
+  <h2>Ba năm, nhìn bằng số</h2>
+  <p>Bấm từng mốc để xem chuyện gì đã xảy ra. Mỗi điểm là giá trung bình của một tháng, lấy từ cùng một nguồn (Ngân hàng Thế giới), nên những cú lên xuống trong ngày đã bị làm mượt bớt.</p>
+
+  <div class="thu" id="t18b">
+    <p class="nhan">Giá vàng trung bình mỗi tháng, 2022–10/2026</p>
+    <div class="hanh-dong" id="t18b-moc" role="group" aria-label="Các mốc">
+      <button type="button" class="chip" data-i="1" aria-pressed="false">2/2022: Nga bị đóng băng dự trữ</button>
+      <button type="button" class="chip" data-i="32" aria-pressed="false">9/2024: Fed hạ lãi</button>
+      <button type="button" class="chip" data-i="39" aria-pressed="false">4/2025: thuế quan</button>
+      <button type="button" class="chip" data-i="49" aria-pressed="true">Đầu 2026: đỉnh rồi rơi</button>
+      <button type="button" class="chip" data-i="57" aria-pressed="false">Giữa 2026: cược Fed tăng lãi</button>
+    </div>
+    <svg class="bieu-do" id="t18b-bd" viewBox="0 0 600 280" role="img" aria-labelledby="t18b-bd-ten"><title id="t18b-bd-ten">Giá vàng trung bình mỗi tháng từ tháng 1/2022 đến tháng 10/2026, đô la một ounce</title></svg>
+    <div class="do" aria-live="polite" style="margin-top:0.75rem">
+      <div><b id="t18b-thang">2/2026</b><span>tháng đang xem</span></div>
+      <div class="vang-chu"><b id="t18b-gia">5.020</b><span>đô la một ounce</span></div>
+      <div><b id="t18b-so">×2,8</b><span>so với tháng 1/2022</span></div>
+    </div>
+    <p class="ket-luan" id="t18b-ket" aria-live="polite"></p>
+  </div>
+
+  <h2>Đi lên: ai đang mua</h2>
+  <p>Trang “Vàng lên gấp trăm lần” đã kể ba lý do vàng đắt dần: nó là thứ để cất, lãi suất thấp thì cất vàng đỡ thiệt, và các ngân hàng trung ương mua hơn 1.000 tấn mỗi năm từ 2022 đến 2024. Ba năm nay, cả ba lý do cùng mạnh lên một lúc.</p>
+  <p>Tháng 2/2022, các nước phương Tây đóng băng phần dự trữ ngoại hối mà Nga gửi ở nước ngoài. Nhiều ngân hàng trung ương nhìn thấy điều đó và rút ra một bài học: đô la gửi ở nước khác có thể bị khóa, vàng cất trong kho nhà mình thì không. Vàng trở thành <strong id="kn-tai-san-tru-an">tài sản trú ẩn</strong> <em class="tn">(safe-haven asset)</em> không chỉ của người dân mà của cả nhà nước. Thêm chiến tranh, thuế quan năm 2025 và đô la yếu đi khoảng 9–10% trong năm đó, người tìm tới vàng càng đông.</p>
+  <p>Phía bán thì gần như đứng yên. Theo Hội đồng Vàng Thế giới, toàn bộ vàng đã đào lên khoảng 216.000 tấn, mỗi năm các mỏ chỉ thêm khoảng 3.600 tấn, chưa tới 2%. Muốn mua thêm mà hàng gần như không tăng thì chỉ có giá tăng. Rồi giá tăng lại kéo thêm người mua chỉ vì thấy giá đang tăng. Nhà kinh tế Robert Shiller (giải Nobel kinh tế 2013) gọi đó là giá chạy theo câu chuyện người ta kể cho nhau, chứ không theo giá trị sử dụng của món hàng.</p>
+
+  <h2>Đi xuống: lãi suất quay đầu</h2>
+  <p>Vàng không sinh lãi. Cất một lượng vàng thì bỏ lỡ tiền lãi nếu gửi số tiền đó vào ngân hàng; đó là <KN id="chi-phi-co-hoi">chi phí cơ hội</KN> của việc giữ vàng. Khi thị trường tin Fed sẽ hạ lãi, chi phí đó nhỏ dần, giữ vàng dễ chịu. Khi thị trường đổi ý, tin Fed sẽ giữ lãi cao hoặc tăng thêm, <KN id="lai-suat-thuc">lãi suất thực</KN> đi lên và người ta bán vàng sang gửi lấy lãi.</p>
+  <p>Ngày 30/1/2026, tin ông Kevin Warsh được đề cử làm chủ tịch Fed khiến thị trường nghĩ Fed sẽ bớt dễ dãi với tiền. Giá vàng rơi khoảng 9% trong ngày. Cả năm 2026 sau đó, mỗi lần số liệu lạm phát Mỹ cao hơn dự đoán, cược Fed tăng lãi lại dày thêm, đô la mạnh lên, vàng lại xuống. Nhưng tin lãi suất chỉ giải thích được hướng đi. Nó không giải thích được vì sao một tin mà làm giá rơi tới 9% trong một ngày.</p>
+
+  <h2>Vì sao rơi mạnh: người mua bằng tiền vay</h2>
+  <p>Nhiều người mua vàng trên sàn không trả đủ tiền. Họ đặt một phần, gọi là tiền ký quỹ, phần còn lại vay. Dùng tiền vay để mua nhiều hơn số tiền mình có gọi là <strong id="kn-don-bay">đòn bẩy</strong> <em class="tn">(leverage)</em>. Giá lên thì lãi nhân lên. Giá xuống một chút thì tiền ký quỹ hao hết, sàn buộc họ nộp thêm hoặc bán ra ngay.</p>
+  <p>Người bị buộc bán làm giá giảm thêm, giá giảm thêm lại chạm ngưỡng của người kế tiếp. Đó là <strong id="kn-ban-thao-day-chuyen">bán tháo dây chuyền</strong> <em class="tn">(fire sale cascade)</em>, cùng một kiểu với <KN id="mo-hinh-nguong">mô hình ngưỡng</KN>: mỗi người chỉ bán khi giá chạm ngưỡng của riêng mình, nhưng một người bán đủ để đẩy người sau qua ngưỡng. Đầu năm 2026, sàn CME còn nâng mức ký quỹ cho hợp đồng vàng, nên càng nhiều người bị buộc nộp thêm hoặc bán cùng lúc. Thử làm một chợ vàng.</p>
+
+  <div class="thu" id="t18a">
+    <p class="nhan">Chợ vàng 100 người, có người mua bằng tiền vay</p>
+    <div class="thanh">
+      <label for="t18a-vay"><span>Người mua bằng tiền vay</span><output id="t18a-ra-vay">20 người</output></label>
+      <input type="range" id="t18a-vay" min="0" max="60" step="1" value="20">
+    </div>
+    <div class="hanh-dong" id="t18a-tin" role="group" aria-label="Tin xấu ban đầu">
+      <button type="button" class="chip" data-s="2" aria-pressed="true">Tin Fed: giá −2%</button>
+      <button type="button" class="chip" data-s="4" aria-pressed="false">−4%</button>
+      <button type="button" class="chip" data-s="6" aria-pressed="false">−6%</button>
+    </div>
+    <div class="hanh-dong">
+      <button type="button" class="chip" id="t18a-nhtw" aria-pressed="false">Ngân hàng trung ương mua đỡ</button>
+    </div>
+    <svg class="bieu-do" id="t18a-bd" viewBox="0 0 600 260" role="img" aria-labelledby="t18a-bd-ten"><title id="t18a-bd-ten">Giá vàng qua từng vòng bị buộc bán, bắt đầu từ 4.000 đô la một ounce</title></svg>
+    <p class="chu-giai"><span><i class="dau an"></i>Giá sau mỗi vòng</span><span><i class="dau doi"></i>Một người bị buộc bán</span></p>
+    <div class="do" aria-live="polite" style="margin-top:0.75rem">
+      <div class="vang-chu"><b id="t18a-giam">−2,5%</b><span>giảm tổng cộng</span></div>
+      <div><b id="t18a-ban">1</b><span>người bị buộc bán</span></div>
+      <div><b id="t18a-gia">3.900</b><span>đô la một ounce</span></div>
+    </div>
+    <p class="ket-luan" id="t18a-ket" aria-live="polite"></p>
+  </div>
+  <p class="chu-nho">Mô hình, các số là giả định để thấy cơ chế, không phải số đo thật. Giá trước tin xấu là 4.000 đô la một ounce. Người mua bằng tiền vay vay nhiều ít khác nhau, nên ngưỡng phải bán của họ trải đều từ giá giảm 2% tới giá giảm 20%: người vay nhiều nhất bị buộc bán sớm nhất. Mỗi người bị buộc bán đẩy giá giảm thêm 0,5%. Ngân hàng trung ương mua đỡ thì mỗi lần bán chỉ còn đẩy giá giảm 0,25%. Người mua bằng tiền của mình không bao giờ bị buộc bán.</p>
+  <p>Với 20 hay 30 người vay, tin −2% chỉ thành −2,5%. Lên 36 người, cùng tin đó thành −20%; 40 người thì −22%. Tin không xấu hơn chút nào. Chỉ là ngưỡng của người này đã nằm đủ sát ngưỡng của người kia, nên một người bán là đủ đẩy người sau qua ngưỡng. Đó là lý do giá vàng mấy năm nay có những ngày rơi rất sâu, rồi lại bật lên khi người bị buộc bán đã bán hết.</p>
+
+  <h2>Ở Việt Nam còn thêm hai lớp</h2>
+  <p>Giá vàng trong nước đi theo giá thế giới, nhưng có hai lớp chồng thêm. Lớp thứ nhất là phần chênh với thế giới: cuối tháng 11/2026, vàng miếng SJC bán ra khoảng 136 triệu đồng một lượng, cao hơn giá thế giới quy đổi khoảng 18–22 triệu. Phần chênh này phụ thuộc vào lượng vàng được phép nhập và đưa ra bán trong nước, nên có lúc giá thế giới giảm mà SJC giảm chậm. Lớp thứ hai là khoảng cách giữa giá mua vào và bán ra, đã nới từ 3 lên 4,5 triệu đồng một lượng trong tháng 11. Theo báo chí, người mua SJC đầu tháng 11 và bán lại đầu tháng 12 lỗ khoảng 7,8 triệu đồng một lượng: giá đã giảm, lại còn mất thêm khoảng cách mua bán.</p>
+
+  <h2>Trả lời gọn</h2>
+  <ul class="gon">
+    <li>Đi lên 2022–2025: ngân hàng trung ương mua nhiều sau khi dự trữ của Nga bị đóng băng, lãi suất được kỳ vọng giảm, đô la yếu và thế giới bất ổn; lượng vàng mới gần như không tăng.</li>
+    <li>Đi xuống 2026: thị trường đổi sang tin Fed giữ lãi cao hoặc tăng lãi, giữ vàng trở nên thiệt hơn.</li>
+    <li>Rơi mạnh bất thường: nhiều người mua bằng tiền vay. Giá giảm một chút buộc người này bán, kéo giá xuống chạm ngưỡng người kế tiếp.</li>
+    <li>Ở Việt Nam, phần chênh với thế giới và khoảng cách mua bán làm người mua chịu thiệt nhiều hơn khi giá quay đầu.</li>
+  </ul>
+
+  <div class="cau-hoi-lon">
+    <p class="nhan">Mảnh ghép thứ mười tám cho câu hỏi ngây thơ</p>
+    <p>Người bán vàng ở đỉnh tháng 1/2026 được +, người mua đúng hôm đó chịu −, và hai số gần như bằng nhau. Mua đi bán lại vàng gần với trò chơi tổng bằng không hơn mọi cuộc mua bán trước đó trong sách: lượng vàng không đổi, không ai làm ra thêm gì, chỉ có tiền đổi túi. Rau đổi cá ở trang 3 thì khác: cả hai người đều được thứ mình cần hơn. Vậy câu “+100k / −100k” đúng một phần, nhưng đúng ở chỗ người ta mua để bán lại, không phải chỗ người ta mua để dùng.</p>
+  </div>
+
+  <details class="gap">
+    <summary>Ghi nhớ và từ khóa</summary>
+    <ul class="gon">
+      <li>Vàng không sinh lãi: lãi suất thực lên thì giữ vàng thiệt hơn, giá vàng thường xuống.</li>
+      <li>Lượng vàng mới mỗi năm chưa tới 2% lượng đã có, nên cầu đổi là giá đổi mạnh.</li>
+      <li>Đòn bẩy làm cú giảm nhỏ thành bán tháo dây chuyền khi ngưỡng của mọi người nằm sát nhau.</li>
+      <li>Ở Việt Nam: phần chênh với thế giới và khoảng cách mua bán là hai lớp rủi ro thêm.</li>
+    </ul>
+    <div class="bang"><table>
+      <thead><tr><th>Tiếng Việt</th><th>Tiếng Anh</th><th>Nghĩa ngắn</th></tr></thead>
+      <tbody>
+        <tr><td>Tài sản trú ẩn</td><td>safe-haven asset</td><td>Nơi người ta tìm đến khi lo sợ</td></tr>
+        <tr><td>Đòn bẩy</td><td>leverage</td><td>Mua bằng tiền vay</td></tr>
+        <tr><td>Tiền ký quỹ</td><td>margin</td><td>Phần tiền tự đặt khi mua bằng tiền vay</td></tr>
+        <tr><td>Bán tháo dây chuyền</td><td>fire sale cascade</td><td>Bán làm giá giảm, giá giảm buộc bán tiếp</td></tr>
+        <tr><td>Chênh lệch mua bán</td><td>bid–ask spread</td><td>Giá bán ra trừ giá mua vào</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+  <details class="gap">
+    <summary>Tự kiểm tra (3 câu)</summary>
+    <p><strong>1.</strong> Fed tăng lãi suất. Vì sao giá vàng thường giảm?</p>
+    <details class="nho-mo"><summary>Đáp án</summary><p>Vì vàng không sinh lãi. Lãi suất cao thì giữ vàng bỏ lỡ nhiều tiền lãi hơn, nên người ta bán vàng sang gửi lấy lãi.</p></details>
+    <p style="margin-top:1rem"><strong>2.</strong> Cùng một tin xấu, chợ có nhiều người mua bằng tiền vay rơi sâu hơn chợ ít người vay. Vì sao?</p>
+    <details class="nho-mo"><summary>Đáp án</summary><p>Vì người vay bị buộc bán khi giá chạm ngưỡng của họ. Nhiều người vay thì ngưỡng nằm sát nhau, người này bán đủ đẩy giá qua ngưỡng người kế tiếp: bán tháo dây chuyền.</p></details>
+    <p style="margin-top:1rem"><strong>3.</strong> Vàng thế giới giảm 5%. Người mua SJC có lỗ đúng 5% không?</p>
+    <details class="nho-mo"><summary>Đáp án</summary><p>Thường lỗ nhiều hơn: còn phần chênh với thế giới có thể co lại, và khoảng cách giữa giá mua vào với giá bán ra (vài triệu đồng một lượng).</p></details>
+  </details>
+  <details class="gap nguon">
+    <summary>Nguồn</summary>
+    <ol>
+      <li>Ngân hàng Thế giới, Commodity Price Data (The Pink Sheet), giá vàng trung bình tháng, cập nhật 3/11/2026. <a href="https://www.worldbank.org/en/research/commodity-markets" target="_blank" rel="noopener">worldbank.org</a>.</li>
+      <li>Hội đồng Vàng Thế giới, Gold Demand Trends (năm 2024, năm 2025, quý 3/2026): ngân hàng trung ương mua hơn 1.000 tấn mỗi năm 2022–2024, 675 tấn trong 9 tháng đầu 2026. <a href="https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/central-banks" target="_blank" rel="noopener">gold.org</a>.</li>
+      <li>Hội đồng Vàng Thế giới, “How much gold has been mined?”: lượng vàng đã khai thác và sản lượng mỏ mỗi năm. <a href="https://www.gold.org/gold-supply/gold-mining/how-much-gold-has-been-mined" target="_blank" rel="noopener">gold.org</a>.</li>
+      <li>NBC News (12/2025): vàng có năm tăng mạnh nhất kể từ 1979; đô la yếu đi khoảng 9–10% năm 2025. <a href="https://www.nbcnews.com/news/amp/rcna251490" target="_blank" rel="noopener">nbcnews.com</a>.</li>
+      <li>Moneylife, “Precious Metals Witness Historic Crash After Record Rally” (2/2026); Guardian Gold, “Why Precious Metals Plunged” (2/2026): đỉnh cuối tháng 1, cú rơi ngày 30/1/2026, đề cử Kevin Warsh, CME nâng ký quỹ. <a href="https://www.moneylife.in/article/precious-metals-witness-historic-crash-after-record-rally/79533.html" target="_blank" rel="noopener">moneylife.in</a>, <a href="https://guardian-gold.com.au/market-updates/why-precious-metals-plunged-jan-2026/" target="_blank" rel="noopener">guardian-gold.com.au</a>.</li>
+      <li>Reuters, đăng lại trên New Straits Times (11/2026): vàng giảm còn khoảng 3.773 đô la, thấp nhất kể từ tháng 9/2025, khi cược Fed tăng lãi dày thêm. <a href="https://www.nst.com.my/amp/business/economy/2026/11/1580594/gold-drops-2pct-over-one-year-low-hawkish-fed-signals-boost-dollar" target="_blank" rel="noopener">nst.com.my</a>.</li>
+      <li>Vietstock (11/2026), Vietnam.vn (1/12/2026): giá SJC, phần chênh với thế giới, người mua SJC lỗ 7,8 triệu sau một tháng. <a href="https://vietstock.vn/2026/11/vang-sjc-giao-dich-o-muc-1375-trieu-dong-chenh-lech-voi-the-gioi-van-cao-759-1515037.htm" target="_blank" rel="noopener">vietstock.vn</a>, <a href="https://www.vietnam.vn/gia-vang-hom-nay-1-12-nguoi-mua-vang-sjc-lo-7-8-trieu-dong-sau-mot-thang" target="_blank" rel="noopener">vietnam.vn</a>.</li>
+      <li>Robert J. Shiller, <em>Irrational Exuberance</em> (2000) và <em>Narrative Economics</em> (2019). Shiller nhận giải Nobel kinh tế 2013.</li>
+      <li>Markus Brunnermeier và Lasse Pedersen, “Market Liquidity and Funding Liquidity”, <em>The Review of Financial Studies</em> (2009): vòng xoáy ký quỹ và bán tháo.</li>
+    </ol>
+  </details>
+
+<script is:inline>
+(function () {
+var NS = "http://www.w3.org/2000/svg";
+function o(id) { return document.getElementById(id); }
+function so(v, k) { return v.toLocaleString("vi-VN", { maximumFractionDigits: k == null ? 1 : k }); }
+function ve(svg) { while (svg.lastChild && svg.lastChild.nodeName !== "title") svg.removeChild(svg.lastChild); return function (t, at, txt) { var e = document.createElementNS(NS, t); for (var a in at) e.setAttribute(a, at[a]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; }; }
+
+/* Trò 1: giá vàng thật, trung bình tháng, Ngân hàng Thế giới (Pink Sheet, cập nhật 3/11/2026), 1/2022 tới 10/2026. */
+var GIA = [1816,1856,1948,1937,1849,1837,1733,1765,1681,1664,1725,1798, 1898,1855,1913,2000,1992,1943,1951,1919,1916,1916,1984,2026, 2034,2023,2158,2331,2351,2326,2398,2470,2571,2690,2651,2648, 2710,2895,2983,3218,3309,3353,3340,3368,3668,4058,4087,4309, 4753,5020,4856,4721,4587,4228,4073,4411,4319,4105];
+var MOC = {
+  1: "<b>Tháng 2/2022: dự trữ ngoại hối của Nga ở nước ngoài bị đóng băng.</b> Ngân hàng trung ương nhiều nước bắt đầu mua vàng nhiều chưa từng thấy: hơn 1.000 tấn mỗi năm từ 2022 đến 2024. Giá lúc này vẫn quanh 1.800–1.900 đô la.",
+  32: "<b>Tháng 9/2024: Fed bắt đầu hạ lãi suất.</b> Giữ vàng bớt thiệt vì tiền lãi bỏ lỡ nhỏ đi. Cả năm 2024, giá trung bình tháng 12 cao hơn tháng 12 năm trước 31%.",
+  39: "<b>Tháng 4/2025: Mỹ tung thuế quan, đô la yếu đi.</b> Người ta lo, tìm tới vàng. Cả năm 2025 giá lên 63%, năm mạnh nhất kể từ 1979.",
+  49: "<b>Đầu 2026: đỉnh rồi rơi.</b> Giá trung bình tháng 2 là 5.020 đô la, cao nhất từ trước tới nay. Giá trong ngày còn lên gần 5.600 đô la cuối tháng 1, rồi rơi khoảng 9% ngày 30/1 khi Kevin Warsh được đề cử làm chủ tịch Fed.",
+  57: "<b>Giữa 2026: thị trường cược Fed giữ lãi cao, thậm chí tăng.</b> Đô la mạnh lên, vàng đi xuống. Tháng 10 trung bình 4.105 đô la, thấp hơn đỉnh tháng 2 khoảng 18%; giữa tháng 11 có ngày xuống khoảng 3.770."
+};
+var dangXem = 49, bdB = o("t18b-bd");
+function thang(i) { return (i % 12 + 1) + "/" + (2022 + Math.floor(i / 12)); }
+function veB() {
+  var el = ve(bdB), W = 600, H = 280, L = 52, R = 14, T = 14, B = 28, YMIN = 1500, YMAX = 5500, n = GIA.length;
+  function x(i) { return L + (W - L - R) * i / (n - 1); }
+  function y(v) { return T + (H - T - B) * (YMAX - v) / (YMAX - YMIN); }
+  for (var v = 2000; v <= 5000; v += 1000) { el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), "class": "luoi" }); el("text", { x: L - 6, y: y(v) + 4, "text-anchor": "end", "class": "truc" }, so(v, 0)); }
+  for (var nam = 0; nam < 5; nam++) el("text", { x: x(nam * 12), y: H - 8, "text-anchor": nam ? "middle" : "start", "class": "truc" }, 2022 + nam);
+  el("polyline", { points: GIA.map(function (g, i) { return x(i) + "," + y(g); }).join(" "), "class": "duong an" });
+  Object.keys(MOC).forEach(function (k) { el("circle", { cx: x(+k), cy: y(GIA[k]), r: 4, "class": "cham-mo" }); });
+  el("line", { x1: x(dangXem), x2: x(dangXem), y1: T, y2: H - B, "class": "luoi truc-0" });
+  el("circle", { cx: x(dangXem), cy: y(GIA[dangXem]), r: 6, "class": "cham" });
+  o("t18b-thang").textContent = thang(dangXem);
+  o("t18b-gia").textContent = so(GIA[dangXem], 0);
+  o("t18b-so").textContent = "×" + so(GIA[dangXem] / GIA[0], 1);
+  o("t18b-ket").innerHTML = MOC[dangXem];
+}
+o("t18b-moc").querySelectorAll(".chip").forEach(function (c) {
+  c.addEventListener("click", function () {
+    dangXem = +c.getAttribute("data-i");
+    o("t18b-moc").querySelectorAll(".chip").forEach(function (d) { d.setAttribute("aria-pressed", d === c ? "true" : "false"); });
+    veB();
+  });
+});
+veB();
+
+/* Trò 2: chợ vàng 100 người. v người mua bằng tiền vay, ngưỡng phải bán trải đều: người thứ i (0..v−1) bán khi giá giảm ≥ 2 + 18·i/v (%).
+   Tin xấu làm giá giảm s%. Mỗi vòng: ai đã chạm ngưỡng thì bán, mỗi người bán đẩy giá giảm thêm K% (K = 0,5; có ngân hàng trung ương mua đỡ thì 0,25).
+   Lặp tới khi không còn ai mới chạm ngưỡng. Giá trước tin = 4.000 đô la. */
+var GOC = 4000, soc = 2, nhtw = false, bdA = o("t18a-bd");
+function chay(v, s, K) {
+  var giam = s, daBan = 0, vong = [s], diem = [];
+  while (true) {
+    var moi = 0;
+    while (daBan + moi < v && 2 + 18 * (daBan + moi) / v <= giam + 1e-9) moi++;
+    if (!moi) break;
+    for (var j = 0; j < moi; j++) diem.push(vong.length);
+    daBan += moi; giam += K * moi; vong.push(giam);
+  }
+  return { giam: giam, ban: daBan, vong: vong, diem: diem };
+}
+function veA() {
+  var v = +o("t18a-vay").value, K = nhtw ? 0.25 : 0.5, r = chay(v, soc, K);
+  o("t18a-ra-vay").textContent = v + " người";
+  o("t18a-giam").textContent = "−" + so(r.giam, 2) + "%";
+  o("t18a-ban").textContent = r.ban;
+  o("t18a-gia").textContent = so(Math.round(GOC * (1 - r.giam / 100)), 0);
+  var ket = "<b>Tin xấu làm giá giảm " + soc + "%, cuối cùng giá giảm " + so(r.giam, 2) + "%.</b> ";
+  if (!r.ban) ket += "Không ai phải bán: tin xấu chỉ là tin xấu.";
+  else if (r.ban <= 2) ket += r.ban + " người bị buộc bán rồi dừng lại, vì ngưỡng của người kế tiếp còn xa.";
+  else ket += r.ban + " người lần lượt bị buộc bán qua " + (r.vong.length - 1) + " vòng: người này bán đẩy giá chạm ngưỡng người kia. Cú giảm lớn gấp " + so(r.giam / soc, 1) + " lần tin ban đầu.";
+  if (nhtw) ket += " Ngân hàng trung ương mua đỡ làm mỗi lần bán đẩy giá ít hơn.";
+  o("t18a-ket").innerHTML = ket;
+  var el = ve(bdA), W = 600, H = 260, L = 52, R = 14, T = 14, B = 28, YMIN = 2500, YMAX = 4000, n = Math.max(r.vong.length, 2);
+  function x(i) { return L + (W - L - R) * i / n; }
+  function y(g) { return T + (H - T - B) * (YMAX - g) / (YMAX - YMIN); }
+  for (var g = 2500; g <= 4000; g += 500) { el("line", { x1: L, x2: W - R, y1: y(g), y2: y(g), "class": "luoi" }); el("text", { x: L - 6, y: y(g) + 4, "text-anchor": "end", "class": "truc" }, so(g, 0)); }
+  el("text", { x: L, y: H - 8, "class": "truc" }, "trước tin");
+  el("text", { x: W - R, y: H - 8, "text-anchor": "end", "class": "truc" }, (r.vong.length - 1) + " vòng bị buộc bán");
+  var pts = [x(0) + "," + y(GOC)];
+  r.vong.forEach(function (gm, i) { pts.push(x(i + 1) + "," + y(GOC * (1 - gm / 100))); });
+  el("polyline", { points: pts.join(" "), "class": "duong an" });
+  var dem = {};
+  r.diem.forEach(function (vg) { dem[vg] = (dem[vg] || 0) + 1; el("circle", { cx: x(vg + 1), cy: y(GOC * (1 - r.vong[vg] / 100)) + 8 + dem[vg] * 7, r: 3, "class": "cham-doi" }); });
+}
+o("t18a-vay").addEventListener("input", veA);
+o("t18a-tin").querySelectorAll(".chip").forEach(function (c) {
+  c.addEventListener("click", function () {
+    soc = +c.getAttribute("data-s");
+    o("t18a-tin").querySelectorAll(".chip").forEach(function (d) { d.setAttribute("aria-pressed", d === c ? "true" : "false"); });
+    veA();
+  });
+});
+o("t18a-nhtw").addEventListener("click", function () { nhtw = !nhtw; this.setAttribute("aria-pressed", nhtw ? "true" : "false"); veA(); });
+veA();
+})();
+</script>

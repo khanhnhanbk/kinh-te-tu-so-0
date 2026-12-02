@@ -1,0 +1,20 @@
+{
+  "so": 18,
+  "slug": "ba-nam-vang-chao-dao",
+  "ten": "Ba năm vàng chao đảo",
+  "cauHoi": "Vì sao giá vàng 2–3 năm nay lên xuống bất thường như vậy?",
+  "cha": "vang-len-gap-tram-lan",
+  "danSo": 100,
+  "ngay": "2026-12-02",
+  "moTa": "Vàng lên 63% năm 2025, rồi rơi gần 9% trong một ngày tháng 1/2026. Người mua đổi lý do theo tin lãi suất, và nhiều người mua bằng tiền vay: giá giảm một chút là họ bị buộc bán, đẩy giá giảm thêm. Thử làm chợ vàng 100 người.",
+  "goiY": [
+    "Vậy bây giờ có nên mua vàng không?",
+    "Chứng khoán có bị bán tháo dây chuyền như vàng không?",
+    "Vì sao vàng ở Việt Nam đắt hơn thế giới cả chục triệu?"
+  ],
+  "khaiNiem": [
+    { "id": "tai-san-tru-an", "ten": "Tài sản trú ẩn", "en": "safe-haven asset", "nghia": "Tài sản người ta tìm đến khi lo sợ, vì tin nó giữ được giá lúc mọi thứ khác lung lay. Nỗi lo càng lớn thì người tìm đến càng đông, nên giá của nó đi theo nỗi lo." },
+    { "id": "don-bay", "ten": "Đòn bẩy", "en": "leverage", "nghia": "Việc dùng tiền vay để mua nhiều hơn số tiền mình có. Giá lên thì lãi nhân lên, giá xuống thì lỗ cũng nhân lên và có thể mất hết vốn." },
+    { "id": "ban-thao-day-chuyen", "ten": "Bán tháo dây chuyền", "en": "fire sale cascade", "nghia": "Chuỗi bán ra trong đó người này bán làm giá giảm, giá giảm buộc người khác phải bán, cứ thế tiếp. Cú giảm cuối cùng lớn hơn nhiều so với tin ban đầu." }
+  ]
+}
