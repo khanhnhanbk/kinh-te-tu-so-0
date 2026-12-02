@@ -86,6 +86,7 @@ Câu hỏi xuyên suốt "+100k / −100k sao không phải tổng bằng không
 - Novian thích hiểu tận gốc ("vì sao ra số 35?"): con số nào cũng phải chỉ được nó từ đâu ra.
 
 - Câu hỏi (`cauHoi`) viết gọn, rõ, một hai câu (Novian 30/11). Câu Novian hỏi dài thì rút ý, giữ phần mà đoạn mở đầu đáp lại.
+- Phụ lục thuật ngữ (2/12): trang `/thuat-ngu/` tự gom mọi khái niệm, hiện đủ cả từ ở trang chưa mở; vào từ nút ☰ và từ thẻ định nghĩa (link "Mọi thuật ngữ").
 - Story Facebook (30/11): chữ trên story không chân, dày (tiêu đề Mali viết tay 700, thân Be Vietnam Pro 600), vì khổ dọc hẹp mà nhiều chữ, chữ có chân rối mắt. Mọi trang tự có nút tạo ảnh 9:16 (`Story.astro`), không phải làm gì thêm cho trang mới nếu dùng các lớp `.thu`, `.do`, `svg.bieu-do`, `.ket-luan`, `.cau-hoi-lon`.
 
 ## 6. Chưa chốt với Novian (hỏi khi đụng tới)

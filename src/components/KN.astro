@@ -8,4 +8,4 @@ const k = khaiNiem.get(id);
 if (!k) throw new Error(`<KN id="${id}">: chưa trang nào định nghĩa khái niệm này (thêm vào khaiNiem trong meta.json)`);
 ---
 <a class="kn" href={`${duongDan(k.trang.slug)}#kn-${id}`} data-ten={k.ten} data-en={k.en} data-nghia={k.nghia}
-  data-so={k.trang.so} data-trang={k.trang.ten}><slot /></a>
+  data-so={k.trang.so} data-trang={k.trang.ten} data-id={id}><slot /></a>

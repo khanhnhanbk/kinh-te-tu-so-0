@@ -32,6 +32,7 @@ const { tieuDe, moTa, slug } = Astro.props;
   <nav class="muc-luc" id="muc-luc" hidden aria-label="Những trang đã mở">
     <p class="nhan">Những trang đã mở</p>
     <ol id="ds-trang"></ol>
+    <p class="phu-luc"><a href={duongTep('thuat-ngu/')} aria-current={slug === 'thuat-ngu' ? 'page' : undefined}><span class="so">A–Z</span><span>Phụ lục: thuật ngữ</span></a></p>
   </nav>
   <button class="nut-tron nut-giao-dien" type="button" aria-label="Đổi nền sáng/tối">
     <svg class="mat-troi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
@@ -48,7 +49,7 @@ const { tieuDe, moTa, slug } = Astro.props;
     <p class="nhan" id="tkn-noi"></p>
     <p class="kn-ten"><b id="tkn-ten"></b> <em class="tn" id="tkn-en"></em></p>
     <p class="kn-nghia" id="tkn-nghia"></p>
-    <a class="kn-doc-lai" id="tkn-link" href="#"></a>
+    <a class="kn-doc-lai" id="tkn-link" href="#"></a><a class="kn-doc-lai kn-phu-luc" id="tkn-pl" href={duongTep('thuat-ngu/')}>Mọi thuật ngữ</a>
     <button class="kn-dong" type="button" popovertarget="the-kn" popovertargetaction="hide" aria-label="Đóng">×</button>
   </div>
 
@@ -87,6 +88,7 @@ const { tieuDe, moTa, slug } = Astro.props;
       document.getElementById("tkn-en").textContent = "(" + a.dataset.en + ")";
       document.getElementById("tkn-nghia").textContent = a.dataset.nghia;
       var l = document.getElementById("tkn-link"); l.href = a.href; l.textContent = "Đọc lại ở trang " + a.dataset.so + ": " + a.dataset.trang + "\u00a0→";
+      document.getElementById("tkn-pl").href = document.body.getAttribute("data-base") + "thuat-ngu/#tn-" + a.dataset.id;
       if (the.matches(":popover-open")) the.hidePopover();
       the.showPopover(); datCho(a); dangMo = a; a.setAttribute("aria-expanded", "true");
     });
