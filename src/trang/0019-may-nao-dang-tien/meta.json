@@ -1,0 +1,20 @@
+{
+  "so": 19,
+  "slug": "may-nao-dang-tien",
+  "ten": "Máy nào đáng tiền",
+  "cauHoi": "Mua hàng hay nghe nói “p/p cao”. P/P là gì, ví dụ với điện thoại?",
+  "cha": "ba-nam-vang-chao-dao",
+  "danSo": 100,
+  "ngay": "2026-12-05",
+  "moTa": "P/P là hiệu năng nhận được cho mỗi đồng bỏ ra. Năm chiếc điện thoại giả định, ba kiểu người dùng: máy “p/p cao nhất” đổi chủ tùy bạn dùng máy làm gì và dùng bao lâu. Thêm một cái bẫy: phương án mồi nhử.",
+  "goiY": [
+    "Hàng giảm giá 50% có thật là hời không?",
+    "Vì sao iPhone đắt mà vẫn bán chạy?",
+    "Mua trả góp 0% có thật là không mất gì?"
+  ],
+  "khaiNiem": [
+    { "id": "loi-ich-tren-moi-dong", "ten": "Lợi ích cận biên trên mỗi đồng", "en": "marginal utility per dollar", "nghia": "Phần lợi ích thêm mà một đồng chi thêm cho một món mang lại. Người mua chi khéo nhất khi đồng cuối cùng chi cho món nào cũng đem lại lợi ích như nhau (Hermann Gossen, 1854)." },
+    { "id": "thang-du-tieu-dung", "ten": "Thặng dư tiêu dùng", "en": "consumer surplus", "nghia": "Phần chênh giữa số tiền cao nhất một người sẵn lòng trả cho một món và số tiền họ thực trả. Đó là phần lợi người mua mang về, không ghi trên hóa đơn nào (Alfred Marshall, 1890)." },
+    { "id": "hieu-ung-moi-nhu", "ten": "Hiệu ứng mồi nhử", "en": "decoy effect", "nghia": "Hiện tượng thêm một phương án rõ ràng kém hơn làm người mua nghiêng hẳn về phương án đứng cạnh nó. Phương án mồi không cần ai chọn, chỉ cần làm phương án kia trông hời (Huber, Payne và Puto, 1982)." }
+  ]
+}

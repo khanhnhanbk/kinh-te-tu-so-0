@@ -1,0 +1,222 @@
+---
+// Trang 19: Máy nào đáng tiền. Câu hỏi, số dân, trang cha nằm ở meta.json cùng thư mục.
+import KN from '../../components/KN.astro';
+---
+
+  <p class="dan-nhap">P/P là viết tắt của <em>price/performance</em>: đặt giá cạnh hiệu năng. Dân công nghệ nói “máy này p/p cao” nghĩa là với cùng số tiền, máy đó cho bạn nhiều hơn các máy khác. Cách tính gọn nhất là lấy điểm hiệu năng chia cho giá. Nhưng hiệu năng phải là hiệu năng cho việc bạn thật sự làm, và giá nên chia theo số năm bạn dùng máy. Đổi hai thứ đó thì máy “p/p cao nhất” cũng đổi theo.</p>
+
+  <h2>Chia điểm cho giá</h2>
+  <p>Ba chiếc điện thoại giả định, chấm bằng điểm chạy thử chip (kiểu AnTuTu). Máy tầm trung có chip khỏe so với giá. Giá tính bằng triệu đồng, cột cuối là điểm cho mỗi triệu; số đã làm tròn cho dễ chia.</p>
+  <div class="bang"><table>
+    <thead><tr><th>Máy</th><th>Giá</th><th>Điểm chip</th><th>Điểm/triệu</th></tr></thead>
+    <tbody>
+      <tr><td>Tầm trung</td><td>8</td><td>1.200.000</td><td><b>150.000</b></td></tr>
+      <tr><td>Cận cao cấp</td><td>15</td><td>1.800.000</td><td>120.000</td></tr>
+      <tr><td>Cao cấp</td><td>30</td><td>2.400.000</td><td>80.000</td></tr>
+    </tbody>
+  </table></div>
+  <p>Máy cao cấp 30 triệu mạnh nhất, nhưng máy tầm trung 8 triệu có p/p cao nhất. Nhìn phần tiền thêm vào sẽ rõ hơn: từ 8 lên 15 triệu, 7 triệu thêm mua được 600.000 điểm, khoảng 86.000 điểm cho mỗi triệu. Từ 15 lên 30 triệu, 15 triệu thêm cũng chỉ mua được 600.000 điểm, tức 40.000 điểm cho mỗi triệu. Phần lợi mà mỗi đồng chi thêm mang lại gọi là <strong id="kn-loi-ich-tren-moi-dong">lợi ích cận biên trên mỗi đồng</strong> <em class="tn">(marginal utility per dollar)</em>. Càng lên cao, con số này càng nhỏ.</p>
+
+  <h2>Hiệu năng cho việc của ai?</h2>
+  <p>Điểm chạy thử chỉ đo chip. Người cả ngày nhắn tin, lướt mạng thì máy 8 triệu đã chạy mượt, chip mạnh gấp đôi cũng không làm Zalo nhanh hơn bao nhiêu. Đó là <KN id="ich-loi-can-bien-giam-dan">lợi ích cận biên giảm dần</KN>: đã đủ dùng thì phần mạnh thêm gần như để không. Còn người chơi game nặng thì cần từng chút chip, người chụp ảnh nhiều thì cần camera. Cùng một chiếc máy, mỗi người thấy nó đáng giá khác nhau, đúng như <KN id="gia-tri-chu-quan">giá trị chủ quan</KN>.</p>
+  <p>Thêm một điều nữa: máy rẻ thường chỉ được cập nhật phần mềm 2–3 năm, máy đắt được 5–7 năm. Hết cập nhật thì ứng dụng ngân hàng dần không chạy, máy chậm đi, phải đổi máy. Vì vậy chia cho giá mỗi năm thì công bằng hơn chia cho giá lúc mua.</p>
+
+  <div class="bang"><table>
+    <thead><tr><th>Máy</th><th>Giá</th><th>Chip</th><th>Camera</th><th>Pin</th><th>Năm</th></tr></thead>
+    <tbody>
+      <tr><td>A</td><td>4</td><td>4</td><td>3</td><td>8</td><td>2</td></tr>
+      <tr><td>B</td><td>8</td><td>6</td><td>5</td><td>8</td><td>3</td></tr>
+      <tr><td>C</td><td>13</td><td>8</td><td>6</td><td>7</td><td>5</td></tr>
+      <tr><td>D</td><td>20</td><td>8</td><td>10</td><td>7</td><td>6</td></tr>
+      <tr><td>E</td><td>33</td><td>10</td><td>10</td><td>8</td><td>6</td></tr>
+    </tbody>
+  </table></div>
+  <p class="chu-nho">Năm máy giả định, chấm trên thang 10, không phải máy thật nào. Giá tính bằng triệu đồng; “Năm” là số năm máy còn được cập nhật phần mềm.</p>
+
+  <div class="thu" id="t19a">
+    <p class="nhan">Bạn dùng máy làm gì?</p>
+    <div class="hanh-dong" id="t19a-kieu" role="group" aria-label="Kiểu người dùng">
+      <button type="button" class="chip" data-k="luot" aria-pressed="true">Nhắn tin, lướt mạng</button>
+      <button type="button" class="chip" data-k="game" aria-pressed="false">Chơi game nặng</button>
+      <button type="button" class="chip" data-k="anh" aria-pressed="false">Chụp ảnh nhiều</button>
+    </div>
+    <div class="hanh-dong" id="t19a-chia" role="group" aria-label="Chia cho gì">
+      <button type="button" class="chip" data-c="gia" aria-pressed="true">Chia cho giá lúc mua</button>
+      <button type="button" class="chip" data-c="nam" aria-pressed="false">Chia cho giá mỗi năm dùng</button>
+    </div>
+    <p class="chu-nho" id="t19a-don-vi" style="margin-top:0.75rem"></p>
+    <div class="cot-hat" id="t19a-cot" aria-label="P/P của năm máy với kiểu người dùng đang chọn"></div>
+    <div class="do" aria-live="polite" style="margin-top:0.75rem">
+      <div class="vang-chu"><b id="t19a-may">Máy A</b><span>p/p cao nhất</span></div>
+      <div><b id="t19a-diem">5,75</b><span>điểm hữu ích</span></div>
+      <div><b id="t19a-tien">4 triệu</b><span id="t19a-tien-nhan">giá lúc mua</span></div>
+    </div>
+    <p class="ket-luan" id="t19a-ket" aria-live="polite"></p>
+  </div>
+  <p class="chu-nho">Cách chấm điểm hữu ích (giả định để thấy cơ chế): mỗi kiểu người có một mức cần cho chip, camera và pin. Phần đạt tới mức cần được tính đủ, phần vượt mức chỉ tính 1/5, vì có nhưng ít khi dùng tới. Người lướt mạng cần chip 4, camera 4, pin 8 và coi pin nặng gấp đôi. Người chơi game cần chip 10, pin 8, coi chip nặng gấp ba và không tính camera. Người chụp ảnh cần chip 6, camera 10, pin 7 và coi camera nặng gấp ba. Điểm hữu ích là trung bình theo các trọng số đó; p/p là điểm hữu ích chia cho số triệu.</p>
+  <p>Chia cho giá lúc mua thì máy A gần như luôn thắng, vì nó rẻ nhất mà điểm chưa bao giờ về 0. Đó là cái bẫy của p/p thô: máy rẻ nhất thắng cả khi nó không đủ dùng. Chia cho giá mỗi năm thì khác. Người lướt mạng vẫn hợp máy A. Người chơi game hợp máy C, người chụp ảnh hợp máy D. Không ai hợp máy E: với cả ba kiểu người, phần hơn của nó không đáng 13 triệu thêm.</p>
+
+  <h2>Số tiền không chi cho máy thì đi đâu?</h2>
+  <p>Mua máy 13 triệu thay vì 33 triệu là còn 20 triệu cho việc khác: tai nghe, một khóa học hoặc để dành. Đó là <KN id="chi-phi-co-hoi">chi phí cơ hội</KN> của 20 triệu chi thêm cho điện thoại. Nhà kinh tế người Đức Hermann Gossen (1854) đưa ra quy tắc: chi thêm cho một món chừng nào mỗi đồng chi thêm còn đem lại nhiều lợi ích hơn khi dùng đồng đó vào việc khác. Dừng ở chỗ đồng cuối cùng chi cho món nào cũng đem lại lợi ích như nhau. Hỏi “máy nào p/p cao nhất” thật ra là hỏi “triệu thứ mấy thì nên thôi chi cho điện thoại”.</p>
+
+  <h2>Cái bẫy: phương án mồi</h2>
+  <p>Người bán biết người mua so p/p, nên họ sắp xếp các lựa chọn để một phương án trông hời. Nhà kinh tế học hành vi Dan Ariely (2008) kể lại một trang quảng cáo đặt báo của tạp chí <em>The Economist</em>, rồi đem thử với 100 sinh viên MIT. Bạn thử chọn trước.</p>
+
+  <div class="thu" id="t19b">
+    <p class="nhan">Đặt báo một năm, bạn chọn gói nào?</p>
+    <div class="hanh-dong" id="t19b-goi" role="group" aria-label="Các gói">
+      <button type="button" class="nut-nho" data-g="0">Chỉ bản điện tử: 59 đô la</button>
+      <button type="button" class="nut-nho" data-g="1">Chỉ báo in: 125 đô la</button>
+      <button type="button" class="nut-nho" data-g="2">Báo in + bản điện tử: 125 đô la</button>
+    </div>
+    <div class="cot-hat" id="t19b-kq" style="margin-top:0.75rem" hidden></div>
+    <div class="hanh-dong" style="margin-top:0.75rem">
+      <button type="button" class="chip" id="t19b-moi" aria-pressed="true">Có gói “chỉ báo in”</button>
+    </div>
+
+    <p class="ket-luan" id="t19b-ket" aria-live="polite">Chọn một gói để xem 100 sinh viên MIT đã chọn gì.</p>
+  </div>
+  <p>Gói “chỉ báo in” không ai chọn, nhưng nó làm gói “in + điện tử” trông như được cho không bản điện tử. Bỏ nó đi thì phần đông quay về gói rẻ. Đó là <strong id="kn-hieu-ung-moi-nhu">hiệu ứng mồi nhử</strong> <em class="tn">(decoy effect)</em>, được Joel Huber, John Payne và Christopher Puto đo lần đầu năm 1982. Điện thoại cũng hay có kiểu này: bản 128 GB giá 20 triệu, bản 256 GB giá 23,5 triệu, bản 512 GB giá 24 triệu. Bản giữa đứng đó để bản 512 GB trông như “thêm 500 nghìn được gấp đôi”. Trước khi thấy hời, hỏi lại: mình có dùng tới 512 GB không?</p>
+
+  <h2>Mua để dùng thì ai được gì?</h2>
+  <p>Giả sử máy B thật sự đáng với bạn tới 12 triệu: nếu giá 12 triệu bạn vẫn mua. Bạn trả 8 triệu, vậy bạn mang về 4 triệu mà không ai đưa tiền cho bạn. Phần chênh đó gọi là <strong id="kn-thang-du-tieu-dung">thặng dư tiêu dùng</strong> <em class="tn">(consumer surplus)</em>, do nhà kinh tế người Anh Alfred Marshall (1890) đặt tên. Nó không ghi trên hóa đơn nào. Máy “p/p cao” với bạn chính là máy để lại cho bạn phần chênh này lớn nhất so với số tiền bỏ ra.</p>
+
+  <h2>Trả lời gọn</h2>
+  <ul class="gon">
+    <li>P/P là hiệu năng chia cho giá: mỗi đồng bỏ ra mua được bao nhiêu.</li>
+    <li>Hiệu năng phải là hiệu năng cho việc bạn làm. Phần vượt quá nhu cầu gần như không đáng tiền.</li>
+    <li>Chia cho giá mỗi năm dùng, không chỉ giá lúc mua: máy rẻ mà phải đổi sớm có khi lại tốn hơn.</li>
+    <li>Càng lên giá cao, mỗi triệu thêm mua được càng ít. Dừng chi khi triệu thêm cho máy không còn đáng bằng triệu đó dùng vào việc khác.</li>
+    <li>Cẩn thận phương án mồi: gói đứng giữa đôi khi chỉ để làm gói đắt trông hời.</li>
+  </ul>
+
+  <div class="cau-hoi-lon">
+    <p class="nhan">Mảnh ghép thứ mười chín cho câu hỏi ngây thơ</p>
+    <p>Trang trước kết lại: mua đi bán lại vàng gần với tổng bằng không. Mua điện thoại để dùng thì khác. Bạn trả 8 triệu, tiền trong túi −8 triệu, người bán +8 triệu: phần tiền đúng là cộng trừ bằng không. Nhưng bạn mang về chiếc máy đáng 12 triệu với mình, nên bạn được +4 triệu thặng dư. Nếu người bán làm ra máy tốn 6 triệu thì họ được +2 triệu. Cộng lại là +6 triệu, không phải 0. Phần tiền chỉ đổi túi. Còn phần không ghi trên hóa đơn thì từ đâu ra, và có lúc nào nó âm không?</p>
+  </div>
+
+  <details class="gap">
+    <summary>Ghi nhớ và từ khóa</summary>
+    <ul class="gon">
+      <li>P/P = hiệu năng cho việc của mình ÷ chi phí mỗi năm dùng.</li>
+      <li>Mỗi triệu thêm mua được ít dần: so triệu đó với việc khác mình có thể làm bằng nó.</li>
+      <li>Phương án không ai chọn vẫn có thể đổi lựa chọn của mọi người.</li>
+      <li>Mua để dùng sinh ra thặng dư cho cả người mua lẫn người bán.</li>
+    </ul>
+    <div class="bang"><table>
+      <thead><tr><th>Tiếng Việt</th><th>Tiếng Anh</th><th>Nghĩa ngắn</th></tr></thead>
+      <tbody>
+        <tr><td>Hiệu năng trên giá</td><td>price/performance</td><td>Mỗi đồng mua được bao nhiêu hiệu năng</td></tr>
+        <tr><td>Lợi ích cận biên trên mỗi đồng</td><td>marginal utility per dollar</td><td>Lợi ích thêm của một đồng chi thêm</td></tr>
+        <tr><td>Thặng dư tiêu dùng</td><td>consumer surplus</td><td>Sẵn lòng trả trừ đi thực trả</td></tr>
+        <tr><td>Hiệu ứng mồi nhử</td><td>decoy effect</td><td>Phương án kém làm phương án bên cạnh trông hời</td></tr>
+        <tr><td>Điểm chạy thử</td><td>benchmark score</td><td>Điểm đo sức mạnh chip bằng phần mềm thử</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+  <details class="gap">
+    <summary>Tự kiểm tra (3 câu)</summary>
+    <p><strong>1.</strong> Máy X giá 6 triệu, dùng được 2 năm. Máy Y giá 12 triệu, dùng được 6 năm. Hai máy đủ dùng như nhau với bạn. Máy nào tốn ít hơn mỗi năm?</p>
+    <details class="nho-mo"><summary>Đáp án</summary><p>Máy Y: 12 ÷ 6 = 2 triệu mỗi năm, còn máy X là 6 ÷ 2 = 3 triệu mỗi năm. Máy rẻ lúc mua chưa chắc rẻ khi dùng.</p></details>
+    <p style="margin-top:1rem"><strong>2.</strong> Bạn chỉ nhắn tin và lướt mạng. Một máy có chip mạnh gấp đôi máy bạn đang nhắm, đắt hơn 10 triệu. Theo lợi ích cận biên giảm dần, có đáng không?</p>
+    <details class="nho-mo"><summary>Đáp án</summary><p>Thường là không. Máy bạn nhắm đã đủ mượt cho việc của bạn, phần chip mạnh thêm gần như để không, trong khi 10 triệu đó dùng được vào việc khác.</p></details>
+    <p style="margin-top:1rem"><strong>3.</strong> Bạn sẵn lòng trả tới 15 triệu cho một chiếc máy, và mua được nó với giá 11 triệu. Thặng dư tiêu dùng của bạn là bao nhiêu?</p>
+    <details class="nho-mo"><summary>Đáp án</summary><p>15 − 11 = 4 triệu.</p></details>
+  </details>
+  <details class="gap nguon">
+    <summary>Nguồn</summary>
+    <ol>
+      <li>Hermann Heinrich Gossen, <em>Entwickelung der Gesetze des menschlichen Verkehrs</em> (1854): quy tắc chi sao cho lợi ích của đồng cuối cùng ở mọi món bằng nhau (thường gọi là định luật thứ hai của Gossen).</li>
+      <li>Alfred Marshall, <em>Principles of Economics</em> (1890), quyển III, chương 6: thặng dư tiêu dùng. <a href="https://www.econlib.org/library/Marshall/marP.html" target="_blank" rel="noopener">econlib.org</a>.</li>
+      <li>N. Gregory Mankiw, <em>Principles of Economics</em>, chương 7 (thặng dư tiêu dùng) và chương 21 (lý thuyết lựa chọn của người tiêu dùng).</li>
+      <li>Dan Ariely, <em>Predictably Irrational</em> (2008), chương 1: thí nghiệm đặt báo <em>The Economist</em> với 100 sinh viên MIT (16/0/84 khi có gói mồi, 68/32 khi bỏ gói mồi).</li>
+      <li>Joel Huber, John W. Payne và Christopher Puto, “Adding Asymmetrically Dominated Alternatives: Violations of Regularity and the Similarity Hypothesis”, <em>Journal of Consumer Research</em> 9(1), 1982. <a href="https://doi.org/10.1086/208899" target="_blank" rel="noopener">doi.org/10.1086/208899</a>.</li>
+      <li>Năm máy A–E, ba máy ở bảng đầu và giá các bản dung lượng là số giả định để minh họa, không phải số đo của máy thật nào.</li>
+    </ol>
+  </details>
+
+<script is:inline>
+(function () {
+function o(id) { return document.getElementById(id); }
+function so(v, k) { return v.toLocaleString("vi-VN", { maximumFractionDigits: k == null ? 2 : k, minimumFractionDigits: k == null ? 2 : 0 }); }
+
+/* Trò 1: năm máy giả định. Điểm hữu ích = trung bình có trọng số của min(thuộc tính, mức cần) + 0,2 × phần vượt mức cần.
+   P/P = điểm hữu ích ÷ giá (triệu), hoặc ÷ (giá ÷ số năm dùng được). */
+var MAY = [
+  { t: "A", gia: 4, chip: 4, cam: 3, pin: 8, nam: 2 },
+  { t: "B", gia: 8, chip: 6, cam: 5, pin: 8, nam: 3 },
+  { t: "C", gia: 13, chip: 8, cam: 6, pin: 7, nam: 5 },
+  { t: "D", gia: 20, chip: 8, cam: 10, pin: 7, nam: 6 },
+  { t: "E", gia: 33, chip: 10, cam: 10, pin: 8, nam: 6 }
+];
+var KIEU = {
+  luot: { ten: "người nhắn tin, lướt mạng", can: { chip: 4, cam: 4, pin: 8 }, w: { chip: 1, cam: 1, pin: 2 } },
+  game: { ten: "người chơi game nặng", can: { chip: 10, cam: 3, pin: 8 }, w: { chip: 3, cam: 0, pin: 1 } },
+  anh: { ten: "người chụp ảnh nhiều", can: { chip: 6, cam: 10, pin: 7 }, w: { chip: 1, cam: 3, pin: 1 } }
+};
+var kieu = "luot", chia = "gia";
+function diem(m, p) {
+  var s = 0, ws = 0;
+  ["chip", "cam", "pin"].forEach(function (a) { var u = Math.min(m[a], p.can[a]) + 0.2 * Math.max(0, m[a] - p.can[a]); s += p.w[a] * u; ws += p.w[a]; });
+  return s / ws;
+}
+function veA() {
+  var p = KIEU[kieu];
+  var r = MAY.map(function (m) { var d = diem(m, p), tien = chia === "gia" ? m.gia : m.gia / m.nam; return { m: m, d: d, tien: tien, pp: d / tien }; });
+  var tot = r.reduce(function (a, b) { return b.pp > a.pp ? b : a; });
+  var max = Math.max.apply(null, r.map(function (x) { return x.pp; }));
+  var h = "";
+  r.forEach(function (x) {
+    h += '<div><span class="nhan">Máy ' + x.m.t + " · " + x.m.gia + ' triệu</span><span class="thanh-ngang"><i style="width:' + (100 * x.pp / max) + '%' + (x === tot ? "" : ";background:var(--bien)") + '"></i></span><b>' + so(x.pp) + "</b></div>";
+  });
+  o("t19a-cot").innerHTML = h;
+  o("t19a-don-vi").textContent = chia === "gia" ? "P/P = điểm hữu ích cho mỗi triệu giá lúc mua" : "P/P = điểm hữu ích cho mỗi triệu tốn mỗi năm";
+  o("t19a-may").textContent = "Máy " + tot.m.t;
+  o("t19a-diem").textContent = so(tot.d);
+  o("t19a-tien").textContent = so(tot.tien, 1) + " triệu";
+  o("t19a-tien-nhan").textContent = chia === "gia" ? "giá lúc mua" : "tốn mỗi năm";
+  var e = r[4];
+  var ket = "<b>Với " + p.ten + ", " + (chia === "gia" ? "chia cho giá lúc mua" : "chia cho giá mỗi năm") + ": máy " + tot.m.t + " có p/p cao nhất, " + so(tot.pp) + (chia === "gia" ? " điểm cho mỗi triệu" : " điểm cho mỗi triệu tốn mỗi năm") + ".</b> ";
+  if (tot !== e) ket += "Máy E đắt gấp " + so(e.m.gia / tot.m.gia, 1) + " lần máy " + tot.m.t + " mà điểm hữu ích chỉ hơn " + so(e.d - tot.d, 1) + " điểm.";
+  if (chia === "gia" && tot.m.t === "A") ket += " Chia cho giá lúc mua thì máy rẻ nhất gần như luôn thắng; thử chia cho giá mỗi năm.";
+  o("t19a-ket").innerHTML = ket;
+}
+function nhomChip(id, attr, fn) {
+  o(id).querySelectorAll(".chip").forEach(function (c) {
+    c.addEventListener("click", function () {
+      fn(c.getAttribute(attr));
+      o(id).querySelectorAll(".chip").forEach(function (d) { d.setAttribute("aria-pressed", d === c ? "true" : "false"); });
+      veA();
+    });
+  });
+}
+nhomChip("t19a-kieu", "data-k", function (v) { kieu = v; });
+nhomChip("t19a-chia", "data-c", function (v) { chia = v; });
+veA();
+
+/* Trò 2: thí nghiệm của Ariely (2008), 100 sinh viên MIT. Có gói mồi: 16 / 0 / 84. Bỏ gói mồi: 68 / – / 32. */
+var KQ = { co: [16, 0, 84], khong: [68, null, 32] };
+var TEN = ["Chỉ bản điện tử, 59 đô la", "Chỉ báo in, 125 đô la", "In + điện tử, 125 đô la"];
+var coMoi = true, chon = null;
+var goi = o("t19b-goi").querySelectorAll(".nut-nho");
+function veB() {
+  goi[1].hidden = !coMoi;
+  if (!coMoi && chon === 1) chon = null;
+  goi.forEach(function (g, i) { g.classList.toggle("da-thu", i === chon); });
+  var kq = o("t19b-kq");
+  if (chon == null) { kq.hidden = true; o("t19b-ket").textContent = "Chọn một gói để xem 100 sinh viên MIT đã chọn gì."; return; }
+  var s = coMoi ? KQ.co : KQ.khong, h = "";
+  s.forEach(function (v, i) {
+    if (v == null) return;
+    h += '<div><span class="nhan">' + TEN[i] + (i === chon ? " (bạn)" : "") + '</span><span class="thanh-ngang"><i style="width:' + v + '%"></i></span><b>' + v + "</b></div>";
+  });
+  kq.innerHTML = h; kq.hidden = false;
+  o("t19b-ket").innerHTML = coMoi
+    ? "<b>Có gói mồi: 84 trên 100 sinh viên chọn gói 125 đô la “in + điện tử”, không ai chọn “chỉ báo in”.</b> Bỏ gói mồi đi (bấm nút ngay dưới các cột) để xem chuyện gì xảy ra."
+    : "<b>Bỏ gói mồi: chỉ còn 32 người chọn gói 125 đô la, 68 người chọn gói 59 đô la.</b> Gói không ai chọn đã kéo 52 người sang gói đắt.";
+}
+goi.forEach(function (g, i) { g.addEventListener("click", function () { chon = i; veB(); }); });
+o("t19b-moi").addEventListener("click", function () { coMoi = !coMoi; this.setAttribute("aria-pressed", coMoi ? "true" : "false"); this.textContent = coMoi ? "Có gói “chỉ báo in”" : "Đã bỏ gói “chỉ báo in”"; veB(); });
+veB();
+})();
+</script>
