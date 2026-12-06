@@ -34,5 +34,6 @@ Chạy ở máy: `pnpm install`, rồi `pnpm dev`. Mỗi trang là một thư m�
 | 17 | “Nam vô tửu như kỳ vô phong” có phải là câu để quán rượu bán được nhiều rượu hơn không? | Lá cờ trước quán rượu | 16 |
 | 18 | Vì sao giá vàng 2–3 năm nay lên xuống bất thường như vậy? | Ba năm vàng chao đảo | 14 |
 | 19 | Mua hàng hay nghe nói “p/p cao”. P/P là gì, ví dụ với điện thoại? | Máy nào đáng tiền | 18 |
+| 20 | Định chi 8 triệu, nhưng muốn đủ mạnh phải 10 triệu, còn máy p/p tốt nhất lại 12 triệu. Vậy chọn thế nào? | Hai triệu cuối cùng | 19 |
 
 Phụ lục: [Thuật ngữ](https://khanhnhanbk.github.io/kinh-te-tu-so-0/thuat-ngu/), tự gom mọi khái niệm của các trang.

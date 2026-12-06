@@ -1,0 +1,208 @@
+---
+// Trang 20: Hai triệu cuối cùng. Câu hỏi, số dân, trang cha nằm ở meta.json cùng thư mục.
+import KN from '../../components/KN.astro';
+---
+
+  <p class="dan-nhap">Đừng so ba máy với nhau. Hãy tách thành hai khoản 2 triệu và hỏi riêng từng khoản: từ 8 lên 10 triệu có đáng không, rồi từ 10 lên 12 triệu có đáng không. Máy 12 triệu có p/p tốt nhất chỉ nói rằng tính trung bình, mỗi đồng ở máy đó mua được nhiều nhất. Nhưng bạn không trả trung bình. Bạn trả từng khoản thêm, và mỗi khoản thêm phải tự đáng tiền.</p>
+
+  <h2>So từng bước, không so trung bình</h2>
+  <p>So phần lợi thêm với phần tốn thêm của bước kế tiếp gọi là <strong id="kn-suy-nghi-can-bien">suy nghĩ ở cận biên</strong> <em class="tn">(thinking at the margin)</em>. Nhà kinh tế N. Gregory Mankiw xếp nó vào mười nguyên lý mở đầu cuốn giáo trình kinh tế học phổ biến nhất thế giới. <KN id="loi-ich-tren-moi-dong">Lợi ích cận biên trên mỗi đồng</KN> ở trang trước là con số; suy nghĩ ở cận biên là cách dùng con số đó để quyết định.</p>
+  <p>Cách hỏi gọn nhất cho mỗi khoản thêm: nếu có người cho bạn chọn <b>máy rẻ hơn kèm 2 triệu tiền mặt</b>, hay <b>máy đắt hơn</b>, bạn lấy gì? Câu trả lời cho biết phần hơn của máy đắt có đáng 2 triệu với bạn không. Số tiền cao nhất bạn chịu bỏ ra cho một món là <strong id="kn-muc-san-long-tra">mức sẵn lòng trả</strong> <em class="tn">(willingness to pay)</em> của bạn với món đó. Mỗi người một mức, nên không có máy nào “đáng” cho tất cả mọi người.</p>
+
+  <div class="bang"><table>
+    <thead><tr><th>Giá</th><th>Điểm</th><th>Điểm/triệu</th><th>Năm</th><th>Hơn máy trước</th></tr></thead>
+    <tbody>
+      <tr><td>8</td><td>900</td><td>113</td><td>3</td><td>Máy bạn định mua</td></tr>
+      <tr><td>10</td><td>1.200</td><td>120</td><td>3</td><td>Chip đủ cho game nặng</td></tr>
+      <tr><td>12</td><td>1.500</td><td><b>125</b></td><td>5</td><td>Chip mạnh hơn, camera chống rung, cập nhật 5 năm</td></tr>
+      <tr><td>14</td><td>1.650</td><td>118</td><td>5</td><td>Màn hình sáng và mượt hơn</td></tr>
+      <tr><td>16</td><td>1.750</td><td>109</td><td>5</td><td>Sạc nhanh hơn, vỏ kim loại</td></tr>
+    </tbody>
+  </table></div>
+  <p class="chu-nho">Năm máy giả định, không phải máy thật nào. Giá tính bằng triệu đồng; điểm là điểm chạy thử chip, tính bằng nghìn; “Năm” là số năm còn được cập nhật phần mềm. Máy 12 triệu có điểm trên mỗi triệu cao nhất.</p>
+
+  <div class="thu" id="t20a">
+    <p class="nhan">Bậc thang 2 triệu: bạn dừng ở đâu?</p>
+    <div class="hanh-dong" id="t20a-can" role="group" aria-label="Bạn có chơi game nặng không">
+      <button type="button" class="chip" data-c="1" aria-pressed="true">Chơi game nặng: cần 1.200 điểm</button>
+      <button type="button" class="chip" data-c="0" aria-pressed="false">Không chơi game nặng</button>
+    </div>
+    <div class="thanh">
+      <label for="t20a-tran"><span>Số tiền tối đa bạn có thể chi</span><output id="t20a-ra-tran">16 triệu</output></label>
+      <input type="range" id="t20a-tran" min="8" max="16" step="2" value="16">
+    </div>
+    <ol class="nhat-ky" id="t20a-log"></ol>
+    <p id="t20a-hoi" style="margin:0.75rem 0 0"></p>
+    <div class="hanh-dong" id="t20a-nut">
+      <button type="button" class="nut-nho" id="t20a-may"></button>
+      <button type="button" class="nut-nho" id="t20a-tien"></button>
+    </div>
+    <div class="do" aria-live="polite" style="margin-top:0.75rem">
+      <div class="vang-chu"><b id="t20a-gia">10 triệu</b><span>máy bạn đang cầm</span></div>
+      <div><b id="t20a-them">+2 triệu</b><span>so với dự định 8 triệu</span></div>
+      <div><b id="t20a-pp">120</b><span>điểm cho mỗi triệu</span></div>
+    </div>
+    <p class="ket-luan" id="t20a-ket" aria-live="polite"></p>
+    <div class="hanh-dong"><button type="button" class="chip" id="t20a-lai" aria-pressed="false">Leo lại từ đầu</button></div>
+  </div>
+  <p class="chu-nho">Bậc thang chỉ hỏi, không chấm điểm câu trả lời: máy hay tiền mặt là do mức sẵn lòng trả của bạn. Máy chưa đạt mức điểm bạn cần thì được bỏ qua, vì nó không làm được việc bạn mua máy để làm. Bậc nào vượt số tiền tối đa thì bị khóa.</p>
+  <p>Nếu mức 1.200 điểm là cần thật (game bạn chơi giật trên máy yếu hơn), thì 2 triệu đầu tiên gần như chắc chắn đáng. Không có nó, máy 8 triệu rẻ mà vô dụng với bạn. Còn nếu con số đó chỉ đọc được trên mạng, hãy xem video chạy thử đúng game hay ứng dụng bạn dùng trên máy 8 triệu trước: nhiều khi nó đã đủ. Khoản 2 triệu thứ hai thì khác hẳn. Bạn đã có máy đủ dùng; câu hỏi chỉ còn là camera chống rung và hai năm cập nhật thêm có đáng 2 triệu với bạn không.</p>
+
+  <h2>Vì sao 2 triệu ở máy đắt “thấy nhỏ”</h2>
+  <p>Năm 1981, hai nhà tâm lý học Amos Tversky và Daniel Kahneman (giải Nobel kinh tế 2002) hỏi người tham gia: bạn đang mua một món, nghe nói cửa hàng cách 20 phút bán rẻ hơn 5 đô la, bạn có đi không? Khi món đó là chiếc máy tính bỏ túi 15 đô la, 68% nói có. Khi món đó là chiếc áo khoác 125 đô la, chỉ 29% nói có. Cùng 5 đô la, cùng 20 phút, nhưng người ta so khoản tiền với giá món hàng chứ không so với việc 5 đô la mua được gì khác.</p>
+  <p>Bậc thang điện thoại cũng vậy. Từ 8 lên 10 triệu là thêm 25%, nghe đáng kể. Từ 14 lên 16 triệu chỉ thêm 14%, nghe nhỏ. Nhưng 2 triệu vẫn là 2 triệu: nó vẫn mua được đúng bằng ấy thứ khác. Người bán biết điều này, nên họ dẫn khách lên từng bậc, mỗi bậc “chỉ thêm chút nữa”. Bốn bậc nhỏ cộng lại là gấp đôi dự định.</p>
+
+  <h2>Tiền tối đa: trần cứng hay con số ước chừng?</h2>
+  <p>Giới hạn số tiền bạn có thể chi là <strong id="kn-rang-buoc-ngan-sach">ràng buộc ngân sách</strong> <em class="tn">(budget constraint)</em>. Có hai loại. Nếu 8 triệu chỉ là con số ước chừng và bạn còn tiền thong thả, cứ leo bậc thang và dừng ở chỗ bạn thà lấy tiền mặt. Nếu 8 triệu là trần cứng, tức 2 triệu thêm phải lấy từ quỹ phòng thân hay tiền ăn tháng sau, thì <KN id="chi-phi-co-hoi">chi phí cơ hội</KN> của nó rất cao. Khi đó, thay vì leo, hãy tìm đường khác tới đúng mức điểm cần: máy 12 triệu của đời trước đã giảm giá, máy cũ còn bảo hành, hoặc chờ một đợt giảm giá lớn.</p>
+
+  <h2>Máy đắt có khi rẻ hơn mỗi năm</h2>
+  <p>Máy 10 và 12 triệu trong bảng khác nhau ở số năm cập nhật. Thử kéo để xem chi phí mỗi năm của hai máy.</p>
+
+  <div class="thu" id="t20b">
+    <p class="nhan">Chi phí mỗi năm: máy 10 triệu và máy 12 triệu</p>
+    <div class="thanh">
+      <label for="t20b-n10"><span>Máy 10 triệu dùng được</span><output id="t20b-ra-n10">3 năm</output></label>
+      <input type="range" id="t20b-n10" min="2" max="6" step="1" value="3">
+    </div>
+    <div class="thanh">
+      <label for="t20b-n12"><span>Máy 12 triệu dùng được</span><output id="t20b-ra-n12">5 năm</output></label>
+      <input type="range" id="t20b-n12" min="2" max="7" step="1" value="5">
+    </div>
+    <div class="do" aria-live="polite" style="margin-top:0.75rem">
+      <div><b id="t20b-c10">3,33</b><span>triệu mỗi năm, máy 10</span></div>
+      <div><b id="t20b-c12">2,4</b><span>triệu mỗi năm, máy 12</span></div>
+      <div class="vang-chu"><b id="t20b-re">Máy 12</b><span>rẻ hơn mỗi năm</span></div>
+    </div>
+    <p class="ket-luan" id="t20b-ket" aria-live="polite"></p>
+  </div>
+  <p class="chu-nho">Chi phí mỗi năm = giá ÷ số năm dùng. Chưa tính giá bán lại; máy đời cao thường bán lại được giá hơn, nên khoảng cách thật còn nghiêng thêm về máy đắt.</p>
+
+  <h2>Trả lời gọn</h2>
+  <ul class="gon">
+    <li>Tách ra từng khoản 2 triệu, hỏi riêng từng khoản: máy đắt hơn, hay máy rẻ hơn kèm 2 triệu tiền mặt?</li>
+    <li>8 lên 10 triệu: đáng nếu mức điểm đó là cần thật. Kiểm tra bằng video chạy thử đúng việc bạn làm.</li>
+    <li>10 lên 12 triệu: chỉ đáng nếu bạn thà lấy máy hơn lấy tiền, hoặc nếu chia theo năm dùng thì máy 12 triệu rẻ hơn.</li>
+    <li>Máy p/p cao nhất không bắt buộc là máy bạn mua. Nó chỉ là máy hời nhất tính trung bình.</li>
+    <li>Nếu 8 triệu là trần cứng: tìm máy đời trước, máy cũ còn bảo hành hoặc chờ giảm giá, thay vì leo.</li>
+    <li>Chốt mức điểm cần và số tiền tối đa trước khi vào cửa hàng.</li>
+  </ul>
+
+  <div class="cau-hoi-lon">
+    <p class="nhan">Mảnh ghép thứ hai mươi cho câu hỏi ngây thơ</p>
+    <p>Trang trước: mua để dùng thì người mua được thặng dư, người bán cũng được. Nhưng thử bậc cuối của bậc thang. Người bán thu thêm 2 triệu, còn với bạn, sạc nhanh và vỏ kim loại chỉ đáng 1 triệu. Phần tiền vẫn cộng trừ bằng không: bạn −2, người bán +2. Phần thặng dư thì không: bạn được thứ đáng 1 triệu mà trả 2, tức −1. Hai bên đều tự nguyện, vậy mà một bên lại tự trừ mình. Vậy “tự nguyện” đã đủ để mọi cuộc mua bán đều có lợi chưa?</p>
+  </div>
+
+  <details class="gap">
+    <summary>Ghi nhớ và từ khóa</summary>
+    <ul class="gon">
+      <li>Quyết định ở từng bước thêm, không ở mức trung bình.</li>
+      <li>Câu hỏi thử: máy đắt hơn, hay máy rẻ hơn kèm số tiền chênh?</li>
+      <li>2 triệu ở máy đắt vẫn là 2 triệu, dù nghe như phần trăm nhỏ.</li>
+      <li>Trần cứng thì tìm đường khác tới mức cần, đừng leo.</li>
+    </ul>
+    <div class="bang"><table>
+      <thead><tr><th>Tiếng Việt</th><th>Tiếng Anh</th><th>Nghĩa ngắn</th></tr></thead>
+      <tbody>
+        <tr><td>Suy nghĩ ở cận biên</td><td>thinking at the margin</td><td>So lợi thêm với tốn thêm của bước kế tiếp</td></tr>
+        <tr><td>Mức sẵn lòng trả</td><td>willingness to pay</td><td>Số tiền cao nhất chịu bỏ ra cho một món</td></tr>
+        <tr><td>Ràng buộc ngân sách</td><td>budget constraint</td><td>Giới hạn số tiền có thể chi</td></tr>
+        <tr><td>Bán nâng cấp</td><td>upselling</td><td>Dẫn khách lên bản đắt hơn từng bậc</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+  <details class="gap">
+    <summary>Tự kiểm tra (3 câu)</summary>
+    <p><strong>1.</strong> Máy 12 triệu có p/p cao nhất, nhưng bạn thà lấy máy 10 triệu kèm 2 triệu tiền mặt. Nên mua máy nào?</p>
+    <details class="nho-mo"><summary>Đáp án</summary><p>Máy 10 triệu. Phần hơn của máy 12 triệu không đáng 2 triệu với bạn, dù tính trung bình nó hời nhất.</p></details>
+    <p style="margin-top:1rem"><strong>2.</strong> Vì sao thêm 2 triệu ở máy 14 triệu nghe nhẹ hơn thêm 2 triệu ở máy 8 triệu?</p>
+    <details class="nho-mo"><summary>Đáp án</summary><p>Vì người ta so khoản thêm với giá món hàng (14% so với 25%), chứ không so với việc 2 triệu đó mua được gì khác (Tversky và Kahneman, 1981).</p></details>
+    <p style="margin-top:1rem"><strong>3.</strong> Máy 9 triệu dùng được 3 năm, máy 13 triệu dùng được 6 năm. Máy nào rẻ hơn mỗi năm?</p>
+    <details class="nho-mo"><summary>Đáp án</summary><p>Máy 13 triệu: khoảng 2,17 triệu mỗi năm, còn máy 9 triệu là 3 triệu mỗi năm.</p></details>
+  </details>
+  <details class="gap nguon">
+    <summary>Nguồn</summary>
+    <ol>
+      <li>N. Gregory Mankiw, <em>Principles of Economics</em>, chương 1 (nguyên lý 3: người lý trí suy nghĩ ở cận biên) và chương 21 (ràng buộc ngân sách, lựa chọn của người tiêu dùng).</li>
+      <li>Amos Tversky và Daniel Kahneman, “The Framing of Decisions and the Psychology of Choice”, <em>Science</em> 211 (1981), 453–458: bài máy tính bỏ túi và áo khoác (68% và 29%). <a href="https://doi.org/10.1126/science.7455683" target="_blank" rel="noopener">doi.org/10.1126/science.7455683</a>. Kahneman nhận giải Nobel kinh tế 2002.</li>
+      <li>Richard Thaler, “Mental Accounting and Consumer Choice”, <em>Marketing Science</em> 4(3), 1985: người ta tính tiền theo từng “tài khoản” trong đầu chứ không coi mọi đồng như nhau. Thaler nhận giải Nobel kinh tế 2017. <a href="https://doi.org/10.1287/mksc.4.3.199" target="_blank" rel="noopener">doi.org/10.1287/mksc.4.3.199</a>.</li>
+      <li>Năm máy, điểm số, số năm cập nhật và các con số ở bậc thang là giả định để minh họa, không phải số đo của máy thật nào.</li>
+    </ol>
+  </details>
+
+<script is:inline>
+(function () {
+function o(id) { return document.getElementById(id); }
+function so(v, k) { return v.toLocaleString("vi-VN", { maximumFractionDigits: k == null ? 2 : k }); }
+
+/* Trò 1: bậc thang 2 triệu. Năm máy giả định; điểm tính bằng nghìn. Người đọc chọn máy hay tiền mặt ở từng bậc. */
+var MAY = [
+  { gia: 8, diem: 900, hon: "" },
+  { gia: 10, diem: 1200, hon: "chip đủ cho game nặng" },
+  { gia: 12, diem: 1500, hon: "chip mạnh hơn, camera chống rung, cập nhật 5 năm thay vì 3" },
+  { gia: 14, diem: 1650, hon: "màn hình sáng và mượt hơn" },
+  { gia: 16, diem: 1750, hon: "sạc nhanh hơn, vỏ kim loại" }
+];
+var TOT = 2; /* máy 12 triệu: điểm trên mỗi triệu cao nhất */
+var can = true, chon = [];
+function pp(m) { return Math.round(m.diem / m.gia); }
+function veA() {
+  var tran = +o("t20a-tran").value, dau = can ? 1 : 0, cur = dau, dung = false, log = "";
+  o("t20a-ra-tran").textContent = tran + " triệu";
+  if (dau) log += "<li>Máy 8 triệu chỉ 900 điểm, chưa đủ cho game nặng: bỏ qua, bắt đầu từ máy 10 triệu.</li>";
+  chon.forEach(function (layMay) {
+    var sau = MAY[cur + 1];
+    if (layMay) { log += "<li>" + MAY[cur].gia + " → " + sau.gia + " triệu: lấy máy (" + sau.hon + ").</li>"; cur++; }
+    else { log += "<li>" + MAY[cur].gia + " → " + sau.gia + " triệu: giữ 2 triệu tiền mặt.</li>"; dung = true; }
+  });
+  o("t20a-log").innerHTML = log;
+  var khoa = !dung && cur < 4 && MAY[cur + 1].gia > tran, het = dung || cur === 4 || khoa;
+  o("t20a-nut").hidden = het;
+  if (!het) {
+    var sau = MAY[cur + 1];
+    o("t20a-hoi").innerHTML = "<b>Bậc " + MAY[cur].gia + " → " + sau.gia + " triệu.</b> Máy " + sau.gia + " triệu hơn máy " + MAY[cur].gia + " triệu ở chỗ: " + sau.hon + ". Bạn lấy gì?";
+    o("t20a-may").textContent = "Máy " + sau.gia + " triệu";
+    o("t20a-tien").textContent = "Máy " + MAY[cur].gia + " triệu + 2 triệu tiền mặt";
+  } else o("t20a-hoi").innerHTML = khoa ? "<b>Bậc " + MAY[cur].gia + " → " + MAY[cur + 1].gia + " triệu bị khóa:</b> vượt số tiền tối đa " + tran + " triệu. Muốn lên thì phải bớt một khoản khác." : "";
+  var m = MAY[cur];
+  o("t20a-gia").textContent = m.gia + " triệu";
+  o("t20a-them").textContent = (m.gia > 8 ? "+" : "") + (m.gia - 8) + " triệu";
+  o("t20a-pp").textContent = pp(m);
+  var ket;
+  if (!het) ket = "Chọn ở bậc đang hỏi. Mỗi bậc chỉ hỏi một câu: phần hơn có đáng 2 triệu với bạn không.";
+  else if (khoa) ket = "<b>Số tiền tối đa dừng bạn ở máy " + m.gia + " triệu, trước khi bạn tự dừng.</b> Đây là ràng buộc ngân sách: muốn lên bậc nữa thì phải bớt một khoản khác. Nếu khoản đó là quỹ phòng thân thì đừng leo; tìm máy đời trước hoặc máy cũ có cùng mức điểm.";
+  else if (cur === TOT) ket = "<b>Bạn dừng ở máy 12 triệu, đúng máy có p/p cao nhất.</b> Lần này máy hời nhất tính trung bình cũng là máy đáng nhất với riêng bạn.";
+  else if (cur < TOT) ket = "<b>Bạn dừng ở máy " + m.gia + " triệu, dù máy 12 triệu có p/p cao hơn.</b> Đó không phải chọn sai: phần hơn của bậc tiếp theo không đáng 2 triệu với bạn, nên giữ tiền là đúng với bạn.";
+  else ket = "<b>Bạn leo tới máy " + m.gia + " triệu, gấp " + so(m.gia / 8, 2) + " lần dự định 8 triệu.</b> Từ 12 triệu trở lên, mỗi triệu mua được ít điểm hơn (" + pp(m) + " so với 125). Nếu bạn thật sự thà lấy máy hơn lấy tiền ở mọi bậc thì vẫn ổn; nếu chỉ vì “chỉ thêm chút nữa” thì đó là bẫy bậc thang.";
+  o("t20a-ket").innerHTML = ket;
+}
+o("t20a-may").addEventListener("click", function () { chon.push(true); veA(); });
+o("t20a-tien").addEventListener("click", function () { chon.push(false); veA(); });
+o("t20a-lai").addEventListener("click", function () { chon = []; veA(); });
+o("t20a-tran").addEventListener("input", function () { chon = []; veA(); });
+o("t20a-can").querySelectorAll(".chip").forEach(function (c) {
+  c.addEventListener("click", function () {
+    can = c.getAttribute("data-c") === "1"; chon = [];
+    o("t20a-can").querySelectorAll(".chip").forEach(function (d) { d.setAttribute("aria-pressed", d === c ? "true" : "false"); });
+    veA();
+  });
+});
+veA();
+
+/* Trò 2: chi phí mỗi năm = giá ÷ số năm dùng. */
+function veB() {
+  var n10 = +o("t20b-n10").value, n12 = +o("t20b-n12").value, c10 = 10 / n10, c12 = 12 / n12;
+  o("t20b-ra-n10").textContent = n10 + " năm";
+  o("t20b-ra-n12").textContent = n12 + " năm";
+  o("t20b-c10").textContent = so(c10);
+  o("t20b-c12").textContent = so(c12);
+  var ket;
+  if (Math.abs(c10 - c12) < 0.005) { o("t20b-re").textContent = "Bằng nhau"; ket = "<b>Hai máy tốn như nhau mỗi năm.</b> Khi đó chọn theo việc bạn cần: máy 12 triệu có thêm camera chống rung và chip mạnh hơn."; }
+  else if (c12 < c10) { o("t20b-re").textContent = "Máy 12"; ket = "<b>Máy 12 triệu đắt hơn lúc mua nhưng rẻ hơn " + so(c10 - c12) + " triệu mỗi năm.</b> Trả thêm 2 triệu, được thêm " + (n12 - n10) + " năm dùng."; }
+  else { o("t20b-re").textContent = "Máy 10"; ket = "<b>Máy 10 triệu rẻ hơn " + so(c12 - c10) + " triệu mỗi năm.</b> Hai máy dùng được gần như nhau thì 2 triệu thêm chỉ còn mua phần hơn về chip và camera."; }
+  o("t20b-ket").innerHTML = ket;
+}
+o("t20b-n10").addEventListener("input", veB);
+o("t20b-n12").addEventListener("input", veB);
+veB();
+})();
+</script>

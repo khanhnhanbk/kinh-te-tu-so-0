@@ -1,0 +1,20 @@
+{
+  "so": 20,
+  "slug": "hai-trieu-cuoi-cung",
+  "ten": "Hai triệu cuối cùng",
+  "cauHoi": "Định chi 8 triệu, nhưng muốn đủ mạnh phải 10 triệu, còn máy p/p tốt nhất lại 12 triệu. Vậy chọn thế nào?",
+  "cha": "may-nao-dang-tien",
+  "danSo": 100,
+  "ngay": "2026-12-06",
+  "moTa": "Đừng so ba máy, hãy hỏi từng khoản 2 triệu thêm có đáng không: máy hay tiền mặt? Leo bậc thang từ 8 lên 16 triệu và xem mình dừng ở đâu, vì sao 2 triệu ở máy đắt lại “thấy nhỏ”, và vì sao máy đắt có khi rẻ hơn mỗi năm.",
+  "goiY": [
+    "Mua máy cũ thì tiết kiệm thật hay rủi ro?",
+    "Chờ giảm giá bao lâu thì đáng?",
+    "Sao cửa hàng hay bán kèm gói bảo hành?"
+  ],
+  "khaiNiem": [
+    { "id": "suy-nghi-can-bien", "ten": "Suy nghĩ ở cận biên", "en": "thinking at the margin", "nghia": "Cách quyết định bằng việc so phần lợi thêm với phần tốn thêm của bước kế tiếp, thay vì so tổng hay trung bình. Mankiw xếp nó vào mười nguyên lý đầu tiên của kinh tế học." },
+    { "id": "rang-buoc-ngan-sach", "ten": "Ràng buộc ngân sách", "en": "budget constraint", "nghia": "Giới hạn số tiền một người có thể chi: tiêu thêm cho món này thì phải bớt món khác hoặc bớt để dành. Nó cho biết chi phí cơ hội của mỗi đồng chi thêm." },
+    { "id": "muc-san-long-tra", "ten": "Mức sẵn lòng trả", "en": "willingness to pay", "nghia": "Số tiền cao nhất một người chịu bỏ ra để có một món. Nó đo món đó đáng bao nhiêu với riêng người ấy, nên mỗi người một khác." }
+  ]
+}
