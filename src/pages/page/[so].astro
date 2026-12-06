@@ -1,0 +1,10 @@
+---
+// /page/<số>/ chuyển sang /trang/<slug>/ để chia sẻ link ngắn theo số trang. Static build ra trang meta refresh.
+import { tatCa, duongDan, type Trang } from '../../lib/trang';
+
+export function getStaticPaths() {
+  return tatCa.map((trang) => ({ params: { so: String(trang.so) }, props: { trang } }));
+}
+const { trang } = Astro.props as { trang: Trang };
+return Astro.redirect(duongDan(trang.slug), 301); // 301: Astro ghi refresh 0 giây thay vì 2
+---
