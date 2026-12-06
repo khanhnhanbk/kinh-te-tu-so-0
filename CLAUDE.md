@@ -29,7 +29,7 @@ Dự án 100% AI code. Novian đặt câu hỏi, Claude dựng trang trả lời
 
 ## Kỹ thuật
 
-- Astro 7, build tĩnh, `base: /kinh-te-tu-so-0`. Link nội bộ dùng `duongDan()` / `duongTep()` trong `src/lib/trang.ts`, không viết cứng đường dẫn.
+- Astro 7, build tĩnh, `base: /kinh-te-tu-so-0`. Mỗi trang có thêm link ngắn `/page/<so>/` (`src/pages/page/[so].astro`) tự chuyển sang `/trang/<slug>/`; không cần làm gì khi thêm trang mới. Link nội bộ dùng `duongDan()` / `duongTep()` trong `src/lib/trang.ts`, không viết cứng đường dẫn.
 - Chuyển trang bình thường, KHÔNG dùng hiệu ứng lật trang hay View Transitions (Novian 29/11: rối, gây khó chịu; các trang giải thích tương tác như Nicky Case, Ciechanowski, The Pudding cũng chuyển trang thường). "Wow" nằm ở trò tương tác trong trang.
 - Nút sáng/tối `position: absolute`, không fixed. Cuộn mượt link `#`. Link ra ngoài `target="_blank" rel="noopener"`.
 - Mỗi trang mới một PR (Claude tự squash merge khi CI xanh, Novian chốt 27/11), kèm ảnh chụp ở `docs/screenshots/<chủ-đề>/` (máy tính sáng + điện thoại tối). Soát: không tràn ngang ở 390px, không lỗi console, nhãn/nút/ô số liệu không rớt dòng lẻ ở cả 1280px và 390px (Novian 28/11).
