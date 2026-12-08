@@ -211,6 +211,7 @@ th { font-family: var(--chu-nhan); font-size: 0.78rem; font-weight: 600; letter-
   .do div { display: flex; align-items: baseline; gap: 0.75rem; padding: 0.45rem 0.75rem; }
   .do b { flex: none; min-width: 3.6rem; }
   .do.bon b { min-width: 2.2rem; }
+  .do.bon.doc { grid-template-columns: minmax(0, 1fr); } .do.bon.doc b { min-width: 4.6rem; }
   .do span { font-size: 0.85rem; }
 }
 

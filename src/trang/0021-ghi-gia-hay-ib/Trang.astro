@@ -1,0 +1,155 @@
+---
+// Trang 21: Ghi giá hay "ib". Câu hỏi, số dân, trang cha nằm ở meta.json cùng thư mục.
+import KN from '../../components/KN.astro';
+---
+
+  <p class="dan-nhap">Với điện thoại phổ biến, ghi giá công khai thường tốt hơn cho cả hai bên. Để “ib” chỉ có lợi khi máy hiếm, khó định giá, và khi đó phần lợi thêm thuộc về người bán chứ không thuộc về người mua. Hai thứ quyết định là chợ đông hay vắng, và người mua tin máy của bạn đến đâu.</p>
+
+  <h2>Người mua lướt qua tin “ib”</h2>
+  <p>Một tin không ghi giá bắt người mua làm thêm một việc: nhắn, chờ trả lời, rồi mới biết có hợp túi tiền không. Thời gian và công sức đó là <strong id="kn-chi-phi-tim-kiem">chi phí tìm kiếm</strong> <em class="tn">(search cost)</em>. Nhà kinh tế George Stigler (1961, giải Nobel kinh tế 1982) chỉ ra rằng chi phí này càng cao thì người mua dừng tìm càng sớm. Trong nhóm có hai mươi tin bán cùng một mẫu máy, phần đông sẽ bấm vào tin có giá trước.</p>
+  <p>Người bán để “ib” vì một lý do có thật: mỗi người mua chịu trả một mức khác nhau, đó là <KN id="muc-san-long-tra">mức sẵn lòng trả</KN> của họ. Hỏi riêng từng người thì có thể bán cho người trả cao nhất ở gần đúng mức đó. Bán cùng một món cho mỗi người một giá gọi là <strong id="kn-phan-biet-gia">phân biệt giá</strong> <em class="tn">(price discrimination)</em>. Câu hỏi là chợ có để người bán làm vậy không.</p>
+
+  <h2>Máy cũ: người mua không biết máy tốt hay xấu</h2>
+  <p>Người bán biết máy từng rơi chưa, pin chai đến đâu. Người mua chỉ thấy vài tấm ảnh. Khi một bên biết nhiều hơn bên kia, đó là <strong id="kn-thong-tin-bat-can-xung">thông tin bất cân xứng</strong> <em class="tn">(asymmetric information)</em>. Nhà kinh tế George Akerlof (1970, giải Nobel kinh tế 2001) dùng chợ xe cũ để chỉ ra hệ quả: người mua sợ gặp “quả chanh” (xe lỗi) nên trả giá như cho xe trung bình. Người có xe tốt thấy giá đó thiệt thì rút khỏi chợ, chợ chỉ còn xe kém hơn.</p>
+  <p>Cách thoát là <strong id="kn-phat-tin-hieu">phát tín hiệu</strong> <em class="tn">(signaling)</em>, ý của Michael Spence (1973, cùng nhận Nobel 2001): đưa ra bằng chứng mà người bán máy lỗi khó làm theo. Với điện thoại, đó là ảnh thật chụp hôm nay, phần trăm pin trong cài đặt, số IMEI để tra, ghi rõ đã thay linh kiện gì, cho kiểm máy trước khi trả tiền.</p>
+
+  <div class="thu" id="t21a">
+    <p class="nhan">Đăng tin bán máy cũ, 100 người mua lướt qua</p>
+    <div class="hanh-dong" id="t21a-cach" role="group" aria-label="Cách đăng">
+      <button type="button" class="chip" data-v="gia" aria-pressed="true">Ghi giá</button>
+      <button type="button" class="chip" data-v="ib" aria-pressed="false">Để “ib”</button>
+    </div>
+    <div class="thanh" id="t21a-thanh">
+      <label for="t21a-p"><span>Giá ghi trên tin</span><output id="t21a-ra-p">8 triệu</output></label>
+      <input type="range" id="t21a-p" min="6" max="10" step="0.1" value="8">
+    </div>
+    <div class="hanh-dong" id="t21a-cho" role="group" aria-label="Chợ">
+      <button type="button" class="chip" data-v="dong" aria-pressed="true">Máy phổ biến: 20 tin khác bán 8 triệu</button>
+      <button type="button" class="chip" data-v="hiem" aria-pressed="false">Máy hiếm: chỉ mình bạn bán</button>
+    </div>
+    <div class="hanh-dong" id="t21a-tt" role="group" aria-label="Thông tin">
+      <button type="button" class="chip" data-v="du" aria-pressed="true">Ghi đủ: ảnh thật, % pin, IMEI</button>
+      <button type="button" class="chip" data-v="thieu" aria-pressed="false">Chỉ ghi “máy đẹp”</button>
+    </div>
+    <div class="do bon doc" aria-live="polite" style="margin-top:0.75rem">
+      <div><b id="t21a-hoi">56</b><span>người nhắn</span></div>
+      <div class="vang-chu"><b id="t21a-gia">7,76 tr</b><span>giá chốt</span></div>
+      <div><b id="t21a-phut">168</b><span>phút bạn trả lời</span></div>
+      <div><b id="t21a-du">0,26 tr</b><span>lợi người mua</span></div>
+    </div>
+    <p class="ket-luan" id="t21a-ket" aria-live="polite"></p>
+  </div>
+  <p class="chu-nho">Mô hình, các số là giả định để thấy cơ chế, không phải số đo thật. 100 người mua có mức sẵn lòng trả trải đều từ 6 đến 10 triệu cho một chiếc máy họ tin là tốt. Chỉ ghi “máy đẹp” thì ai cũng trừ hao 25% vì sợ máy lỗi. Chợ đông: không ai trả cho bạn hơn 8 triệu, vì 20 tin khác bán máy giống hệt, ghi đủ thông tin, giá 8 triệu. Tin ghi giá: ai chịu trả ít nhất 97% giá ghi thì nhắn, chốt ở 97% (mặc cả bớt 3%), mỗi người tốn của bạn 3 phút hẹn gặp. Tin “ib”: ở chợ đông chỉ 40% người chịu nhắn, ở máy hiếm thì ai cũng nhắn; người mua coi công hỏi đáng 200 nghìn; bạn mặc cả với từng người và bán cho người trả cao nhất ở mức người cao thứ hai chịu trả; mỗi người tốn của bạn 10 phút. “Tr” là triệu đồng. Lợi người mua là mức sẵn lòng trả của người mua được máy trừ đi giá chốt và công hỏi.</p>
+
+  <h2>Đọc kết quả theo hai phía</h2>
+  <p><b>Chợ đông, ghi đủ thông tin.</b> Ghi giá 8 triệu thì chốt khoảng 7,76 triệu với 168 phút trả lời. Để “ib” thì chốt 7,8 triệu, gần như bằng, nhưng tốn 380 phút. Người bán không ép giá lên được vì người mua luôn có hai mươi tin khác để sang. Ghi giá từ 8,5 triệu trở lên thì không ai nhắn. Ở chợ đông, người bán không đặt được giá; người bán chỉ chọn được nhanh hay chậm.</p>
+  <p><b>Máy hiếm, ghi đủ thông tin.</b> Để “ib” chốt được khoảng 9,76 triệu, ngang với ghi giá 10 triệu (9,7 triệu) và cao hơn hẳn ghi giá 9 triệu (8,73 triệu). Ở đây “ib” giống một cuộc đấu giá ngầm: người trả cao nhất chỉ cần trả hơn người cao thứ hai một chút. William Vickrey (giải Nobel kinh tế 1996) phân tích đúng kiểu đấu giá này. Người bán không cần biết trước giá thị trường, vì người mua tự cho biết. Đổi lại, người bán tốn 950 phút trả lời, và người mua gần như không còn phần lợi nào.</p>
+  <p><b>Chỉ ghi “máy đẹp”.</b> Ở cả chợ đông lẫn máy hiếm, giá ghi cao nhất còn bán được tụt xuống khoảng 7,7 triệu, chốt 7,47 triệu. Máy hiếm để “ib” cũng chỉ còn 7,27 triệu, mất khoảng 2,5 triệu so với khi ghi đủ thông tin. Phát tín hiệu không tốn tiền: chụp vài tấm ảnh và mở cài đặt pin. Đó là khoản đầu tư có lời nhất trong cả tin đăng.</p>
+
+  <h2>Trả lời gọn</h2>
+  <ul class="gon">
+    <li>Người bán, máy phổ biến: ghi giá. Giá chốt gần như bằng “ib” mà đỡ hơn một nửa thời gian trả lời. Có thể ghi cao hơn mức muốn bán vài phần trăm kèm “còn bớt nhẹ”, nhưng đừng cao hơn giá chợ.</li>
+    <li>Người bán, máy hiếm hoặc khó định giá: “ib” hoặc đấu giá có thể bán được cao hơn, đổi lại tốn nhiều thời gian.</li>
+    <li>Người mua: thích tin ghi giá. Tin “ib” tốn công hỏi, và người bán biết bạn quan tâm nên dễ lấy hết phần lợi của bạn.</li>
+    <li>Cả hai: ghi đủ thông tin quan trọng hơn chuyện ghi giá hay “ib”. Thiếu nó, người mua trừ hao và máy tốt bị bán như máy trung bình.</li>
+  </ul>
+
+  <div class="cau-hoi-lon">
+    <p class="nhan">Mảnh ghép thứ hai mươi mốt cho câu hỏi ngây thơ</p>
+    <p>Giả sử máy của bạn tốt thật, một người mua sẵn lòng trả 9 triệu nếu biết chắc điều đó, còn bạn chịu bán từ 7,5 triệu. Mua bán xảy ra thì hai bên cùng có lợi, tổng 1,5 triệu thặng dư. Nhưng tin chỉ ghi “máy đẹp”, người mua trừ hao còn 6,75 triệu, bạn không bán. Tiền không đổi túi: +0, −0. Thứ mất đi là 1,5 triệu thặng dư lẽ ra đã có, và không ai nhìn thấy nó mất. Vậy có những lúc “tổng bằng không” không phải vì công bằng, mà vì cuộc mua bán đã không xảy ra?</p>
+  </div>
+
+  <details class="gap">
+    <summary>Ghi nhớ và từ khóa</summary>
+    <ul class="gon">
+      <li>Chợ đông thì giá do chợ đặt; ghi giá cho nhanh.</li>
+      <li>“Ib” là phân biệt giá và đấu giá ngầm: lợi cho người bán khi máy hiếm, thiệt cho người mua.</li>
+      <li>Thông tin bất cân xứng kéo giá máy tốt xuống; ảnh thật, % pin, IMEI là tín hiệu kéo lên.</li>
+    </ul>
+    <div class="bang"><table>
+      <thead><tr><th>Tiếng Việt</th><th>Tiếng Anh</th><th>Nghĩa ngắn</th></tr></thead>
+      <tbody>
+        <tr><td>Chi phí tìm kiếm</td><td>search cost</td><td>Công sức để biết giá và chất lượng</td></tr>
+        <tr><td>Phân biệt giá</td><td>price discrimination</td><td>Mỗi người một giá cho cùng một món</td></tr>
+        <tr><td>Thông tin bất cân xứng</td><td>asymmetric information</td><td>Một bên biết nhiều hơn bên kia</td></tr>
+        <tr><td>Thị trường “quả chanh”</td><td>market for lemons</td><td>Chợ mà hàng tốt bị đẩy ra vì người mua không phân biệt được</td></tr>
+        <tr><td>Phát tín hiệu</td><td>signaling</td><td>Đưa bằng chứng mà người nói dối khó làm theo</td></tr>
+        <tr><td>Đấu giá giá thứ hai</td><td>second-price auction</td><td>Người thắng trả bằng mức của người cao thứ hai</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+  <details class="gap">
+    <summary>Tự kiểm tra (3 câu)</summary>
+    <p><strong>1.</strong> Nhóm có ba mươi tin bán cùng một mẫu máy, giá quanh 8 triệu. Bạn để “ib” mong bán 9 triệu. Chuyện gì thường xảy ra?</p>
+    <details class="nho-mo"><summary>Đáp án</summary><p>Ít người nhắn hơn, và ai nhắn cũng đem giá 8 triệu ra so. Bạn khó bán quá giá chợ, mà còn tốn thời gian trả lời hơn.</p></details>
+    <p style="margin-top:1rem"><strong>2.</strong> Vì sao chỉ ghi “máy đẹp, zin” mà không có ảnh thật hay % pin lại làm máy tốt khó bán được giá?</p>
+    <details class="nho-mo"><summary>Đáp án</summary><p>Vì ai cũng ghi được chữ “máy đẹp”, kể cả người bán máy lỗi. Người mua không phân biệt được nên trừ hao cho mọi máy (thông tin bất cân xứng). Ảnh thật, % pin, IMEI là tín hiệu mà máy lỗi khó giả.</p></details>
+    <p style="margin-top:1rem"><strong>3.</strong> Khi nào để “ib” có lợi cho người bán?</p>
+    <details class="nho-mo"><summary>Đáp án</summary><p>Khi máy hiếm hoặc khó định giá, người mua không dễ sang chỗ khác. Lúc đó hỏi từng người giống một cuộc đấu giá, bán được gần mức của người trả cao.</p></details>
+  </details>
+  <details class="gap nguon">
+    <summary>Nguồn</summary>
+    <ol>
+      <li>George J. Stigler, “The Economics of Information”, <em>Journal of Political Economy</em> 69(3), 1961: chi phí tìm kiếm và độ phân tán giá. <a href="https://doi.org/10.1086/258464" target="_blank" rel="noopener">doi.org/10.1086/258464</a>. Stigler nhận giải Nobel kinh tế 1982.</li>
+      <li>George A. Akerlof, “The Market for ‘Lemons’: Quality Uncertainty and the Market Mechanism”, <em>Quarterly Journal of Economics</em> 84(3), 1970. <a href="https://doi.org/10.2307/1879431" target="_blank" rel="noopener">doi.org/10.2307/1879431</a>.</li>
+      <li>Michael Spence, “Job Market Signaling”, <em>Quarterly Journal of Economics</em> 87(3), 1973. <a href="https://doi.org/10.2307/1882010" target="_blank" rel="noopener">doi.org/10.2307/1882010</a>. Akerlof và Spence cùng Joseph Stiglitz nhận giải Nobel kinh tế 2001.</li>
+      <li>William Vickrey, “Counterspeculation, Auctions, and Competitive Sealed Tenders”, <em>Journal of Finance</em> 16(1), 1961: đấu giá giá thứ hai. <a href="https://doi.org/10.1111/j.1540-6261.1961.tb02789.x" target="_blank" rel="noopener">doi.org/10.1111/j.1540-6261.1961.tb02789.x</a>. Vickrey nhận giải Nobel kinh tế 1996.</li>
+      <li>N. Gregory Mankiw, <em>Principles of Economics</em>, chương 15 (phân biệt giá) và chương 22 (thông tin bất cân xứng).</li>
+      <li>Mức sẵn lòng trả, phần trừ hao 25%, tỷ lệ người chịu nhắn và số phút ở trò chơi là giả định để minh họa.</li>
+    </ol>
+  </details>
+
+<script is:inline>
+(function () {
+function o(id) { return document.getElementById(id); }
+function so(v) { return v.toLocaleString("vi-VN", { maximumFractionDigits: 2 }); }
+
+/* Mô hình: 100 người mua, mức sẵn lòng trả w_i = 6 + 4i/99 triệu (×0,75 nếu chỉ ghi "máy đẹp").
+   Chợ đông: không ai trả hơn 8 triệu (giá các tin khác). Tin "ib": người mua coi công hỏi đáng 0,2 triệu.
+   Ghi giá P: ai có mức ≥ 0,97P thì nhắn, chốt 0,97P, 3 phút mỗi người.
+   "ib": chợ đông chỉ 40% nhắn (i mod 5 < 2), máy hiếm ai cũng nhắn; ai có mức ≥ 6 thì mặc cả;
+   bán cho người cao nhất ở mức người cao thứ hai (không dưới 6), 10 phút mỗi người. */
+var cach = "gia", cho = "dong", tt = "du";
+function chay() {
+  var ib = cach === "ib", hiem = cho === "hiem", du = tt === "du", P = +o("t21a-p").value, phien = ib ? 0.2 : 0, hoi = [];
+  for (var i = 0; i < 100; i++) {
+    var w = (6 + 4 * i / 99) * (du ? 1 : 0.75), r = (hiem ? w : Math.min(w, 8)) - phien;
+    if (ib && !hiem && i % 5 >= 2) continue;
+    if (ib ? r >= 6 : r >= 0.97 * P - 1e-9) hoi.push({ w: w, r: r });
+  }
+  if (!hoi.length) return { hoi: 0 };
+  hoi.sort(function (a, b) { return b.r - a.r; });
+  var gia = ib ? Math.max(6, (hoi[1] || hoi[0]).r) : 0.97 * P;
+  return { hoi: hoi.length, gia: gia, phut: hoi.length * (ib ? 10 : 3), du: hoi[0].w - gia - phien };
+}
+function ve() {
+  var r = chay(), P = +o("t21a-p").value;
+  o("t21a-thanh").hidden = cach === "ib";
+  o("t21a-ra-p").textContent = so(P) + " triệu";
+  o("t21a-hoi").textContent = r.hoi;
+  o("t21a-gia").textContent = r.hoi ? so(r.gia) + " tr" : "—";
+  o("t21a-phut").textContent = r.hoi ? r.phut : 0;
+  o("t21a-du").textContent = r.hoi ? so(Math.max(0, r.du)) + " tr" : "—";
+  var ket;
+  if (!r.hoi) ket = "<b>Không ai nhắn.</b> " + (cho === "dong" && P > 8 ? "Hai mươi tin khác bán máy giống hệt giá 8 triệu, không ai trả hơn cho bạn." : "Người mua trừ hao vì không biết máy tốt hay xấu, nên không ai chịu mức giá này.") + " Hạ giá hoặc ghi đủ thông tin.";
+  else if (cach === "ib") ket = "<b>“Ib”: " + r.hoi + " người nhắn, chốt " + so(r.gia) + " triệu, bạn tốn " + r.phut + " phút.</b> " + (cho === "hiem" ? "Máy hiếm nên ai cũng phải hỏi bạn; người trả cao nhất chỉ cần trả hơn người cao thứ hai, phần lợi của người mua gần như về hết tay bạn." : "Phần đông người mua lướt qua tin không giá; người nhắn thì đem giá 8 triệu của tin khác ra so, nên bạn không ép lên được.");
+  else ket = "<b>Ghi giá " + so(P) + " triệu: " + r.hoi + " người nhắn, chốt " + so(r.gia) + " triệu, bạn tốn " + r.phut + " phút.</b> " + (cho === "hiem" ? "Máy hiếm: ghi giá thấp thì bán nhanh nhưng người mua giữ nhiều phần lợi; ghi gần mức người trả cao nhất thì ít người nhắn hơn." : "Chợ đông: giá do chợ đặt, ghi quá 8 triệu là không ai nhắn.");
+  if (tt === "thieu" && r.hoi) ket += " Chỉ ghi “máy đẹp” khiến người mua trừ hao 25%.";
+  o("t21a-ket").innerHTML = ket;
+}
+function nhom(id, fn) {
+  o(id).querySelectorAll(".chip").forEach(function (c) {
+    c.addEventListener("click", function () {
+      fn(c.getAttribute("data-v"));
+      o(id).querySelectorAll(".chip").forEach(function (d) { d.setAttribute("aria-pressed", d === c ? "true" : "false"); });
+      ve();
+    });
+  });
+}
+nhom("t21a-cach", function (v) { cach = v; });
+nhom("t21a-cho", function (v) { cho = v; });
+nhom("t21a-tt", function (v) { tt = v; });
+o("t21a-p").addEventListener("input", ve);
+ve();
+})();
+</script>

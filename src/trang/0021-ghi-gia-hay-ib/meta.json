@@ -1,0 +1,21 @@
+{
+  "so": 21,
+  "slug": "ghi-gia-hay-ib",
+  "ten": "Ghi giá hay “ib”",
+  "cauHoi": "Đăng bài bán điện thoại cũ thì ghi giá công khai hay để “ib” tốt hơn? Nhìn từ cả người bán lẫn người mua.",
+  "cha": "hai-trieu-cuoi-cung",
+  "danSo": 100,
+  "ngay": "2026-12-08",
+  "moTa": "Đăng một tin bán máy cũ cho 100 người mua lướt qua: ghi giá hay để “ib”, chợ đông hay máy hiếm, ghi đủ thông tin hay chỉ ghi “máy đẹp”. Xem ai nhắn, giá chốt bao nhiêu, ai tốn thời gian và ai giữ phần lợi.",
+  "goiY": [
+    "Đấu giá trên mạng có lợi cho người bán hơn không?",
+    "Sao cửa hàng điện thoại cũ dám bảo hành 6 tháng?",
+    "Đánh giá 5 sao trên sàn có đáng tin không?"
+  ],
+  "khaiNiem": [
+    { "id": "chi-phi-tim-kiem", "ten": "Chi phí tìm kiếm", "en": "search cost", "nghia": "Thời gian và công sức người mua bỏ ra để biết giá và chất lượng ở từng chỗ bán. Chi phí này càng cao thì người mua dừng tìm càng sớm và bỏ qua những chỗ khó hỏi (George Stigler, 1961, Nobel 1982)." },
+    { "id": "thong-tin-bat-can-xung", "ten": "Thông tin bất cân xứng", "en": "asymmetric information", "nghia": "Tình trạng một bên mua bán biết về món hàng nhiều hơn bên kia. Bên biết ít đề phòng bằng cách trả thấp hoặc thôi không mua, nên cả hàng tốt cũng khó bán được giá (George Akerlof, 1970, Nobel 2001)." },
+    { "id": "phat-tin-hieu", "ten": "Phát tín hiệu", "en": "signaling", "nghia": "Việc bên biết nhiều chủ động đưa ra bằng chứng mà bên nói dối khó làm theo, như ảnh thật, số đo pin, bảo hành. Tín hiệu tốt làm bên kia bớt đề phòng (Michael Spence, 1973, Nobel 2001)." },
+    { "id": "phan-biet-gia", "ten": "Phân biệt giá", "en": "price discrimination", "nghia": "Việc bán cùng một món cho mỗi người một giá, theo mức từng người chịu trả. Người bán lấy thêm được phần lợi lẽ ra thuộc về người mua." }
+  ]
+}
