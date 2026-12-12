@@ -1,0 +1,161 @@
+---
+// Trang 23: Hiếm so với ai. Câu hỏi, số dân, trang cha nằm ở meta.json cùng thư mục.
+import KN from '../../components/KN.astro';
+---
+
+  <p class="dan-nhap">Đừng đếm số máy, hãy đếm số người muốn nó so với số máy đang bán. Một món chỉ <KN id="khan-hiem">khan hiếm</KN> khi người muốn nhiều hơn thứ đang có, nên ít máy mà không ai cần thì vẫn không hiếm. Từ bên ngoài, bạn nhìn được ba dấu hiệu: tin bán hết nhanh hay chậm, giá chốt cao hay thấp hơn thường và người mua có chịu đổi sang máy khác không.</p>
+
+  <h2>Một tỷ lệ, không phải một con số</h2>
+  <p>Ở trang trước, “máy hiếm” nghĩa là người mua không có tin nào khác để sang. Muốn biết điều đó, bạn cần hai con số chứ không phải một: số tin đang bán và số người đang tìm mua. Ba nhà kinh tế Peter Diamond, Dale Mortensen và Christopher Pissarides (giải Nobel kinh tế 2010) nghiên cứu những chợ mà người mua và người bán phải mất công tìm nhau, như chợ việc làm hay chợ nhà. Họ đo chợ bằng tỷ lệ giữa hai phía, gọi là <strong id="kn-do-cang-thi-truong">độ căng của thị trường</strong> <em class="tn">(market tightness)</em>. Chợ việc làm có nhiều chỗ trống trên mỗi người tìm việc thì người tìm việc được nhận nhanh và đòi được lương cao hơn. Chợ máy cũ cũng vậy, chỉ đổi vai.</p>
+  <p>Còn một điều phải tính: người mua có chịu lấy máy khác không. Một bản màu chỉ ba người bán, nhưng nếu người mua thấy màu đen cũng được thì hai mươi tin màu đen đang cạnh tranh với bạn. Món người mua chịu dùng thay gọi là <strong id="kn-hang-thay-the">hàng thay thế</strong> <em class="tn">(substitute)</em>. Có hàng thay thế gần thì khó hiếm, dù số lượng của riêng món đó ít.</p>
+
+  <div class="thu" id="t23a">
+    <p class="nhan">Soi độ hiếm của một chiếc máy</p>
+    <div class="hanh-dong" id="t23a-mau" role="group" aria-label="Máy mẫu">
+      <button type="button" class="chip" data-v="pho" aria-pressed="false">Máy phổ biến</button>
+      <button type="button" class="chip" data-v="cu" aria-pressed="false">Đời cũ, ít người bán</button>
+      <button type="button" class="chip" data-v="mau" aria-pressed="false">Bản màu hiếm</button>
+      <button type="button" class="chip" data-v="suu" aria-pressed="true">Máy sưu tầm</button>
+    </div>
+    <div class="thanh">
+      <label for="t23a-s"><span>Số tin đang bán máy này</span><output id="t23a-ra-s">3 tin</output></label>
+      <input type="range" id="t23a-s" min="1" max="40" step="1" value="3">
+    </div>
+    <div class="thanh">
+      <label for="t23a-d"><span>Số người tìm mua mỗi tháng</span><output id="t23a-ra-d">25 người</output></label>
+      <input type="range" id="t23a-d" min="0" max="120" step="1" value="25">
+    </div>
+    <div class="hanh-dong" id="t23a-tt" role="group" aria-label="Hàng thay thế">
+      <button type="button" class="chip" data-v="co" aria-pressed="false">Chịu lấy máy gần giống (+20 tin)</button>
+      <button type="button" class="chip" data-v="khong" aria-pressed="true">Không máy nào thay được</button>
+    </div>
+    <div class="do bon doc" aria-live="polite" style="margin-top:0.75rem">
+      <div><b id="t23a-canh">3</b><span>tin cạnh tranh</span></div>
+      <div class="vang-chu"><b id="t23a-ty">8,3</b><span>người tìm mỗi tin</span></div>
+      <div><b id="t23a-ngay">4</b><span>ngày bán xong</span></div>
+      <div><b id="t23a-gia">118%</b><span>giá chốt / thường</span></div>
+    </div>
+    <p class="ket-luan" id="t23a-ket" aria-live="polite"></p>
+  </div>
+  <p class="chu-nho">Mô hình, các số là giả định để thấy cơ chế, không phải số đo thật. Tin cạnh tranh là số tin bán máy này, cộng 20 tin máy gần giống nếu người mua chịu lấy máy đó. Người tìm mỗi tin = số người tìm mua mỗi tháng chia cho số tin cạnh tranh. Người tìm chia đều cho các tin, nên một tin bán xong sau khoảng 30 ngày chia cho số người tìm mỗi tin. Giá thường là giá chốt khi mỗi tin có đúng một người tìm. Mỗi lần số người tìm mỗi tin gấp đôi thì giá chốt cao thêm 6%, mỗi lần giảm một nửa thì thấp đi 6%, và không ra ngoài khoảng 80% đến 125%. Từ 2 người tìm mỗi tin trở lên thì gọi là hiếm, dưới 0,75 là dư.</p>
+
+  <h2>Đọc kết quả</h2>
+  <p><b>Đời cũ, ít người bán.</b> Chỉ 2 tin, ít hơn cả máy sưu tầm, nhưng mỗi tháng chỉ 1 người tìm. Mỗi tin có nửa người hỏi, bán mất khoảng 60 ngày và phải bớt còn 94% giá thường. Ít mà không hiếm, vì gần như không ai cần.</p>
+  <p><b>Bản màu hiếm và máy sưu tầm.</b> Hai máy giống hệt nhau về số liệu: 3 tin, 25 người tìm mỗi tháng. Khác nhau chỉ ở một điều. Người mua bản màu chịu lấy màu khác, nên 23 tin cạnh tranh, mỗi tin hơn một người tìm, bán khoảng 28 ngày ở đúng giá thường. Người mua máy sưu tầm không chịu lấy máy khác, nên mỗi tin có hơn 8 người tìm, bán trong khoảng 4 ngày ở 118% giá thường. Đếm máy không phân biệt được hai trường hợp này, còn hỏi “người mua có chịu đổi không” thì phân biệt được.</p>
+  <p><b>Máy phổ biến.</b> 30 tin, 45 người tìm, cộng 20 tin máy gần giống, nên mỗi tin chưa tới một người. Chợ đông và cân bằng, giá chốt quanh giá thường. Đây đúng là chợ đông ở trang trước, nơi để “ib” không ép giá lên được.</p>
+
+  <h2>Giá là bản tin về độ hiếm</h2>
+  <p>Ngoài đời bạn không biết chính xác có bao nhiêu người đang tìm mua. Nhưng bạn không cần biết. Nhà kinh tế Friedrich Hayek (1945, giải Nobel kinh tế 1974) dùng thiếc làm ví dụ: khi thiếc khan hiếm hơn, dù vì mỏ sập hay vì có ngành mới cần nhiều thiếc, người dùng thiếc không cần biết lý do. Họ chỉ thấy giá lên và dè sẻn lại. Giá gói trong nó tin tức mà không ai nắm hết. Đó là <strong id="kn-tin-hieu-gia">tín hiệu giá</strong> <em class="tn">(price signal)</em>. Với một chiếc máy cũ, bạn đọc bản tin này ở ba chỗ:</p>
+  <ul class="gon">
+    <li><b>Tin bán biến mất nhanh cỡ nào.</b> Theo dõi vài tin trong một hai tuần. Máy hiếm thì tin vừa đăng đã “đã bán”, người bán đăng lại cũng không cần hạ giá. Máy dư thì tin cứ đăng lại, mỗi lần bớt một ít. Giới nhà đất gọi đây là số ngày trên chợ (days on market).</li>
+    <li><b>Giá chốt so với giá ghi.</b> Hỏi người vừa mua, xem bình luận “chốt bao nhiêu”. Chốt cao hơn giá ghi, hoặc giá ghi tăng dần qua các tuần, là dấu hiệu hiếm. Chốt thấp hơn nhiều là dư.</li>
+    <li><b>Cả hai phía của chợ.</b> Đếm tin bán, rồi đếm tin “cần mua” và số người hỏi dưới mỗi tin. Một phía thôi thì chưa nói lên gì.</li>
+  </ul>
+  <p>Rồi tự hỏi câu cuối: bạn có chịu lấy máy khác không. Nếu có, máy đó không hiếm với bạn, dù nó hiếm với người khác.</p>
+
+  <h2>Bẫy “chỉ còn 1 máy”</h2>
+  <p>Năm 1975, Stephen Worchel và cộng sự cho người tham gia nếm cùng một loại bánh quy, đựng trong hũ có 10 cái hoặc 2 cái. Bánh trong hũ 2 cái được chấm là đáng thèm và đắt hơn. Bánh còn được chấm cao hơn nữa khi hũ vừa từ 10 cái tụt xuống 2 cái vì người khác cần. Cảm giác khan hiếm làm người ta thấy món hàng quý hơn, dù bánh như nhau.</p>
+  <p>Người bán biết điều đó, nên ghi “chỉ còn 1 máy”, “nhiều bạn hỏi lắm”, “ai nhanh thì được”. Những câu đó không phải <KN id="phat-tin-hieu">tín hiệu</KN>, vì người bán máy ế cũng ghi được y như vậy mà không tốn gì. Tin chúng là trả thêm cho một độ hiếm mà bạn chưa kiểm. Thứ đáng tin là những gì người bán không tự viết ra được: ngày đăng của tin, số tin cùng mẫu trong nhóm, giá chốt của người khác.</p>
+
+  <h2>Trả lời gọn</h2>
+  <ul class="gon">
+    <li>Hiếm là ít <em>so với người muốn</em>, không phải ít. Đếm số người tìm mua trên mỗi tin bán.</li>
+    <li>Tính cả máy thay thế: món người mua chịu đổi sang được thì cũng đang cạnh tranh với món của bạn.</li>
+    <li>Nhìn từ ngoài: tin bán hết nhanh, giá chốt cao hơn giá ghi, giá ghi tăng dần là dấu hiệu hiếm thật.</li>
+    <li>Lời người bán (“chỉ còn 1”, “nhiều người hỏi”) không phải bằng chứng. Kiểm bằng ngày đăng, số tin cùng mẫu và giá chốt của người khác.</li>
+  </ul>
+
+  <div class="cau-hoi-lon">
+    <p class="nhan">Mảnh ghép thứ hai mươi ba cho câu hỏi ngây thơ</p>
+    <p>Máy sưu tầm bán ở 118% giá thường. Phần 18% chênh đó đi từ túi người mua sang túi người bán: +18, −18, cộng lại bằng không. Nhưng giá cao còn làm một việc khác. Một người đang để chiếc máy cũ trong ngăn kéo thấy giá ấy thì đem ra bán, và chiếc máy đến tay một người rất muốn nó thay vì nằm im. Phần chênh giá là chuyển tay, còn chiếc máy rời ngăn kéo đến đúng người cần thì không phải chuyển tay. Vậy giá cao lấy của người mua, hay làm thêm được một thứ cho cả chợ?</p>
+  </div>
+
+  <details class="gap">
+    <summary>Ghi nhớ và từ khóa</summary>
+    <ul class="gon">
+      <li>Hiếm = người tìm mua nhiều so với tin đang bán, tính cả máy thay thế.</li>
+      <li>Ít mà không ai cần thì không hiếm; nhiều bản mà ai cũng tranh thì vẫn hiếm.</li>
+      <li>Giá chốt và thời gian bán là bản tin về độ hiếm; lời quảng cáo thì không.</li>
+    </ul>
+    <div class="bang"><table>
+      <thead><tr><th>Tiếng Việt</th><th>Tiếng Anh</th><th>Nghĩa ngắn</th></tr></thead>
+      <tbody>
+        <tr><td>Khan hiếm</td><td>scarcity</td><td>Người muốn nhiều hơn thứ đang có</td></tr>
+        <tr><td>Độ căng của thị trường</td><td>market tightness</td><td>Số người tìm mua trên mỗi chỗ bán</td></tr>
+        <tr><td>Hàng thay thế</td><td>substitute</td><td>Món người mua chịu dùng thay</td></tr>
+        <tr><td>Tín hiệu giá</td><td>price signal</td><td>Giá báo độ khan hiếm cho mọi người</td></tr>
+        <tr><td>Số ngày trên chợ</td><td>days on market</td><td>Thời gian từ lúc đăng đến lúc bán</td></tr>
+        <tr><td>Hiệu ứng khan hiếm</td><td>scarcity effect</td><td>Thấy món hàng quý hơn chỉ vì nó có vẻ ít</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+  <details class="gap">
+    <summary>Tự kiểm tra (3 câu)</summary>
+    <p><strong>1.</strong> Cả nhóm chỉ có 1 tin bán một mẫu máy đời rất cũ, đăng đã hai tháng. Máy này có hiếm không?</p>
+    <details class="nho-mo"><summary>Đáp án</summary><p>Không. Ít tin nhưng hai tháng chưa bán được nghĩa là gần như không ai tìm mua. Khan hiếm cần người muốn nhiều hơn thứ đang có.</p></details>
+    <p style="margin-top:1rem"><strong>2.</strong> Hai bản màu cùng chỉ có 3 tin bán. Vì sao một bản bán nhanh và đắt, bản kia bán ở giá thường?</p>
+    <details class="nho-mo"><summary>Đáp án</summary><p>Vì người mua bản kia chịu lấy màu khác. Các tin màu khác là hàng thay thế, cùng cạnh tranh, nên số người tìm trên mỗi tin thấp.</p></details>
+    <p style="margin-top:1rem"><strong>3.</strong> Tin ghi “chỉ còn 1 máy, nhiều bạn hỏi lắm”. Bạn kiểm tra độ hiếm thật bằng cách nào?</p>
+    <details class="nho-mo"><summary>Đáp án</summary><p>Xem tin đã đăng bao lâu, đếm số tin cùng mẫu trong nhóm, hỏi giá chốt của người vừa mua. Lời người bán không tốn gì để viết nên không phải bằng chứng.</p></details>
+  </details>
+  <details class="gap nguon">
+    <summary>Nguồn</summary>
+    <ol>
+      <li>Ủy ban giải Nobel, “Markets with search frictions”, tài liệu giới thiệu giải Nobel kinh tế 2010 cho Peter Diamond, Dale Mortensen và Christopher Pissarides. <a href="https://www.nobelprize.org/prizes/economic-sciences/2010/summary/" target="_blank" rel="noopener">nobelprize.org</a>.</li>
+      <li>Christopher A. Pissarides, <em>Equilibrium Unemployment Theory</em>, bản 2, MIT Press, 2000: độ căng của thị trường (số chỗ trống trên số người tìm việc).</li>
+      <li>Friedrich A. Hayek, “The Use of Knowledge in Society”, <em>American Economic Review</em> 35(4), 1945, tr. 519–530: ví dụ thiếc và giá như một bản tin. <a href="https://www.jstor.org/stable/1809376" target="_blank" rel="noopener">jstor.org/stable/1809376</a>. Hayek nhận giải Nobel kinh tế 1974.</li>
+      <li>Stephen Worchel, Jerry Lee, Akanbi Adewole, “Effects of supply and demand on ratings of object value”, <em>Journal of Personality and Social Psychology</em> 32(5), 1975, tr. 906–914. <a href="https://doi.org/10.1037/0022-3514.32.5.906" target="_blank" rel="noopener">doi.org/10.1037/0022-3514.32.5.906</a>.</li>
+      <li>N. Gregory Mankiw, <em>Principles of Economics</em>, chương 1 (khan hiếm) và chương 4 (hàng thay thế, cung và cầu).</li>
+      <li>Số tin, số người tìm, mức 6% mỗi lần gấp đôi và các ngưỡng “hiếm”, “dư” ở trò chơi là giả định để minh họa.</li>
+    </ol>
+  </details>
+
+<script is:inline>
+(function () {
+function o(id) { return document.getElementById(id); }
+function so(v, n) { return v.toLocaleString("vi-VN", { maximumFractionDigits: n }); }
+
+/* Mô hình: tin cạnh tranh C = S + 20 nếu người mua chịu lấy máy gần giống.
+   Người tìm mỗi tin t = D / C. Ngày bán xong = 30 / t.
+   Giá chốt = 100% × (1 + 0,06 × log2 t), kẹp trong 80%–125%. t ≥ 2: hiếm; t < 0,75: dư. */
+var MAU = { pho: [30, 45, "co"], cu: [2, 1, "khong"], mau: [3, 25, "co"], suu: [3, 25, "khong"] };
+var tt = "khong";
+function ve() {
+  var S = +o("t23a-s").value, D = +o("t23a-d").value, C = S + (tt === "co" ? 20 : 0), t = D / C;
+  o("t23a-ra-s").textContent = S + " tin";
+  o("t23a-ra-d").textContent = D + " người";
+  o("t23a-canh").textContent = C;
+  o("t23a-ty").textContent = so(t, 1);
+  var ket;
+  if (!D) {
+    o("t23a-ngay").textContent = "—"; o("t23a-gia").textContent = "—";
+    ket = "<b>Không ai tìm mua.</b> " + S + " tin hay 1 tin cũng vậy: không ai muốn thì ít đến đâu cũng không hiếm.";
+  } else {
+    var ngay = 30 / t, gia = Math.min(125, Math.max(80, 100 * (1 + 0.06 * Math.log2(t))));
+    o("t23a-ngay").textContent = ngay > 90 ? "> 90" : ngay < 1 ? "< 1" : Math.round(ngay);
+    o("t23a-gia").textContent = Math.round(gia) + "%";
+    if (t >= 2) ket = "<b>Hiếm thật: mỗi tin có " + so(t, 1) + " người tìm.</b> Tin bán trong vài ngày, giá chốt trên giá thường. Người bán không cần hạ giá, người mua phải nhanh tay.";
+    else if (t >= 0.75) ket = "<b>Cân bằng: mỗi tin khoảng " + so(t, 1) + " người tìm.</b> Bán trong vài tuần, giá chốt quanh giá thường." + (tt === "co" && S <= 5 ? " Riêng máy này ít tin, nhưng " + (C - S) + " tin máy gần giống kéo độ hiếm xuống." : "");
+    else ket = "<b>Dư: mỗi tin chưa tới " + so(t, 1) + " người tìm.</b> Tin nằm lâu trên chợ, người bán phải bớt giá." + (S <= 5 ? " Ít tin mà vẫn dư, vì ít người cần." : "");
+  }
+  o("t23a-ket").innerHTML = ket;
+}
+function chon(id, v) {
+  o(id).querySelectorAll(".chip").forEach(function (d) { d.setAttribute("aria-pressed", d.getAttribute("data-v") === v ? "true" : "false"); });
+}
+function boMau() { o("t23a-mau").querySelectorAll(".chip").forEach(function (d) { d.setAttribute("aria-pressed", "false"); }); }
+o("t23a-mau").querySelectorAll(".chip").forEach(function (c) {
+  c.addEventListener("click", function () {
+    var m = MAU[c.getAttribute("data-v")];
+    o("t23a-s").value = m[0]; o("t23a-d").value = m[1]; tt = m[2];
+    chon("t23a-mau", c.getAttribute("data-v")); chon("t23a-tt", tt); ve();
+  });
+});
+o("t23a-tt").querySelectorAll(".chip").forEach(function (c) {
+  c.addEventListener("click", function () { tt = c.getAttribute("data-v"); chon("t23a-tt", tt); boMau(); ve(); });
+});
+o("t23a-s").addEventListener("input", function () { boMau(); ve(); });
+o("t23a-d").addEventListener("input", function () { boMau(); ve(); });
+ve();
+})();
+</script>

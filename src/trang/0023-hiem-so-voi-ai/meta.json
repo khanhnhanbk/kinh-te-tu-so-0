@@ -1,0 +1,20 @@
+{
+  "so": 23,
+  "slug": "hiem-so-voi-ai",
+  "ten": "Hiếm so với ai",
+  "cauHoi": "Làm thế nào để biết một sản phẩm hiếm hay không?",
+  "cha": "ghi-gia-hay-ib",
+  "danSo": 100,
+  "ngay": "2026-12-12",
+  "moTa": "Ít máy chưa chắc là hiếm. Đếm số người tìm mua trên mỗi tin, xem tin bán hết trong bao lâu, giá chốt cao hay thấp hơn thường, và người mua có chịu đổi sang máy khác không. Bốn chiếc máy, hai chiếc ít người bán, chỉ một chiếc hiếm thật.",
+  "goiY": [
+    "Sao hãng cố tình bán ít hàng để người ta xếp hàng?",
+    "Vé concert hết trong vài phút thì có nên mua lại giá cao không?",
+    "Mua máy hiếm để vài năm sau bán lại có lời không?"
+  ],
+  "khaiNiem": [
+    { "id": "do-cang-thi-truong", "ten": "Độ căng của thị trường", "en": "market tightness", "nghia": "Tỷ lệ giữa số người đang tìm mua và số chỗ đang bán (ở chợ việc làm: số chỗ trống trên số người tìm việc). Tỷ lệ càng cao thì bên bán càng bán nhanh và càng ít phải bớt giá (Peter Diamond, Dale Mortensen, Christopher Pissarides, Nobel 2010)." },
+    { "id": "hang-thay-the", "ten": "Hàng thay thế", "en": "substitute", "nghia": "Món hàng mà người mua chịu dùng thay cho một món khác khi món kia đắt lên hoặc hết. Món nào có nhiều hàng thay thế gần thì khó hiếm, dù số lượng của riêng nó ít." },
+    { "id": "tin-hieu-gia", "ten": "Tín hiệu giá", "en": "price signal", "nghia": "Vai trò của giá trong việc báo cho mọi người biết một thứ đang khan hiếm hơn hay bớt khan hiếm, mà không ai cần biết vì sao. Giá lên thì người dùng dè sẻn lại và người có hàng đem ra bán (Friedrich Hayek, 1945, Nobel 1974)." }
+  ]
+}
