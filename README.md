@@ -36,5 +36,6 @@ Chạy ở máy: `pnpm install`, rồi `pnpm dev`. Mỗi trang là một thư m�
 | 19 | Mua hàng hay nghe nói “p/p cao”. P/P là gì, ví dụ với điện thoại? | Máy nào đáng tiền | 18 |
 | 20 | Định chi 8 triệu, nhưng muốn đủ mạnh phải 10 triệu, còn máy p/p tốt nhất lại 12 triệu. Vậy chọn thế nào? | Hai triệu cuối cùng | 19 |
 | 21 | Đăng bài bán điện thoại cũ thì ghi giá công khai hay để “ib” tốt hơn? Nhìn từ cả người bán lẫn người mua. | Ghi giá hay “ib” | 20 |
+| 22 | Giá một ly cà phê, trà sữa được tính thế nào? Mình uống vì gặp bạn bè, vì không gian, còn nước nào cũng như nước nào. | Ly nước là vé vào | 21 |
 
 Phụ lục: [Thuật ngữ](https://khanhnhanbk.github.io/kinh-te-tu-so-0/thuat-ngu/), tự gom mọi khái niệm của các trang.

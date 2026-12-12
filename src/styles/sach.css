@@ -435,3 +435,14 @@ strong[id^="kn-"]:target { outline: none; background: var(--vang-nen); box-shado
 .muc-luc .phu-luc { margin: 0.5rem 0 0; padding-top: 0.5rem; border-top: 1px solid var(--vien); }
 .muc-luc .phu-luc a { grid-template-columns: 2.2rem 1fr; }
 .the-kn .kn-phu-luc { margin-left: 0.9rem; color: var(--muc-nhat); }
+/* Trang 22: thanh chồng chia giá một ly; vạch dọc là giá ly, phần đỏ vượt vạch là quán bù */
+.ly-chong { position: relative; display: flex; height: 1.6rem; background: var(--giay); border-radius: 6px; overflow: hidden; margin: 0.75rem 0 0.4rem; }
+.ly-chong i { display: block; height: 100%; transition: width .35s cubic-bezier(.2,.7,.3,1); }
+.ly-chong .nl { background: var(--bien); }
+.ly-chong .ghe { background: var(--vang); }
+.ly-chong .loi { background: var(--muc-nhat); opacity: 0.45; }
+.ly-chong .bu { background: #c0504d; }
+.ly-chong .vach { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--muc); transition: left .35s; }
+.chu-giai-ly { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; font-family: var(--chu-nhan); font-size: 0.8rem; color: var(--muc-nhat); }
+.chu-giai-ly span { white-space: nowrap; }
+.chu-giai-ly i { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 2px; margin-right: 0.3rem; vertical-align: -0.05rem; }

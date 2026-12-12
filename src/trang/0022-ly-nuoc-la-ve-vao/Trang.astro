@@ -1,0 +1,144 @@
+---
+// Trang 22: Ly nước là vé vào. Câu hỏi, số dân, trang cha nằm ở meta.json cùng thư mục.
+import KN from '../../components/KN.astro';
+---
+
+  <p class="dan-nhap">Cảm giác của bạn khớp với sổ sách của quán. Phần nước trong ly thường chỉ chiếm từ một phần năm đến một phần ba giá. Phần lớn còn lại trả cho chỗ ngồi: tiền thuê mặt bằng, người pha chế, điện, máy lạnh, chia theo thời gian khách ngồi. Bạn đang thuê một góc để gặp bạn bè, còn ly nước là vé vào cửa.</p>
+
+  <h2>Bạn mua cả một gói, không chỉ ly nước</h2>
+  <p>Nhà kinh tế Kelvin Lancaster (1966) đề xuất một cách nhìn: người mua không muốn bản thân món hàng, mà muốn các đặc tính nó mang theo. Đó là cách nhìn <strong id="kn-goi-dac-tinh">món hàng là gói đặc tính</strong> <em class="tn">(characteristics approach)</em>. Ly cà phê ở quán là một gói gồm vị cà phê, một cái ghế, máy lạnh, wifi, khung cảnh, và một cái cớ để rủ bạn bè ra ngồi. Với bạn, vị gần như không đổi giữa các quán, nên bạn chọn quán theo những đặc tính còn lại.</p>
+  <p>Gary Becker (1965, giải Nobel kinh tế 1992) đi thêm một bước. Theo ông, thứ một người thật sự muốn, như một buổi chiều vui với bạn bè, không bán sẵn ở chợ. Mỗi người tự “làm ra” nó bằng cách ghép hàng mua ngoài chợ với thời gian của chính mình. Ly nước ở quán là một nguyên liệu, hai tiếng của bạn và bạn bè là nguyên liệu kia.</p>
+
+  <h2>Tiền một ly đi đâu</h2>
+  <p>Chủ quán chia khoản chi làm hai loại. Cà phê, sữa, đá, ly nhựa là <strong id="kn-chi-phi-bien-doi">chi phí biến đổi</strong> <em class="tn">(variable cost)</em>: bán thêm một ly thì tốn thêm một phần. Tiền thuê mặt bằng, lương nhân viên, máy pha, điện là <strong id="kn-chi-phi-co-dinh">chi phí cố định</strong> <em class="tn">(fixed cost)</em>: quán vắng hay đông thì cuối tháng vẫn phải trả chừng ấy. Với quán có chỗ ngồi, phần cố định gần như là tiền giữ ghế, nên chia nó theo giờ khách ngồi là cách nhìn sát nhất.</p>
+  <p>B. Joseph Pine và James Gilmore (1998) dùng chính hạt cà phê để minh họa. Hạt cà phê thô cho một tách chỉ đáng 1 đến 2 xu Mỹ. Rang, xay, đóng gói bán ở siêu thị thì lên 5 đến 25 xu. Pha sẵn ở quán, rồi bán trong một khung cảnh đẹp, giá còn gấp nhiều lần nữa, dù hạt vẫn là hạt đó.</p>
+
+  <div class="thu" id="t22a">
+    <p class="nhan">Mổ một ly nước: chọn quán, kéo xem bạn ngồi bao lâu</p>
+    <div class="hanh-dong" id="t22a-quan" role="group" aria-label="Kiểu quán">
+      <button type="button" class="chip" data-v="he" aria-pressed="false">Cà phê vỉa hè, 20k</button>
+      <button type="button" class="chip" data-v="chuoi" aria-pressed="false">Quán chuỗi, 50k</button>
+      <button type="button" class="chip" data-v="view" aria-pressed="true">Quán sân vườn, 65k</button>
+    </div>
+    <div class="thanh">
+      <label for="t22a-gio"><span>Bạn ngồi bao lâu</span><output id="t22a-ra-gio">2 giờ</output></label>
+      <input type="range" id="t22a-gio" min="0.25" max="4" step="0.25" value="2">
+    </div>
+    <div class="ly-chong" aria-hidden="true"><i class="nl" id="t22a-c-nl"></i><i class="ghe" id="t22a-c-ghe"></i><i class="loi" id="t22a-c-loi"></i><i class="bu" id="t22a-c-bu"></i><b class="vach" id="t22a-vach"></b></div>
+    <p class="chu-giai-ly"><span><i style="background:var(--bien)"></i>Nguyên liệu</span><span><i style="background:var(--vang)"></i>Chỗ ngồi bạn dùng</span><span><i style="background:var(--muc-nhat);opacity:.45"></i>Quán lời</span><span><i style="background:#c0504d"></i>Quán bù</span><span>Vạch dọc: giá ly</span></p>
+    <div class="do bon doc" aria-live="polite">
+      <div><b id="t22a-nl">13k</b><span>nguyên liệu</span></div>
+      <div><b id="t22a-ghe">39,7k</b><span>chỗ ngồi</span></div>
+      <div class="vang-chu"><b id="t22a-loi">12,3k</b><span id="t22a-loi-nhan">quán lời</span></div>
+      <div><b id="t22a-gio-tra">32,5k</b><span>mỗi giờ</span></div>
+    </div>
+    <p class="ket-luan" id="t22a-ket" aria-live="polite"></p>
+  </div>
+  <p class="chu-nho">Mô hình, các số là giả định để thấy cơ chế, không phải sổ sách của quán nào. “K” là nghìn đồng. Mỗi quán mở 15 giờ một ngày, 30 ngày một tháng. Vỉa hè: 20 ghế, thuê chỗ 6 triệu, hai người làm 14 triệu, điện nước và đồ dùng 3 triệu một tháng, ghế kín trung bình một nửa thời gian, nguyên liệu 7k một ly. Quán chuỗi: 60 ghế, mặt bằng 80 triệu, mười nhân viên 80 triệu, điện và máy 30 triệu, ghế kín 40%, nguyên liệu 12k. Quán sân vườn: 80 ghế, mặt bằng 120 triệu, mười hai nhân viên 96 triệu, điện và máy 34 triệu, ghế kín 35%, nguyên liệu 13k. Chỗ ngồi mỗi giờ = tổng chi phí cố định một tháng chia cho số giờ ghế có khách. Ví dụ quán sân vườn: 250 triệu chia cho 80 × 15 × 30 × 35% = 12.600 giờ, ra khoảng 19,8k một giờ.</p>
+
+  <h2>Đọc kết quả</h2>
+  <p><b>Nước gần như như nhau, chỗ ngồi thì không.</b> Nguyên liệu chỉ chênh từ 7 nghìn ở vỉa hè lên 13 nghìn ở quán sân vườn, trong khi giá chênh từ 20 nghìn lên 65 nghìn. Nguyên liệu chiếm 35% giá ly vỉa hè nhưng chỉ 20% giá ly sân vườn. Phần chênh còn lại trả cho mặt bằng rộng, nhiều người phục vụ và máy lạnh.</p>
+  <p><b>Giá ly tính cho khách trung bình.</b> Quán sân vườn với khách ngồi hai tiếng thì lời khoảng 12 nghìn. Ngồi quá khoảng 2 tiếng 40 phút thì chỗ ngồi bạn dùng đã vượt phần quán còn lại sau nguyên liệu, và quán bắt đầu bù tiền cho bạn. Ngồi bốn tiếng thì quán bù khoảng 27 nghìn. Quán vẫn sống được vì có người ghé nửa tiếng rồi đi, trả dư phần chỗ ngồi để bù cho người ngồi lâu. Vì vậy có quán giới hạn giờ ngồi hoặc tính thêm khi ngồi quá lâu, nhất là giờ đông.</p>
+  <p><b>Với bạn, giá thật là giá mỗi giờ.</b> Ly 65 nghìn ngồi hai tiếng là 32,5 nghìn một giờ có chỗ mát, có ghế, có người dọn, cho cả nhóm bạn. Ít nơi trong thành phố cho thuê một góc như vậy với giá đó.</p>
+
+  <h2>Mặt bằng đắt làm ly đắt, hay ngược lại?</h2>
+  <p>Nghe thì tưởng chủ quán cộng chi phí rồi cộng lời là ra giá. Nhưng hai trăm năm trước, David Ricardo (1817) đã chỉ ra chiều ngược lại cho ruộng lúa mì: lúa không đắt vì phải trả tiền thuê ruộng, mà tiền thuê ruộng cao vì lúa đắt (mình dịch thoáng). Khoản trả cho một thứ có hạn, không làm thêm được, như ruộng tốt hay góc phố đẹp, gọi là <strong id="kn-dia-to">địa tô</strong> <em class="tn">(economic rent)</em>.</p>
+  <p>Một góc phố có hồ, có cây, chỉ có một. Khách chịu trả nhiều để ngồi đó, nên chủ quán nào cũng muốn thuê, và họ tranh nhau đẩy giá thuê lên đến gần hết phần lời. Giá ly do <KN id="muc-san-long-tra">mức sẵn lòng trả</KN> của khách đặt trần. Chi phí chỉ đặt sàn: bán dưới chi phí lâu ngày thì quán đóng cửa. Đó cũng là câu trả lời đã gặp cho câu hỏi giá trị từ đâu ra: không phải từ <KN id="gia-tri-lao-dong">công sức bỏ vào</KN>, mà từ <KN id="gia-tri-chu-quan">người dùng thấy nó đáng bao nhiêu</KN>.</p>
+
+  <h2>Trả lời gọn</h2>
+  <ul class="gon">
+    <li>Giá một ly = nguyên liệu (khoảng 20–35%) + phần chỗ ngồi (mặt bằng, người làm, điện máy) chia theo giờ khách ngồi trung bình + phần lời.</li>
+    <li>Quán không định giá bằng cách cộng chi phí, mà theo mức khách chịu trả cho cả gói: vị, chỗ ngồi, không gian, cái cớ gặp nhau. Chi phí chỉ cho biết quán có trụ được không.</li>
+    <li>Cảm giác “nước nào cũng như nước nào” là đúng: thứ bạn trả nhiều nhất là chỗ ngồi. Nên so quán theo giá mỗi giờ và theo không gian, không phải theo ly.</li>
+  </ul>
+
+  <div class="cau-hoi-lon">
+    <p class="nhan">Mảnh ghép thứ hai mươi hai cho câu hỏi ngây thơ</p>
+    <p>Bạn trả quán 65 nghìn: túi bạn −65, túi quán +65, cộng lại bằng không. Nhưng chiều hôm đó có một thứ trước đó chưa có: hai tiếng ngồi với bạn bè. Nó không nằm trong túi ai, cũng không ghi trên hóa đơn nào; sổ sách chỉ thấy 65 nghìn. Theo Becker, đó là thứ mỗi người tự làm ra, từ ly nước mua ở quán và thời gian của chính mình. Vậy tiền chuyển tay thì tổng bằng không, còn thứ được làm ra nhờ cuộc chuyển tay ấy thì cộng vào đâu?</p>
+  </div>
+
+  <details class="gap">
+    <summary>Ghi nhớ và từ khóa</summary>
+    <ul class="gon">
+      <li>Một ly ở quán là gói đặc tính; với người đi gặp bạn, đặc tính đắt nhất là chỗ ngồi.</li>
+      <li>Nguyên liệu là chi phí biến đổi; mặt bằng, lương, máy là chi phí cố định, chia theo giờ ghế có khách.</li>
+      <li>Mặt bằng đẹp đắt vì khách chịu trả nhiều ở đó (địa tô), không phải ngược lại.</li>
+    </ul>
+    <div class="bang"><table>
+      <thead><tr><th>Tiếng Việt</th><th>Tiếng Anh</th><th>Nghĩa ngắn</th></tr></thead>
+      <tbody>
+        <tr><td>Món hàng là gói đặc tính</td><td>characteristics approach</td><td>Người mua trả cho các đặc tính của món hàng</td></tr>
+        <tr><td>Chi phí biến đổi</td><td>variable cost</td><td>Tăng theo từng món bán thêm</td></tr>
+        <tr><td>Chi phí cố định</td><td>fixed cost</td><td>Không đổi dù bán nhiều hay ít</td></tr>
+        <tr><td>Sản xuất trong hộ gia đình</td><td>household production</td><td>Tự làm ra thứ mình muốn bằng hàng mua và thời gian</td></tr>
+        <tr><td>Địa tô</td><td>economic rent</td><td>Khoản trả cho thứ có hạn như vị trí đẹp</td></tr>
+        <tr><td>Kinh tế trải nghiệm</td><td>experience economy</td><td>Bán khung cảnh và cảm giác, không chỉ bán hàng</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+  <details class="gap">
+    <summary>Tự kiểm tra (3 câu)</summary>
+    <p><strong>1.</strong> Hai quán mua cà phê cùng một mối, ly ở quán sân vườn đắt gấp ba ly vỉa hè. Phần chênh chủ yếu trả cho gì?</p>
+    <details class="nho-mo"><summary>Đáp án</summary><p>Trả cho chỗ ngồi: mặt bằng rộng, nhiều nhân viên, máy lạnh, khung cảnh. Phần nguyên liệu chỉ chênh vài nghìn.</p></details>
+    <p style="margin-top:1rem"><strong>2.</strong> Có khách ngồi bốn tiếng với một ly, vì sao quán vẫn không lỗ cả tháng?</p>
+    <details class="nho-mo"><summary>Đáp án</summary><p>Giá ly tính cho khách trung bình. Người ghé nửa tiếng rồi đi trả dư phần chỗ ngồi, bù cho người ngồi lâu.</p></details>
+    <p style="margin-top:1rem"><strong>3.</strong> “Mặt bằng góc hồ đắt nên cà phê ở đó đắt.” Ricardo sẽ sửa câu này thế nào?</p>
+    <details class="nho-mo"><summary>Đáp án</summary><p>Cà phê ở đó bán được giá cao vì khách chịu trả nhiều để ngồi chỗ đẹp. Các chủ quán tranh nhau thuê nên đẩy tiền thuê lên: tiền thuê cao vì ly đắt, không phải ly đắt vì tiền thuê cao.</p></details>
+  </details>
+  <details class="gap nguon">
+    <summary>Nguồn</summary>
+    <ol>
+      <li>Kelvin J. Lancaster, “A New Approach to Consumer Theory”, <em>Journal of Political Economy</em> 74(2), 1966. <a href="https://doi.org/10.1086/259131" target="_blank" rel="noopener">doi.org/10.1086/259131</a>.</li>
+      <li>Gary S. Becker, “A Theory of the Allocation of Time”, <em>The Economic Journal</em> 75(299), 1965. <a href="https://doi.org/10.2307/2228949" target="_blank" rel="noopener">doi.org/10.2307/2228949</a>. Becker nhận giải Nobel kinh tế 1992.</li>
+      <li>David Ricardo, <em>On the Principles of Political Economy and Taxation</em>, 1817, chương 2 “On Rent”. <a href="https://www.econlib.org/library/Ricardo/ricP.html" target="_blank" rel="noopener">econlib.org</a>.</li>
+      <li>B. Joseph Pine II và James H. Gilmore, “Welcome to the Experience Economy”, <em>Harvard Business Review</em>, tháng 7–8/1998, và sách <em>The Experience Economy</em> (1999), chương 1: ví dụ giá hạt cà phê. <a href="https://hbr.org/1998/07/welcome-to-the-experience-economy" target="_blank" rel="noopener">hbr.org</a>.</li>
+      <li>N. Gregory Mankiw, <em>Principles of Economics</em>, chương 13 (chi phí sản xuất: chi phí cố định và chi phí biến đổi).</li>
+      <li>Giá ly, tiền mặt bằng, lương, số ghế, tỷ lệ ghế kín và nguyên liệu ở trò chơi là giả định để minh họa.</li>
+    </ol>
+  </details>
+
+<script is:inline>
+(function () {
+function o(id) { return document.getElementById(id); }
+function so(v) { return v.toLocaleString("vi-VN", { maximumFractionDigits: 1 }); }
+function gioChu(h) { var g = Math.floor(h), p = Math.round((h - g) * 60); return (g ? g + " giờ" : "") + (g && p ? " " : "") + (p ? p + " phút" : ""); }
+
+/* Giá, nguyên liệu: nghìn đồng/ly. mb, nv, khac: triệu đồng/tháng. lap: tỷ lệ giờ ghế có khách. Mở 15 giờ × 30 ngày. */
+var QUAN = {
+  he:    { gia: 20, nl: 7,  ghe: 20, mb: 6,   nv: 14, khac: 3,  lap: 0.5 },
+  chuoi: { gia: 50, nl: 12, ghe: 60, mb: 80,  nv: 80, khac: 30, lap: 0.4 },
+  view:  { gia: 65, nl: 13, ghe: 80, mb: 120, nv: 96, khac: 34, lap: 0.35 }
+};
+var quan = "view";
+function moiGio(q) { return (q.mb + q.nv + q.khac) * 1000 / (q.ghe * 15 * 30 * q.lap); }
+function ve() {
+  var q = QUAN[quan], h = +o("t22a-gio").value, ghe = moiGio(q) * h, loi = q.gia - q.nl - ghe, hoa = (q.gia - q.nl) / moiGio(q);
+  var tong = Math.max(q.gia, q.nl + ghe);
+  o("t22a-ra-gio").textContent = gioChu(h);
+  o("t22a-c-nl").style.width = (q.nl / tong * 100) + "%";
+  o("t22a-c-ghe").style.width = (Math.min(ghe, q.gia - q.nl) / tong * 100) + "%";
+  o("t22a-c-loi").style.width = (Math.max(0, loi) / tong * 100) + "%";
+  o("t22a-c-bu").style.width = (Math.max(0, -loi) / tong * 100) + "%";
+  o("t22a-vach").style.left = "calc(" + (q.gia / tong * 100) + "% - 1px)";
+  o("t22a-nl").textContent = so(q.nl) + "k";
+  o("t22a-ghe").textContent = so(ghe) + "k";
+  o("t22a-loi").textContent = so(Math.abs(loi)) + "k";
+  o("t22a-loi-nhan").textContent = loi >= 0 ? "quán lời" : "quán bù";
+  o("t22a-gio-tra").textContent = so(q.gia / h) + "k";
+  var ket = "<b>Ly " + q.gia + "k: nguyên liệu chỉ " + Math.round(q.nl / q.gia * 100) + "% giá.</b> ";
+  ket += loi >= 0
+    ? "Ngồi " + gioChu(h) + " thì quán còn lời " + so(loi) + "k với bạn. Ngồi quá khoảng " + gioChu(Math.round(hoa * 6) / 6) + " thì quán bắt đầu bù."
+    : "Ngồi " + gioChu(h) + " là đã quá mốc khoảng " + gioChu(Math.round(hoa * 6) / 6) + ": chỗ ngồi bạn dùng đáng hơn phần quán thu được, quán bù " + so(-loi) + "k, nhờ khách ngồi ngắn gánh giúp.";
+  o("t22a-ket").innerHTML = ket;
+}
+o("t22a-quan").querySelectorAll(".chip").forEach(function (c) {
+  c.addEventListener("click", function () {
+    quan = c.getAttribute("data-v");
+    o("t22a-quan").querySelectorAll(".chip").forEach(function (d) { d.setAttribute("aria-pressed", d === c ? "true" : "false"); });
+    ve();
+  });
+});
+o("t22a-gio").addEventListener("input", ve);
+ve();
+})();
+</script>

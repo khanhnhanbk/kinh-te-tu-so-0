@@ -1,0 +1,21 @@
+{
+  "so": 22,
+  "slug": "ly-nuoc-la-ve-vao",
+  "ten": "Ly nước là vé vào",
+  "cauHoi": "Giá một ly cà phê, trà sữa được tính thế nào? Mình uống vì gặp bạn bè, vì không gian, còn nước nào cũng như nước nào.",
+  "cha": "ghi-gia-hay-ib",
+  "danSo": 100,
+  "ngay": "2026-12-12",
+  "moTa": "Mổ một ly nước ở ba kiểu quán: nguyên liệu bao nhiêu, chỗ ngồi bao nhiêu, quán lời bao nhiêu. Kéo xem ngồi bao lâu thì quán bắt đầu bù tiền cho bạn, và vì sao mặt bằng đắt là do khách, không phải ngược lại.",
+  "goiY": [
+    "Quán đông khách mà sao vẫn có quán đóng cửa?",
+    "Vì sao ly nước ở sân bay đắt gấp đôi ngoài phố?",
+    "Mở một quán cà phê thì bao lâu mới hoàn vốn?"
+  ],
+  "khaiNiem": [
+    { "id": "goi-dac-tinh", "ten": "Món hàng là gói đặc tính", "en": "characteristics approach", "nghia": "Cách nhìn coi mỗi món hàng là một gói nhiều đặc tính, như vị, chỗ ngồi, sự tiện lợi. Người mua trả tiền cho các đặc tính đó chứ không cho bản thân món hàng (Kelvin Lancaster, 1966)." },
+    { "id": "chi-phi-bien-doi", "ten": "Chi phí biến đổi", "en": "variable cost", "nghia": "Khoản chi tăng theo từng món làm thêm, như nguyên liệu và bao bì. Không bán món nào thì không tốn khoản này." },
+    { "id": "chi-phi-co-dinh", "ten": "Chi phí cố định", "en": "fixed cost", "nghia": "Khoản chi không đổi theo số hàng bán ra trong một thời gian, như tiền thuê mặt bằng, lương cố định, máy móc. Bán càng nhiều thì mỗi món gánh phần này càng ít." },
+    { "id": "dia-to", "ten": "Địa tô", "en": "economic rent", "nghia": "Khoản trả cho một thứ có hạn, không làm thêm được, như một vị trí đẹp. Nó cao vì người mua sẵn lòng trả nhiều cho thứ bán ở đó, không phải ngược lại (David Ricardo, 1817)." }
+  ]
+}
