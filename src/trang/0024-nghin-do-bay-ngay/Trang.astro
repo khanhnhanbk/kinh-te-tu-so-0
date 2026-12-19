@@ -123,7 +123,7 @@ import KN from '../../components/KN.astro';
       <li>N. Gregory Mankiw, <em>Principles of Economics</em>: chương 1 (chi phí cơ hội) và chương về hệ thống tiền tệ (thanh khoản, mức dễ đổi một tài sản ra tiền).</li>
       <li>George Akerlof, “The Market for ‘Lemons’”, <em>Quarterly Journal of Economics</em> 84(3), 1970, tr. 488–500 (thông tin bất cân xứng); Michael Spence, “Job Market Signaling”, <em>Quarterly Journal of Economics</em> 87(3), 1973, tr. 355–374 (tín hiệu chỉ đáng tin khi kẻ nói dối khó bắt chước). Cả hai nhận giải Nobel kinh tế 2001.</li>
       <li>Cảnh báo bẫy tuyển dụng “việc nhẹ, lương cao” (trả khoản nhỏ lúc đầu rồi đòi đặt cọc): Báo Văn Hóa, <a href="https://baovanhoa.vn/phap-luat/kiem-tien-tieu-tet-nguoi-lao-dong-roi-vao-ma-tran-bay-tuyen-dung-online-198014.html" target="_blank" rel="noopener">baovanhoa.vn</a>; Pháp Luật TP.HCM, <a href="https://plo.vn/bay-viec-nhe-luong-cao-canh-bao-lien-tuc-nhung-nhieu-nguoi-van-dinh-post790885.html" target="_blank" rel="noopener">plo.vn</a>. Đây là bài báo, không phải thông báo chính thức của một cơ quan.</li>
-      <li>Tỷ giá tròn 25.000 đồng một đô, 10 giờ ngủ ăn đi lại mỗi ngày, mức 40, 150 và 300 nghìn đồng một giờ, và mức 70% khi bán vội ở trò là giả định để minh họa.</li>
+      <li>Tỷ giá tròn 25.000 đồng một đô, 10 giờ ngủ ăn đi lại mỗi ngày, mức 40, 150 và 300 nghìn đồng một giờ, và mức 70% khi bán vội là giả định để minh họa.</li>
     </ol>
   </details>
 
@@ -159,7 +159,7 @@ function ve() {
     ket = "<b>Thiếu " + so(thieu, 1) + " triệu.</b> ";
     if (gio > 0) {
       var can = (MUC - td) * 1000 / gio;
-      ket += "Với " + H + " giờ mỗi ngày, mỗi giờ phải ra " + nghin(Math.round(can)) + " mới đủ" + (can > 400 ? ", vượt cả mức kỹ năng hiếm trong trò." : ", bạn mới ra " + nghin(R) + ".");
+      ket += "Với " + H + " giờ mỗi ngày, mỗi giờ phải ra " + nghin(Math.round(can)) + " mới đủ" + (can > 300 ? ", cao hơn cả mức kỹ năng hiếm (300.000 đồng)." : ", bạn mới ra " + nghin(R) + ".");
     }
     if (R < 60 && H >= 10) ket += " Giờ làm nhiều ở mức tiền thấp chỉ làm trống giờ ngủ, không làm đầy túi.";
   }
