@@ -5,7 +5,7 @@ interface Props { trang: Trang }
 const { trang } = Astro.props;
 ---
 <div class="so-dan" aria-label="Số người trên hành tinh ở trang này">
-  <b id="so-nguoi">{trang.danSo}</b><span>người trên hành tinh</span>
+  {trang.danSo != null && <><b id="so-nguoi">{trang.danSo}</b><span>người trên hành tinh</span></>}
   <span class="so-trang">Trang {trang.so}</span>
 </div>
 <p class="cau-hoi-mo">{trang.cauHoi}</p>

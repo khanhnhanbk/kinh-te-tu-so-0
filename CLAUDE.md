@@ -9,7 +9,7 @@ Dự án 100% AI code. Novian đặt câu hỏi, Claude dựng trang trả lời
 - **Lật trang bằng câu hỏi.** Mỗi trang mới trả lời đúng câu Novian hỏi. Câu hỏi ghi ở `cauHoi` trong `meta.json` (giữ nguyên ý Novian, sửa chính tả cho gọn); nó hiện ở đầu trang mới và thành nút ở cuối trang cha. Tên trang (`ten`) ngắn, không ngắt dòng lủng củng.
 - Các trang nối thành **cây**: mỗi trang có `cha` (trang mà câu hỏi được hỏi ở đó, hoặc `"bia"`). Một trang có thể có nhiều câu hỏi con. Mặc định cha là trang mới nhất Novian vừa đọc; nếu câu hỏi rõ ràng nối từ trang khác thì chọn trang đó.
 - Trang chưa có con tự hiện ô "đang chờ câu hỏi" + `goiY` (3 gợi ý).
-- Không theo lịch sử, đi từ đơn giản đến trừu tượng. `danSo` là số người trên hành tinh lúc đó.
+- Không theo lịch sử, đi từ đơn giản đến trừu tượng. `danSo` là số người trên hành tinh lúc đó; trang nói chuyện đời thật (như trang 24) đặt `"danSo": null` để ẩn.
 - Câu hỏi xuyên suốt: "+100k / −100k sao không phải tổng bằng không?" CHƯA trả lời thẳng; mỗi trang gieo thêm một mảnh trong khối `.cau-hoi-lon`.
 - Mỗi trang: ít nhất một thứ bấm/kéo được (mục tiêu "lật trang là wow"), rồi ghi nhớ + từ khóa Việt–Anh, tự kiểm tra, nguồn (gập trong `details.gap`).
 - Kiến thức chuẩn vi mô/vĩ mô, có nguồn thật; ưu tiên ý từ người đoạt Nobel kinh tế. Không bịa trích dẫn.

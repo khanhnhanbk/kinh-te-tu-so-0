@@ -8,7 +8,7 @@ export interface MetaTrang {
   ten: string;         // tên trang (h1), ngắn
   cauHoi: string;      // câu hỏi đã mở ra trang này (của người đọc)
   cha: string;         // slug trang cha, hoặc "bia"
-  danSo: number | string; // số người trên hành tinh ở trang này
+  danSo: number | string | null; // số người trên hành tinh ở trang này; null = ẩn (trang nói chuyện đời thật)
   ngay: string;        // ngày viết, YYYY-MM-DD
   moTa: string;        // một câu mô tả, dùng cho thẻ meta
   goiY?: string[];     // gợi ý câu hỏi khi trang chưa có trang con
