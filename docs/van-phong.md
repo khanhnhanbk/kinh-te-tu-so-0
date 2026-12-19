@@ -70,5 +70,6 @@ Các điều 12–19 thêm ngày 28/11/2026, sau khi Novian thấy chữ "cái m
 | 4 | Vậy cuộc sống có sống được không? | Vậy người may áo có sống được không? | 1 |
 | 2 (thẻ Nợ, đọc ở trang 6) | Lời hứa trả sau giữa hai người khác nhau. Một người tự vay chính mình thì cộng trừ triệt tiêu, không ai cho ai cái gì: nợ cần hai người. | Lời hứa trả sau: người nợ nhận trước, trả sau, còn người được nợ giữ quyền đòi. Nợ luôn cần hai người, vì một người tự vay chính mình thì cộng trừ triệt tiêu. | 11 |
 | 3, 4 (thẻ Trùng khớp nhu cầu kép) | Cái may khi tôi có thứ bạn cần và bạn có thứ tôi cần | Trường hợp may mắn khi tôi có thứ bạn cần và bạn cũng có thứ tôi cần | 12 |
+| 24 | Đồ bán gấp; đặt giá trần cho chính mình; “vượt cả mức kỹ năng hiếm trong trò” | Đồ bán vội; đặt giới hạn cho chính mình; “cao hơn cả mức kỹ năng hiếm (300.000 đồng)” | 14 (“gấp” đọc thành gấp đôi, “giá trần” trùng nghĩa thuật ngữ), không nhắc “trò” như người trong cuộc |
 
 Gặp lỗi mới thì thêm một dòng vào bảng này. Nếu lỗi không thuộc điều nào ở trên thì thêm một điều mới.
