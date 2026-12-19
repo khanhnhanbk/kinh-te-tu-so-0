@@ -6,8 +6,8 @@ import KN from '../../components/KN.astro';
   <p class="dan-nhap">Khả thi, nhưng chỉ khi bạn đã có sẵn thứ để bán, vì bảy ngày không đủ để học thêm một nghề. 1.000 đô la là khoảng 25 triệu đồng (tính tròn 25.000 đồng một đô). Tiền chỉ đến từ ba nguồn: bán giờ làm của bạn, bán đồ bạn đang có, hoặc bán thứ người ta đang thiếu mà bạn có sẵn. Hai nguồn đầu có trần tính được bằng phép nhân. Khoản lớn chỉ nằm ở nguồn thứ ba.</p>
 
   <h2>Bảy ngày là một ngân sách giờ</h2>
-  <p>Bảy ngày có 168 giờ. Mỗi ngày ngủ, ăn và đi lại khoảng 10 giờ (giả định; ngủ ít hơn thì có thêm giờ, nhưng bạn trả bằng sức khỏe), nên còn khoảng 98 giờ trong tuần. Đó là <KN id="rang-buoc-ngan-sach">ràng buộc ngân sách</KN> của bạn, tính bằng giờ thay vì bằng tiền. Giờ nào bỏ vào việc mới thì mất đi một giờ khác, tức là <KN id="chi-phi-co-hoi">chi phí cơ hội</KN>: nếu bạn đang đi làm, giờ làm thêm lấy từ giờ ngủ hoặc giờ nghỉ.</p>
-  <p>Chia 25 triệu cho 98 giờ, mỗi giờ phải ra khoảng 255 nghìn đồng. Con số đó đứng cạnh mức lương tối thiểu giờ ở vùng I (vùng cao nhất, áp dụng từ 1/1/2026) là 25.500 đồng. Đây là mức sàn nhà nước cho người làm hợp đồng lao động, không phải mức thị trường trả cho mọi việc, nhưng nó cho thấy khoảng cách: chỉ bán giờ ở mức sàn thì phải làm 980 giờ, gần sáu tuần không ngủ.</p>
+  <p>Bảy ngày có 168 giờ. Mỗi ngày ngủ, ăn và đi lại khoảng 10 giờ (giả định; ngủ ít hơn thì có thêm giờ, nhưng bạn trả bằng sức khỏe), nên còn khoảng 98 giờ trong tuần. Đó là <KN id="rang-buoc-ngan-sach">ràng buộc ngân sách</KN> của bạn, tính bằng giờ thay vì bằng tiền. Giờ đã bỏ vào việc này thì không dùng được cho việc khác: đó là <KN id="chi-phi-co-hoi">chi phí cơ hội</KN>. Nếu bạn đang đi làm, giờ làm thêm phải lấy từ giờ ngủ hoặc giờ nghỉ.</p>
+  <p>Chia 25 triệu cho 98 giờ, mỗi giờ phải ra khoảng 255 nghìn đồng. Hãy đặt con số đó cạnh mức lương tối thiểu giờ ở vùng I (vùng cao nhất, áp dụng từ 1/1/2026): 25.500 đồng. Đây là mức sàn do nhà nước đặt cho người làm theo hợp đồng lao động, không phải mức thị trường trả cho mọi việc, nhưng nó cho thấy khoảng cách: chỉ bán giờ ở mức sàn thì phải làm 980 giờ, gần sáu tuần không ngủ.</p>
 
   <div class="thu" id="t24a">
     <p class="nhan">Gom đủ 25 triệu trong 7 ngày</p>
@@ -32,20 +32,20 @@ import KN from '../../components/KN.astro';
     <div class="do bon doc" aria-live="polite" style="margin-top:0.75rem">
       <div><b id="t24a-tg">1,4</b><span>triệu từ giờ làm</span></div>
       <div><b id="t24a-td">0</b><span>triệu từ bán đồ</span></div>
-      <div class="vang-chu"><b id="t24a-tong">1,4</b><span>triệu trên 25 triệu</span></div>
+      <div class="vang-chu"><b id="t24a-tong">1,4</b><span>triệu, cần 25</span></div>
       <div><b id="t24a-trong">6</b><span>giờ trống mỗi ngày</span></div>
     </div>
     <p class="ket-luan" id="t24a-ket" aria-live="polite"></p>
   </div>
-  <p class="chu-nho">Mô hình, các số là giả định để thấy cơ chế, không phải số đo thật. Chỉ mức 25.500 đồng là số thật (lương tối thiểu giờ vùng I); 40, 150 và 300 nghìn đồng một giờ là giả định cho ba loại việc, và việc nào cũng giả định bạn tìm đủ khách cho cả số giờ đã chọn. Tiền từ giờ làm = tiền mỗi giờ × giờ mỗi ngày × 7. Bán vội trong bảy ngày thì chỉ nhận 70% giá thị trường (giả định). Giờ trống = 24 giờ − 10 giờ ngủ, ăn, đi lại − giờ làm.</p>
+  <p class="chu-nho">Đây là mô hình; các số là giả định để thấy cơ chế, không phải số đo thật. Chỉ mức 25.500 đồng là số thật (lương tối thiểu giờ vùng I); 40, 150 và 300 nghìn đồng một giờ là giả định cho ba loại việc, và ở việc nào cũng giả định bạn tìm đủ khách cho cả số giờ đã chọn. Tiền từ giờ làm = tiền mỗi giờ × giờ mỗi ngày × 7. Bán vội trong bảy ngày thì chỉ nhận 70% giá thị trường (giả định). Giờ trống = 24 giờ − 10 giờ ngủ, ăn, đi lại − giờ làm.</p>
 
   <h2>Đọc kết quả</h2>
   <p><b>Mức sàn, làm hết sức.</b> 14 giờ mỗi ngày ở 25.500 đồng chỉ được khoảng 2,5 triệu, một phần mười mục tiêu, và bạn không còn giờ trống nào.</p>
-  <p><b>Ca thời vụ và dạy kèm.</b> Ca thời vụ 12 giờ mỗi ngày được khoảng 3,4 triệu. Dạy kèm cũng 12 giờ mỗi ngày được khoảng 12,6 triệu, một nửa mục tiêu, và với dạy kèm thì 84 giờ trong bảy ngày đã là rất nhiều học sinh.</p>
-  <p><b>Kỹ năng hiếm.</b> Ở 300 nghìn đồng một giờ, 84 giờ cho đúng khoảng 25 triệu. Nhưng con số này giả định có người chịu trả đủ mức đó cho từng giờ trong cả tuần. Tìm đủ người như vậy trong bảy ngày chính là <KN id="chi-phi-tim-kiem">chi phí tìm kiếm</KN>, và nó thường lớn hơn bản thân việc làm.</p>
+  <p><b>Ca thời vụ và dạy kèm.</b> Ca thời vụ 12 giờ mỗi ngày được khoảng 3,4 triệu. Dạy kèm cũng 12 giờ mỗi ngày được khoảng 12,6 triệu, một nửa mục tiêu. Nhưng 84 giờ dạy kèm trong bảy ngày đã là rất nhiều học sinh.</p>
+  <p><b>Kỹ năng hiếm.</b> Ở 300 nghìn đồng một giờ, 84 giờ cho ra khoảng 25 triệu. Nhưng con số này giả định có người chịu trả đủ mức đó cho từng giờ trong cả tuần. Tìm đủ người như vậy trong bảy ngày chính là <KN id="chi-phi-tim-kiem">chi phí tìm kiếm</KN>, và khoản này có thể lớn hơn cả công làm việc.</p>
   <p><b>Bán đồ.</b> Kéo thanh “Đồ bán vội” lên 30 triệu thì bạn gom được 21 triệu, nhưng đó không phải thu nhập. Phần này nói tiếp ở dưới.</p>
 
-  <h2>Ba nguồn, ba trần</h2>
+  <h2>Ba nguồn tiền</h2>
   <div class="bang"><table>
     <thead><tr><th>Nguồn</th><th>Trần</th><th>Điều kiện</th></tr></thead>
     <tbody>
@@ -56,21 +56,21 @@ import KN from '../../components/KN.astro';
   </table></div>
 
   <h3>1. Bán giờ</h3>
-  <p>Trần là phép nhân, và giờ chỉ có 168. Tiền mỗi giờ cao hay thấp tùy việc đó <KN id="khan-hiem">khan hiếm</KN> thế nào so với người cần. Người làm được việc mà ít người làm được thì giờ của họ đắt, đúng như độ căng ở trang trước. Nếu bạn đang làm công ăn lương có hợp đồng, Bộ luật Lao động 2019 (Điều 107) giới hạn giờ làm thêm ở 40 giờ mỗi tháng, và giờ làm thêm ngày thường được trả ít nhất 150% (Điều 98). Làm tự do thì không có trần pháp luật này, nhưng cơ thể vẫn có trần của nó.</p>
+  <p>Trần là phép nhân, và giờ chỉ có 168. Tiền mỗi giờ cao hay thấp tùy mức <KN id="khan-hiem">khan hiếm</KN> của việc đó so với số người cần. Người làm được việc mà ít người làm được thì giờ của họ đắt, đúng như <KN id="do-cang-thi-truong">độ căng của thị trường</KN> ở trang trước. Nếu bạn đang làm công ăn lương có hợp đồng, Bộ luật Lao động 2019 (Điều 107) giới hạn giờ làm thêm ở 40 giờ mỗi tháng, và giờ làm thêm ngày thường được trả ít nhất 150% lương giờ bình thường (Điều 98). Làm tự do thì không có trần pháp luật này, nhưng cơ thể vẫn có trần của nó.</p>
 
   <h3>2. Bán đồ: đổi dạng, chưa phải kiếm</h3>
-  <p>Hai con số hay bị gộp làm một: số bạn <em>có</em> và số bạn <em>nhận thêm</em>. Số bạn có tại một lúc, như tiền trong ví hay chiếc máy ảnh trong tủ, gọi là <strong id="kn-dong-va-kho">kho</strong>. Số nhận thêm trong một khoảng thời gian, như lương mỗi tuần, gọi là <strong>dòng</strong>. Cặp này là <strong>dòng và kho</strong> <em class="tn">(flow and stock)</em>, nhà kinh tế Irving Fisher (1906) tách rõ ra. Bán chiếc máy ảnh làm kho tiền mặt tăng và kho đồ giảm, còn tổng của bạn không tăng.</p>
-  <p>Nó còn hơi giảm. Bán trong bảy ngày thì bạn không có thời gian chờ đúng người trả giá cao, mà phải chốt với người đầu tiên chịu mua. Bạn là bên “dư” ở trang trước: nhiều người bán, ít người mua, nên giá chốt xuống. Một tài sản càng dễ đổi thành tiền nhanh mà không phải bớt giá thì càng có <strong id="kn-thanh-khoan">thanh khoản</strong> <em class="tn">(liquidity)</em>. Vàng và điện thoại đời mới có nhiều; tranh, đồ sưu tầm, xe độ thì ít.</p>
+  <p>Hai thứ hay bị gộp làm một: số bạn <em>có</em> và số bạn <em>nhận thêm</em>. Số bạn có tại một lúc, như tiền trong ví hay chiếc máy ảnh trong tủ, gọi là <strong>kho</strong>. Số nhận thêm trong một khoảng thời gian, như lương mỗi tuần, gọi là <strong>dòng</strong>. Nhà kinh tế người Mỹ Irving Fisher (1906) tách rõ hai thứ này; ta gọi cặp đó là <strong id="kn-dong-va-kho">dòng và kho</strong> <em class="tn">(flow and stock)</em>. Bán chiếc máy ảnh thì kho tiền mặt tăng, kho đồ giảm, còn tổng tài sản của bạn không tăng.</p>
+  <p>Tổng đó còn giảm thêm vì bán vội. Trong bảy ngày bạn không có thời gian chờ đúng người trả giá cao, mà phải chốt với người đầu tiên chịu mua. Bạn rơi vào phía “dư” như ở trang trước: nhiều người bán, ít người mua, nên giá chốt bị kéo xuống. Một tài sản càng dễ đổi thành tiền nhanh mà không phải bớt giá thì càng có <strong id="kn-thanh-khoan">thanh khoản</strong> <em class="tn">(liquidity)</em>. Vàng và điện thoại đời mới có thanh khoản cao; tranh, đồ sưu tầm và xe độ thì thấp.</p>
 
   <h3>3. Bán thứ đang thiếu mà bạn có sẵn</h3>
-  <p>Đây là nguồn duy nhất vượt được trần giờ, vì giá trả cho bạn không tính theo giờ mà theo mức thiếu. Ví dụ: một ngoại ngữ ít người giỏi, một kỹ năng khách nước ngoài cần ngay, chỗ đậu xe hay căn phòng trong tuần có sự kiện lớn. Những thứ đó chỉ dùng được nếu bạn đã có từ trước, vì làm ra chúng mất hơn bảy ngày. Và giá thật phải hỏi người vừa bán đúng thứ đó, như cách đọc giá chốt ở trang trước, đừng tin giá ghi.</p>
+  <p>Đây là nguồn duy nhất vượt được trần giờ, vì giá trả cho bạn không tính theo giờ mà theo mức thiếu. Ví dụ: một ngoại ngữ ít người giỏi, một kỹ năng khách nước ngoài cần ngay, chỗ đậu xe hay căn phòng trong tuần có sự kiện lớn. Những thứ đó chỉ dùng được nếu bạn đã có từ trước, vì làm ra chúng mất hơn bảy ngày. Còn giá thật thì hãy hỏi người vừa bán đúng thứ đó, như cách đọc giá chốt ở trang trước, đừng tin giá ghi.</p>
 
   <h2>“Bằng mọi giá” là giá bao nhiêu?</h2>
-  <p>Chữ “mọi” là chỗ nguy hiểm. Mọi giá hợp pháp vẫn có giá: giờ ngủ, sức khỏe, việc chính bạn bỏ bê, món đồ bán rẻ không lấy lại được. Hãy đặt <b>giá trần cho chính mình</b> trước khi bắt đầu: ngủ ít nhất mấy giờ, không bán món nào, không bỏ việc chính. Có trần thì bạn biết lúc nào dừng và nhận thiếu. Thiếu 10 triệu mà còn nguyên sức khỏe và việc chính thường rẻ hơn đủ 25 triệu mà mất hai thứ đó.</p>
+  <p>Chữ “mọi” là chỗ nguy hiểm. Ngay cả khi hợp pháp, “mọi giá” vẫn tốn thứ gì đó: giờ ngủ, sức khỏe, việc chính bạn bỏ bê, món đồ bán rẻ không lấy lại được. Hãy đặt <b>giới hạn cho chính mình</b> trước khi bắt đầu: ngủ ít nhất mấy giờ, không bán món nào, không bỏ việc chính. Có giới hạn thì bạn biết lúc nào dừng và chấp nhận thiếu. Thiếu 10 triệu mà còn nguyên sức khỏe và việc chính thường đỡ thiệt hơn đủ 25 triệu mà mất hai thứ đó.</p>
 
   <h2>Bẫy “việc nhẹ, lương cao”</h2>
-  <p>Một lời mời kiếm 1.000 đô trong tuần mà không đòi kỹ năng nào là lời mời ở mức 255 nghìn đồng một giờ, gấp mười lần mức sàn. Hãy hỏi: ai trả khoản này, và họ được gì? Giá cao bất thường là <KN id="tin-hieu-gia">tín hiệu giá</KN> báo có thứ khan hiếm hoặc có rủi ro. Việc thật khan hiếm thì đòi kỹ năng. Còn việc không đòi gì mà trả cao thì thường chẳng có ai trả cả.</p>
-  <p>Đây là <KN id="thong-tin-bat-can-xung">thông tin bất cân xứng</KN>: người mời biết việc đó có thật không, bạn thì không. Và lời hứa “việc nhẹ, hoa hồng cao” không tốn gì để viết, nên không phải <KN id="phat-tin-hieu">tín hiệu</KN> đáng tin. Báo chí và công an địa phương nhiều lần cảnh báo cách làm quen thuộc: trả một khoản nhỏ lúc đầu cho bạn tin, rồi đòi bạn chuyển tiền “đặt cọc”, “mở nhiệm vụ” hay “nâng cấp tài khoản”. Quy tắc gọn: <b>việc thật trả tiền cho bạn, không thu tiền của bạn.</b> Tiền ra trước tiền vào thì dừng lại. Mã OTP và số tài khoản cũng không đưa cho ai.</p>
+  <p>Lời mời kiếm 1.000 đô trong tuần mà không đòi kỹ năng nào nghĩa là trả khoảng 255 nghìn đồng một giờ, nếu bạn làm hết 98 giờ trống. Đó là gấp mười lần mức sàn. Hãy hỏi: ai trả khoản này, và họ được gì? Giá cao bất thường là <KN id="tin-hieu-gia">tín hiệu giá</KN> báo có thứ khan hiếm hoặc có rủi ro. Việc khan hiếm thật thì đòi kỹ năng. Việc không đòi gì mà trả cao thì thường không có người trả thật.</p>
+  <p>Đây là <KN id="thong-tin-bat-can-xung">thông tin bất cân xứng</KN>: người mời biết việc đó có thật không, bạn thì không. Lời hứa “việc nhẹ, hoa hồng cao” không tốn gì để viết, nên không phải <KN id="phat-tin-hieu">tín hiệu</KN> đáng tin. Báo chí và công an địa phương nhiều lần cảnh báo một cách làm quen thuộc: trả một khoản nhỏ lúc đầu để bạn tin, rồi đòi bạn chuyển tiền “đặt cọc”, “mở nhiệm vụ” hay “nâng cấp tài khoản”. Quy tắc gọn: <b>việc thật trả tiền cho bạn, không thu tiền của bạn.</b> Tiền ra trước tiền vào thì dừng lại. Mã OTP thì không bao giờ đưa cho ai; số tài khoản chỉ đưa cho nơi bạn đã kiểm là có thật.</p>
 
   <h2>Trả lời gọn</h2>
   <ul class="gon">
@@ -78,7 +78,7 @@ import KN from '../../components/KN.astro';
     <li>Bán giờ ở mức sàn (25.500 đồng) không bao giờ đủ. Chỉ việc trả 250–300 nghìn đồng một giờ mới đủ, mà việc đó cần kỹ năng bạn đã có và khách bạn đã tìm được.</li>
     <li>Bán đồ gom được tiền mặt nhưng không phải thu nhập, và bán vội thì mất khoảng 30% giá.</li>
     <li>Ngày đầu, liệt kê ba thứ: giờ trống, đồ bán được và thứ bạn có mà người khác đang thiếu. Sáu ngày còn lại chỉ bán những thứ đó.</li>
-    <li>Đặt giá trần cho chính mình (giờ ngủ, việc chính) và nhận thiếu nếu chạm trần.</li>
+    <li>Đặt giới hạn cho chính mình (giờ ngủ, việc chính) và chấp nhận thiếu nếu chạm giới hạn.</li>
     <li>Việc đòi tiền trước, hứa lương gấp mười mức thường mà không cần kỹ năng, là bẫy.</li>
   </ul>
 
@@ -100,7 +100,7 @@ import KN from '../../components/KN.astro';
         <tr><td>Dòng và kho</td><td>flow and stock</td><td>Số thêm theo thời gian và số đang có</td></tr>
         <tr><td>Thanh khoản</td><td>liquidity</td><td>Mức dễ đổi ra tiền mặt mà không bớt giá</td></tr>
         <tr><td>Ràng buộc ngân sách</td><td>budget constraint</td><td>Giới hạn, ở đây là giới hạn giờ</td></tr>
-        <tr><td>Chi phí cơ hội</td><td>opportunity cost</td><td>Thứ bỏ đi khi chọn việc này</td></tr>
+        <tr><td>Chi phí cơ hội</td><td>opportunity cost</td><td>Thứ phải bỏ khi chọn việc này</td></tr>
         <tr><td>Thông tin bất cân xứng</td><td>asymmetric information</td><td>Một bên biết nhiều hơn bên kia</td></tr>
       </tbody>
     </table></div>
@@ -112,7 +112,7 @@ import KN from '../../components/KN.astro';
     <p style="margin-top:1rem"><strong>2.</strong> Bạn bán chiếc máy ảnh giá thị trường 20 triệu với giá 14 triệu trong ba ngày. Bạn vừa “kiếm” được 14 triệu chưa?</p>
     <details class="nho-mo"><summary>Đáp án</summary><p>Chưa. Kho đồ giảm 20 triệu, kho tiền mặt tăng 14 triệu: bạn chỉ đổi dạng, và chịu thiệt 6 triệu vì bán vội. Thu nhập mới chỉ tính từ tiền công hay tiền bán thứ bạn làm ra.</p></details>
     <p style="margin-top:1rem"><strong>3.</strong> Một tin hứa 1.000 đô mỗi tuần cho việc nhẹ nhưng đòi 2 triệu đặt cọc. Vì sao đáng nghi?</p>
-    <details class="nho-mo"><summary>Đáp án</summary><p>Việc thật trả tiền cho bạn chứ không thu tiền của bạn. Lời hứa không tốn gì để viết, còn mức trả gấp mười lần mức thường mà không đòi kỹ năng thì không có ai trả thật.</p></details>
+    <details class="nho-mo"><summary>Đáp án</summary><p>Việc thật trả tiền cho bạn chứ không thu tiền của bạn. Lời hứa không tốn gì để viết, còn mức trả gấp mười lần mức thường mà không đòi kỹ năng thì hiếm khi có người trả thật.</p></details>
   </details>
   <details class="gap nguon">
     <summary>Nguồn</summary>
@@ -123,7 +123,7 @@ import KN from '../../components/KN.astro';
       <li>N. Gregory Mankiw, <em>Principles of Economics</em>: chương 1 (chi phí cơ hội) và chương về hệ thống tiền tệ (thanh khoản, mức dễ đổi một tài sản ra tiền).</li>
       <li>George Akerlof, “The Market for ‘Lemons’”, <em>Quarterly Journal of Economics</em> 84(3), 1970, tr. 488–500 (thông tin bất cân xứng); Michael Spence, “Job Market Signaling”, <em>Quarterly Journal of Economics</em> 87(3), 1973, tr. 355–374 (tín hiệu chỉ đáng tin khi kẻ nói dối khó bắt chước). Cả hai nhận giải Nobel kinh tế 2001.</li>
       <li>Cảnh báo bẫy tuyển dụng “việc nhẹ, lương cao” (trả khoản nhỏ lúc đầu rồi đòi đặt cọc): Báo Văn Hóa, <a href="https://baovanhoa.vn/phap-luat/kiem-tien-tieu-tet-nguoi-lao-dong-roi-vao-ma-tran-bay-tuyen-dung-online-198014.html" target="_blank" rel="noopener">baovanhoa.vn</a>; Pháp Luật TP.HCM, <a href="https://plo.vn/bay-viec-nhe-luong-cao-canh-bao-lien-tuc-nhung-nhieu-nguoi-van-dinh-post790885.html" target="_blank" rel="noopener">plo.vn</a>. Đây là bài báo, không phải thông báo chính thức của một cơ quan.</li>
-      <li>Tỷ giá tròn 25.000 đồng một đô, 10 giờ ngủ ăn đi lại mỗi ngày, mức 40, 150 và 300 nghìn đồng một giờ, và mức 70% khi bán vội ở trò là giả định để minh họa.</li>
+      <li>Tỷ giá tròn 25.000 đồng một đô, 10 giờ ngủ ăn đi lại mỗi ngày, mức 40, 150 và 300 nghìn đồng một giờ, và mức 70% khi bán vội là giả định để minh họa.</li>
     </ol>
   </details>
 
@@ -151,17 +151,17 @@ function ve() {
     ket = "<b>Đủ: " + so(tong, 1) + " triệu.</b> ";
     if (td > 0) ket += "Trong đó " + so(td, 1) + " triệu là đồ đổi ra tiền: kho của bạn không tăng, chỉ đổi dạng, và bạn chịu thiệt " + so(D - td, 1) + " triệu vì bán vội. ";
     if (tg > 0) ket += "Phần giờ làm là " + so(tg, 1) + " triệu, từ " + gio + " giờ làm. ";
-    if (H >= 12) ket += "Nhưng " + H + " giờ mỗi ngày chỉ để lại " + trong + " giờ cho mọi thứ khác: chạm giá trần của sức khỏe.";
-    else if (R >= 100 && gio > 0) ket += "Con số này giả định có người trả đủ " + nghin(R) + " cho từng giờ trong cả tuần; đó là điều khó nhất phải kiểm.";
+    if (H >= 12) ket += "Nhưng " + H + " giờ mỗi ngày chỉ để lại " + trong + " giờ cho mọi thứ khác: chạm giới hạn sức khỏe.";
+    else if (R >= 100 && gio > 0) ket += "Con số này giả định có người trả đủ " + nghin(R) + " cho từng giờ trong cả tuần; đó là điều khó kiểm nhất.";
   } else if (!gio && !D) {
-    ket = "<b>Chưa có gì để bán.</b> Không giờ làm và không đồ bán thì tiền thu là 0. Kéo một thanh lên.";
+    ket = "<b>Chưa có gì để bán.</b> Không làm giờ nào và không bán đồ thì tiền thu bằng 0. Hãy kéo một thanh.";
   } else {
     ket = "<b>Thiếu " + so(thieu, 1) + " triệu.</b> ";
     if (gio > 0) {
       var can = (MUC - td) * 1000 / gio;
-      ket += "Với " + H + " giờ mỗi ngày, mỗi giờ phải ra " + nghin(Math.round(can)) + " mới đủ" + (can > 400 ? ", vượt cả mức kỹ năng hiếm trong trò." : ", bạn mới ra " + nghin(R) + ".");
+      ket += "Với " + H + " giờ mỗi ngày, mỗi giờ phải ra " + nghin(Math.round(can)) + " mới đủ" + (can > 300 ? ", cao hơn cả mức kỹ năng hiếm (300.000 đồng)." : ", bạn mới ra " + nghin(R) + ".");
     }
-    if (R < 60 && H >= 10) ket += " Giờ làm nhiều ở mức tiền thấp chỉ làm trống giờ ngủ, không làm đầy túi.";
+    if (R < 60 && H >= 10) ket += " Giờ làm nhiều ở mức tiền thấp chỉ làm cạn giờ ngủ, không làm đầy túi.";
   }
   o("t24a-ket").innerHTML = ket;
 }
