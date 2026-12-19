@@ -31,6 +31,7 @@ Các điều 12–19 thêm ngày 28/11/2026, sau khi Novian thấy chữ "cái m
 - "Cái may khi tôi có thứ bạn cần" ✗ → "Trường hợp may mắn khi tôi có thứ bạn cần" ✓
 - "Cái làm người ta chịu bỏ công" ✗ → "Điều khiến người ta chịu bỏ công" ✓
 - "đáp ứng được cái cần đó" ✗ → "đáp ứng được nhu cầu đó" ✓
+- Ngoại lệ Novian chốt 19/12/2026: giữ "cái ăn" (thức ăn, như "kiếm cái ăn") ở trang 4 và 10; đừng đổi khi rà.
 
 **13. `nghia` mở bằng một danh từ đầu (tình trạng, việc, mức, số, lợi thế…), không mở bằng "Khi…", "Có bao nhiêu…", "Một món… tới mức nào".** Đây là thẻ định nghĩa, phải trả lời được câu "X là gì?".
 - "Khan hiếm: Khi thứ người ta muốn nhiều hơn thứ đang có" ✗ → "Tình trạng thứ người ta muốn nhiều hơn thứ đang có" ✓
