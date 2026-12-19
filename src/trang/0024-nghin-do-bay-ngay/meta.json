@@ -1,0 +1,19 @@
+{
+  "so": 24,
+  "slug": "nghin-do-bay-ngay",
+  "ten": "1.000 đô trong 7 ngày",
+  "cauHoi": "Làm sao kiếm được 1.000 đô la trong 7 ngày ở TP.HCM, bằng mọi giá nhưng phải hợp pháp?",
+  "cha": "hiem-so-voi-ai",
+  "danSo": 100,
+  "ngay": "2026-12-19",
+  "moTa": "1.000 đô la là khoảng 25 triệu đồng, mà bảy ngày chỉ có 168 giờ. Kéo số giờ, mức tiền mỗi giờ và số đồ bán gấp để xem khi nào đủ, vì sao bán đồ chưa phải là kiếm, và vì sao việc nhẹ lương cao đòi tiền trước gần như chắc chắn là bẫy.",
+  "goiY": [
+    "Sao cùng một giờ làm mà có nghề trả gấp mười nghề khác?",
+    "Vay nóng hay ứng lương để đủ tiền gấp thì có đáng không?",
+    "Bán đồ cũ gấp thì bán lúc nào, ở đâu được giá nhất?"
+  ],
+  "khaiNiem": [
+    { "id": "dong-va-kho", "ten": "Dòng và kho", "en": "flow and stock", "nghia": "Hai cách đo của cải. Kho là số có tại một thời điểm, như tiền trong ví hay đồ trong nhà. Dòng là số thêm vào trong một khoảng thời gian, như lương mỗi tuần. Đổi một món trong kho thành tiền chỉ đổi dạng của kho, chưa tạo ra dòng nào (Irving Fisher, 1906)." },
+    { "id": "thanh-khoan", "ten": "Thanh khoản", "en": "liquidity", "nghia": "Mức dễ đổi một tài sản thành tiền mặt nhanh mà không phải bớt giá. Tiền mặt thanh khoản nhất; món càng ít người cần hoặc càng khó định giá thì càng phải bớt nhiều khi bán gấp." }
+  ]
+}
