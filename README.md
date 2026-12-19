@@ -38,5 +38,6 @@ Chạy ở máy: `pnpm install`, rồi `pnpm dev`. Mỗi trang là một thư m�
 | 21 | Đăng bài bán điện thoại cũ thì ghi giá công khai hay để “ib” tốt hơn? Nhìn từ cả người bán lẫn người mua. | Ghi giá hay “ib” | 20 |
 | 22 | Giá một ly cà phê, trà sữa được tính thế nào? Mình uống vì gặp bạn bè, vì không gian, còn nước nào cũng như nước nào. | Ly nước là vé vào | 21 |
 | 23 | Làm thế nào để biết một sản phẩm hiếm hay không? | Hiếm so với ai | 21 |
+| 24 | Làm sao kiếm được 1.000 đô la trong 7 ngày ở TP.HCM, bằng mọi giá nhưng phải hợp pháp? | 1.000 đô trong 7 ngày | 23 |
 
 Phụ lục: [Thuật ngữ](https://khanhnhanbk.github.io/kinh-te-tu-so-0/thuat-ngu/), tự gom mọi khái niệm của các trang.
