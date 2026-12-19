@@ -14,7 +14,7 @@
   ],
   "khaiNiem": [
     { "id": "nhu-cau-vong", "ten": "Nhu cầu vòng tròn", "en": "cycle of wants", "nghia": "Tình huống mỗi người cần đồ của người kế tiếp trong một vòng, như An cần đồ của Bình, Bình cần của Chi, Chi cần của An. Không cặp nào tự đổi thẳng được, dù cả ba đều có thứ người khác cần (Kiyotaki và Wright, 1989)." },
-    { "id": "gia-tuong-doi", "ten": "Giá tương đối", "en": "relative price", "nghia": "Một món đổi được bao nhiêu món khác, như 1 cá = 2 rau. Chưa cần tiền vẫn có giá tương đối." },
+    { "id": "gia-tuong-doi", "ten": "Giá tương đối", "en": "relative price", "nghia": "Số món khác mà một món đổi được, như 1 cá = 2 rau. Chưa cần tiền vẫn có giá tương đối." },
     { "id": "chenh-lech-gia", "ten": "Kinh doanh chênh lệch giá", "en": "arbitrage", "nghia": "Việc đi một vòng đổi chác rồi quay về với nhiều hơn lúc đầu, nhờ các giá không khớp nhau. Người đi vòng lời bao nhiêu thì người khác chịu thiệt bấy nhiêu." },
     { "id": "can-bang", "ten": "Trạng thái cân bằng", "en": "equilibrium", "nghia": "Trạng thái không ai muốn đổi cách làm của mình nữa: ai cần gì đã đổi được, và không còn vòng nào để ăn chênh lệch. Walras (1874) đưa ý này ra cho cả nền kinh tế; Arrow và Debreu chứng minh nó tồn tại (1954)." },
     { "id": "cho", "ten": "Chợ", "en": "market", "nghia": "Chỗ và lúc nhiều người cùng gặp nhau để đổi. Có chợ thì vòng tròn nhu cầu khép lại được trong một lần." }
