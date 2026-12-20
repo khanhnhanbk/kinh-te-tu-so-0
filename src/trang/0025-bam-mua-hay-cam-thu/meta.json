@@ -1,0 +1,20 @@
+{
+  "so": 25,
+  "slug": "bam-mua-hay-cam-thu",
+  "ten": "Bấm mua hay cầm thử",
+  "cauHoi": "Món nào mua online được, món nào phải thử tận tay? Mình hay mua đồ ăn, quần áo và đồ công nghệ.",
+  "cha": "ghi-gia-hay-ib",
+  "danSo": null,
+  "ngay": "2026-12-20",
+  "moTa": "Mỗi món hàng có phần đọc mô tả là biết, phần phải dùng mới biết và phần dùng rồi vẫn khó biết. Chọn chín món quen, bật “đã mua rồi” hay “đổi trả miễn phí” để xem khi nào bấm mua là đủ, khi nào nên cầm thử và khi nào ra tiệm cũng không giúp gì.",
+  "goiY": [
+    "Thử ở tiệm rồi về mua online cho rẻ thì có thiệt cho tiệm không?",
+    "Sao cùng một món mà trên sàn thường rẻ hơn ở tiệm?",
+    "Hàng giả trên sàn nhiều vậy thì ai chịu trách nhiệm?"
+  ],
+  "khaiNiem": [
+    { "id": "hang-tim-kiem", "ten": "Hàng tìm kiếm", "en": "search good", "nghia": "Món hàng mà người mua kiểm được chất lượng trước khi mua, chỉ bằng cách xem, đọc mô tả hay so thông số. Mua từ xa ít rủi ro, nên người mua chủ yếu so giá (Phillip Nelson, 1970)." },
+    { "id": "hang-trai-nghiem", "ten": "Hàng trải nghiệm", "en": "experience good", "nghia": "Món hàng mà người mua chỉ biết chất lượng sau khi dùng, như vị một món ăn hay độ vừa của đôi giày. Mua lại đúng món đã dùng thì phần chưa biết gần như hết (Phillip Nelson, 1970)." },
+    { "id": "hang-niem-tin", "ten": "Hàng niềm tin", "en": "credence good", "nghia": "Món hàng mà người mua khó biết chất lượng kể cả sau khi dùng, như thực phẩm chức năng hay một lần sửa xe. Người mua phải dựa vào uy tín người bán hoặc kiểm định của bên thứ ba (Michael Darby và Edi Karni, 1973)." }
+  ]
+}

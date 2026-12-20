@@ -1,0 +1,166 @@
+---
+// Trang 25: Bấm mua hay cầm thử. Câu hỏi, số dân, trang cha nằm ở meta.json cùng thư mục.
+import KN from '../../components/KN.astro';
+---
+
+  <p class="dan-nhap">Câu cần hỏi không phải “món gì”, mà là “món này có bao nhiêu phần mình kiểm được qua màn hình”. Kinh tế học chia chất lượng của một món thành ba phần: phần đọc mô tả là biết, phần phải dùng mới biết và phần dùng rồi vẫn khó biết. Phần đầu nhiều thì cứ bấm mua. Phần giữa nhiều thì cầm thử trước, hoặc mua ở nơi cho đổi trả. Phần cuối nhiều thì ra tiệm cũng không giúp gì.</p>
+
+  <h2>Ba loại hàng</h2>
+  <p>Nhà kinh tế người Mỹ Phillip Nelson (1970) để ý rằng người mua không kiểm mọi món theo cùng một cách. Có món chỉ cần nhìn và đọc: chiếc ốp lưng đúng đời máy, đúng màu là xong. Nelson gọi đó là <strong id="kn-hang-tim-kiem">hàng tìm kiếm</strong> <em class="tn">(search good)</em>, vì việc của người mua chỉ là tìm chỗ bán rẻ nhất, tức là trả <KN id="chi-phi-tim-kiem">chi phí tìm kiếm</KN>. Có món phải dùng mới biết: gói mì có hợp miệng không, đôi giày đi lâu có đau chân không. Đó là <strong id="kn-hang-trai-nghiem">hàng trải nghiệm</strong> <em class="tn">(experience good)</em>.</p>
+  <p>Ba năm sau, hai nhà kinh tế Michael Darby và Edi Karni (1973) thêm loại thứ ba: món mà dùng rồi vẫn khó biết. Uống thực phẩm chức năng ba tháng thấy khỏe hơn, bạn vẫn không biết là nhờ viên thuốc hay nhờ ngủ đủ. Họ gọi đó là <strong id="kn-hang-niem-tin">hàng niềm tin</strong> <em class="tn">(credence good)</em>, vì người mua chỉ còn cách tin người bán hoặc tin một bên kiểm định. Đây là <KN id="thong-tin-bat-can-xung">thông tin bất cân xứng</KN> kéo dài mãi, không hết sau khi mua.</p>
+
+  <div class="thu" id="t25a">
+    <p class="nhan">Cân một món trước khi bấm mua</p>
+    <div class="hanh-dong" id="t25a-mon" role="group" aria-label="Chọn món hàng">
+      <button type="button" class="chip" data-m="dien-thoai" aria-pressed="false">Điện thoại</button>
+      <button type="button" class="chip" data-m="sac" aria-pressed="false">Sạc dự phòng</button>
+      <button type="button" class="chip" data-m="tai-nghe" aria-pressed="false">Tai nghe</button>
+      <button type="button" class="chip" data-m="ao" aria-pressed="true">Áo thun</button>
+      <button type="button" class="chip" data-m="jean" aria-pressed="false">Quần jean</button>
+      <button type="button" class="chip" data-m="giay" aria-pressed="false">Giày</button>
+      <button type="button" class="chip" data-m="mi" aria-pressed="false">Mì gói</button>
+      <button type="button" class="chip" data-m="rau" aria-pressed="false">Rau, thịt tươi</button>
+      <button type="button" class="chip" data-m="tpcn" aria-pressed="false">Thực phẩm chức năng</button>
+    </div>
+    <div class="thanh-ngang ba" style="margin-top:0.9rem" aria-hidden="true"><i class="xanh" id="t25a-bs"></i><i id="t25a-be"></i><i class="mat" id="t25a-bc"></i></div>
+    <p class="chu-giai"><span><i class="dau chi"></i>đọc mô tả là biết</span><span><i class="dau an"></i>phải dùng mới biết</span><span><i class="dau mat"></i>dùng rồi vẫn khó biết</span></p>
+    <ul class="dk" style="margin-top:0.75rem">
+      <li><button type="button" id="t25a-quen" aria-pressed="false"><span class="den"></span>Đã mua đúng món này rồi (cùng hãng, cùng loại, cùng size)</button></li>
+      <li><button type="button" id="t25a-doi" aria-pressed="false"><span class="den"></span>Chỗ bán cho đổi trả miễn phí</button></li>
+    </ul>
+    <div class="do" aria-live="polite" style="margin-top:0.75rem">
+      <div><b id="t25a-s">40%</b><span>đọc mô tả là biết</span></div>
+      <div class="vang-chu"><b id="t25a-e">55%</b><span>phải dùng mới biết</span></div>
+      <div><b id="t25a-c">5%</b><span>dùng rồi vẫn khó biết</span></div>
+    </div>
+    <p class="ket-luan" id="t25a-ket" aria-live="polite"></p>
+    <ul class="dac-tinh" id="t25a-dt"></ul>
+  </div>
+  <p class="chu-nho">Đây là mô hình; các số là giả định để thấy cơ chế, không phải số đo thật. Mình ước ba con số của mỗi món bằng cách liệt kê những đặc tính người mua hay quan tâm (danh sách cuối khung, số bên phải là phần của mỗi đặc tính), cho mỗi đặc tính một phần của 100 theo mức quan trọng, rồi xếp nó vào một trong ba nhóm. Bạn quan tâm thứ khác thì số của bạn sẽ khác. “Đã mua rồi”: bạn đã biết 80% phần phải dùng mới biết từ lần trước, phần đó chuyển sang “đọc mô tả là biết”; phần dùng rồi vẫn khó biết thì không đổi. Rủi ro khi mua online = phần phải dùng mới biết, nhân 0,4 nếu được đổi trả miễn phí (vì bạn vẫn tốn công gói hàng gửi trả). Rủi ro dưới 20%: mua online được; 20–40%: được, nhưng chấp nhận có lần sai; trên 40%: nên thử trước.</p>
+
+  <h2>Đọc kết quả</h2>
+  <p><b>Áo thun.</b> Mua lần đầu, hơn một nửa chất lượng nằm ở phần phải mặc mới biết: size có vừa không, vải có mát không. Bật “Đã mua đúng món này rồi” thì phần đó chỉ còn 11%, vì bạn đã mặc rồi. Nelson chỉ ra đúng điều này: mua lại nhiều lần biến hàng trải nghiệm thành gần như hàng tìm kiếm. Vì vậy món cơ bản, đúng hãng quen, đúng size cũ thì mua online gần như không sai.</p>
+  <p><b>Quần jean và giày.</b> Phần phải thử chiếm 70–75%, vì size mỗi hãng một khác và độ vừa không đọc được. Lần đầu mua hãng lạ thì nên thử.</p>
+  <p><b>Đổi trả miễn phí.</b> Bật nút này với quần jean thì lời khuyên đổi sang “mua online được”, dù bạn không biết thêm gì về chiếc quần. Đổi trả chỉ chuyển rủi ro sang chỗ bán: nếu không vừa, chỗ bán chịu phí gửi về. Chỗ bán hàng đúng mô tả ít bị trả lại nên dám làm vậy; chỗ bán hàng kém sẽ lỗ vì bị trả liên tục. Lời hứa đổi trả vì thế là một cách <KN id="phat-tin-hieu">phát tín hiệu</KN> đáng tin.</p>
+  <p><b>Sạc dự phòng và thực phẩm chức năng.</b> Ra tiệm cầm thử cũng không biết dung lượng pin thật hay viên thuốc có tác dụng không. Với phần này, đi tiệm hay mua online đều như nhau. Điều đáng làm là chọn nơi bán chính hãng, xem chứng nhận hoặc kết quả kiểm nghiệm của một bên thứ ba và nghi ngờ món rẻ bất thường.</p>
+  <p><b>Rau, thịt tươi.</b> Ra chợ thì bạn nhìn được độ tươi tận mắt, nên phần đó thử được. Dư lượng thuốc và nguồn gốc thì đứng ở chợ cũng không thấy. Mua online đồ tươi là đổi việc tự chọn lấy niềm tin vào người bán.</p>
+
+  <h2>Một món là nhiều đặc tính</h2>
+  <p>Chiếc điện thoại không thuộc hẳn một loại. Chip, bộ nhớ và dung lượng pin là phần đọc được; cảm giác cầm và màu màn hình nhìn tận mắt là phần phải thử. Đó là cách nhìn <KN id="goi-dac-tinh">món hàng là gói đặc tính</KN>: mỗi đặc tính có thể rơi vào một nhóm khác nhau. Hai nhà nghiên cứu marketing Rajiv Lal và Miklos Sarvary (1999) gọi phần đầu là đặc tính truyền qua mạng được, phần sau là đặc tính phải chạm vào mới biết. Họ cho rằng mạng làm thay đổi chủ yếu việc mua những món mà phần thứ nhất chiếm nhiều.</p>
+  <p>Nên câu hỏi thật cho từng lần mua là: <b>thứ mình quan tâm nhất nằm ở phần nào?</b> Người chọn máy vì cấu hình chơi game có thể bấm mua ngay. Người kỹ tính về độ nặng khi cầm một tay thì nên ghé tiệm một lần, rồi mua ở đâu rẻ hơn cũng được.</p>
+
+  <h2>Khi không thử được, người mua dựa vào gì?</h2>
+  <p>Với hàng trải nghiệm, đánh giá của người mua trước là cách mượn lần thử của người khác. Nelson (1974) còn chỉ ra một điều lạ: hàng trải nghiệm thường quảng cáo nhiều hơn hàng tìm kiếm. Lý do là quảng cáo tốn tiền, và một hãng chỉ dám chi nhiều khi tin người mua sẽ quay lại. Món kém thì người ta mua một lần rồi thôi, nên quảng cáo không bao giờ hoàn vốn.</p>
+  <p>Với hàng niềm tin, ngay cả đánh giá cũng yếu, vì người viết đánh giá cũng không biết. Darby và Karni chỉ ra rằng ở loại hàng này, người bán có lợi khi bán nhiều hơn mức người mua cần, như thợ sửa xe thay luôn món chưa hỏng. Thứ duy nhất làm người bán ngại là uy tín: mất uy tín thì mất khách lâu dài.</p>
+
+  <h2>Trả lời gọn</h2>
+  <ul class="gon">
+    <li><b>Đồ công nghệ:</b> phần lớn mua online được, vì cấu hình, dung lượng và giá đều so được. Riêng tai nghe, bàn phím, chuột và cảm giác cầm máy thì nên thử. Món có pin (sạc dự phòng, pin rời) thì mua nơi chính hãng, đừng ham rẻ.</li>
+    <li><b>Quần áo:</b> món cơ bản, đúng hãng và size đã mặc thì mua online. Quần jean, giày, hãng lạ thì thử trước, hoặc chỉ mua nơi đổi trả miễn phí.</li>
+    <li><b>Đồ ăn:</b> hàng đóng gói đúng loại quen thì mua online. Đồ tươi thì mua online nếu tin người bán, ra chợ nếu muốn tự chọn độ tươi. Thực phẩm chức năng thì ở đâu cũng phải dựa vào chứng nhận và nơi bán.</li>
+    <li>Quy tắc chung: món này có cần chạm, mặc hay nếm mới biết không? Không cần thì bấm mua. Cần mà được đổi trả miễn phí thì vẫn bấm mua được. Dùng rồi vẫn không biết thì chọn người bán, đừng chọn giá.</li>
+  </ul>
+
+  <div class="cau-hoi-lon">
+    <p class="nhan">Mảnh ghép thứ hai mươi lăm cho câu hỏi ngây thơ</p>
+    <p>Bạn đặt chiếc quần jean 500 nghìn rồi gửi trả vì không vừa. Tiền về lại tài khoản: bạn +500, chỗ bán −500, rồi chỗ bán +500, bạn −500, tổng bằng không. Nhưng hai lượt shipper, hai lần đóng gói và một buổi chiều của bạn đã mất hẳn, không ai nhận được. Nếu bạn biết trước size nào vừa thì phần đó không mất. Vậy thông tin tốt hơn có làm tổng lớn lên mà không ai phải bớt đi không?</p>
+  </div>
+
+  <details class="gap">
+    <summary>Ghi nhớ và từ khóa</summary>
+    <ul class="gon">
+      <li>Chất lượng một món chia ba phần: đọc mô tả là biết, phải dùng mới biết, dùng rồi vẫn khó biết.</li>
+      <li>Mua lại đúng món đã dùng biến phần “phải dùng mới biết” thành phần đã biết.</li>
+      <li>Đổi trả miễn phí không cho bạn biết thêm, chỉ chuyển rủi ro sang chỗ bán.</li>
+      <li>Phần “dùng rồi vẫn khó biết” không giảm khi ra tiệm; chỉ uy tín và kiểm định giúp được.</li>
+    </ul>
+    <div class="bang"><table>
+      <thead><tr><th>Tiếng Việt</th><th>Tiếng Anh</th><th>Nghĩa ngắn</th></tr></thead>
+      <tbody>
+        <tr><td>Hàng tìm kiếm</td><td>search good</td><td>Xem, đọc là biết chất lượng</td></tr>
+        <tr><td>Hàng trải nghiệm</td><td>experience good</td><td>Dùng rồi mới biết</td></tr>
+        <tr><td>Hàng niềm tin</td><td>credence good</td><td>Dùng rồi vẫn khó biết</td></tr>
+        <tr><td>Món hàng là gói đặc tính</td><td>characteristics approach</td><td>Mỗi đặc tính một nhóm riêng</td></tr>
+        <tr><td>Phát tín hiệu</td><td>signaling</td><td>Bằng chứng mà kẻ nói dối khó làm theo</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+  <details class="gap">
+    <summary>Tự kiểm tra (3 câu)</summary>
+    <p><strong>1.</strong> Bạn mua online đúng loại dầu gội đã dùng hai năm. Món này với bạn gần với loại hàng nào?</p>
+    <details class="nho-mo"><summary>Đáp án</summary><p>Gần với hàng tìm kiếm. Phần “phải dùng mới biết” (mùi, độ hợp tóc) bạn đã biết từ những lần trước, nên chỉ còn việc so giá và kiểm hàng thật.</p></details>
+    <p style="margin-top:1rem"><strong>2.</strong> Một tiệm cho đổi trả giày miễn phí trong 30 ngày. Bạn có biết thêm gì về đôi giày không? Vì sao tiệm dám làm vậy?</p>
+    <details class="nho-mo"><summary>Đáp án</summary><p>Không biết thêm gì; tiệm chỉ nhận phần rủi ro thay bạn. Tiệm dám làm vì hàng đúng mô tả ít bị trả lại. Tiệm bán hàng kém mà hứa như vậy sẽ lỗ, nên lời hứa này là một tín hiệu đáng tin.</p></details>
+    <p style="margin-top:1rem"><strong>3.</strong> Vì sao ra tiệm cầm thử không giúp bạn chọn được viên thực phẩm chức năng tốt hơn?</p>
+    <details class="nho-mo"><summary>Đáp án</summary><p>Vì nó là hàng niềm tin: tác dụng thật không nhìn, không chạm, cũng không dùng thử vài ngày mà biết được. Chỉ chứng nhận, kết quả kiểm nghiệm và uy tín nơi bán giúp được.</p></details>
+  </details>
+  <details class="gap nguon">
+    <summary>Nguồn</summary>
+    <ol>
+      <li>Phillip Nelson, “Information and Consumer Behavior”, <em>Journal of Political Economy</em> 78(2), 1970, tr. 311–329: chia hàng tìm kiếm và hàng trải nghiệm; mua lặp lại làm người mua biết chất lượng.</li>
+      <li>Phillip Nelson, “Advertising as Information”, <em>Journal of Political Economy</em> 82(4), 1974, tr. 729–754: hàng trải nghiệm quảng cáo nhiều hơn; quảng cáo là tín hiệu vì chỉ hoàn vốn khi người mua quay lại.</li>
+      <li>Michael Darby và Edi Karni, “Free Competition and the Optimal Amount of Fraud”, <em>Journal of Law and Economics</em> 16(1), 1973, tr. 67–88: hàng niềm tin và động lực bán thừa của người bán.</li>
+      <li>Rajiv Lal và Miklos Sarvary, “When and How Is the Internet Likely to Decrease Price Competition?”, <em>Marketing Science</em> 18(4), 1999, tr. 485–503: đặc tính truyền qua mạng được và đặc tính phải chạm vào mới biết.</li>
+      <li>Kelvin Lancaster, “A New Approach to Consumer Theory”, <em>Journal of Political Economy</em> 74(2), 1966, tr. 132–157: món hàng là gói đặc tính.</li>
+      <li>Michael Spence, “Job Market Signaling”, <em>Quarterly Journal of Economics</em> 87(3), 1973, tr. 355–374 (Nobel kinh tế 2001): tín hiệu đáng tin khi kẻ nói dối phải trả giá đắt hơn để làm theo.</li>
+      <li>Ba con số của từng món, mức 80% đã biết khi mua lại, hệ số 0,4 khi được đổi trả và giá chiếc quần 500 nghìn đồng là giả định để minh họa.</li>
+    </ol>
+  </details>
+
+<script is:inline>
+(function () {
+function o(id) { return document.getElementById(id); }
+
+/* Mỗi món: danh sách đặc tính [tên, nhóm, phần của 100]. Nhóm: s = đọc mô tả là biết, e = phải dùng mới biết, c = dùng rồi vẫn khó biết.
+   Đã mua rồi: 80% phần e chuyển sang s. Rủi ro online = e (× 0,4 nếu đổi trả miễn phí). */
+var MON = {
+  "dien-thoai": [["Chip, RAM, bộ nhớ", "s", 25], ["Thông số camera, ảnh chụp mẫu", "s", 20], ["Dung lượng pin, sạc nhanh", "s", 15], ["Giá, bảo hành", "s", 10], ["Cảm giác cầm, nặng hay nhẹ", "e", 15], ["Màu màn hình nhìn tận mắt", "e", 10], ["Máy có bị thay linh kiện không", "c", 5]],
+  "sac": [["Dung lượng ghi trên vỏ, cổng sạc, công suất", "s", 40], ["Kích thước, cân nặng", "s", 20], ["Sạc có nhanh thật khi dùng không", "e", 10], ["Dung lượng thật và độ an toàn của pin", "c", 30]],
+  "tai-nghe": [["Thông số, chống ồn, thời lượng pin", "s", 35], ["Âm thanh có hợp tai mình không", "e", 35], ["Đeo lâu có đau tai không", "e", 25], ["Hàng chính hãng hay hàng nhái", "c", 5]],
+  "ao": [["Chất vải ghi trên nhãn, màu, giá", "s", 40], ["Size có vừa người không", "e", 30], ["Vải mặc có mát, giặt có xù không", "e", 25], ["Vải có đúng thành phần như ghi không", "c", 5]],
+  "jean": [["Màu, kiểu, giá", "s", 20], ["Vừa eo, vừa chiều dài", "e", 45], ["Mặc có lên dáng không", "e", 30], ["Vải có đúng thành phần như ghi không", "c", 5]],
+  "giay": [["Mẫu, màu, giá", "s", 25], ["Size và độ ôm chân", "e", 45], ["Đi lâu có đau chân không", "e", 25], ["Hàng chính hãng hay hàng nhái", "c", 5]],
+  "mi": [["Hãng, giá, hạn dùng, thành phần", "s", 50], ["Vị có hợp miệng không", "e", 45], ["Thành phần có đúng như ghi không", "c", 5]],
+  "rau": [["Loại, giá, khối lượng", "s", 20], ["Độ tươi, vị khi nấu", "e", 50], ["Dư lượng thuốc, nguồn gốc", "c", 30]],
+  "tpcn": [["Thành phần ghi trên hộp, giá, liều dùng", "s", 15], ["Dễ uống, có khó chịu không", "e", 10], ["Có tác dụng thật không", "c", 75]]
+};
+var TEN = { s: "đọc mô tả là biết", e: "phải dùng mới biết", c: "dùng rồi vẫn khó biết" };
+var mon = "ao";
+function bat(id) { return o(id).getAttribute("aria-pressed") === "true"; }
+function ve() {
+  var ds = MON[mon], t = { s: 0, e: 0, c: 0 };
+  ds.forEach(function (d) { t[d[1]] += d[2]; });
+  var quen = bat("t25a-quen"), doi = bat("t25a-doi");
+  var e = quen ? Math.round(t.e * 0.2) : t.e, s = t.s + (t.e - e), c = t.c;
+  o("t25a-bs").style.width = s + "%"; o("t25a-be").style.width = e + "%"; o("t25a-bc").style.width = c + "%";
+  o("t25a-s").textContent = s + "%"; o("t25a-e").textContent = e + "%"; o("t25a-c").textContent = c + "%";
+  var rui = Math.round(doi ? e * 0.4 : e), ket;
+  if (c >= 50) {
+    ket = "<b>Ra tiệm hay mua online đều như nhau.</b> " + c + "% chất lượng bạn không tự kiểm được, kể cả sau khi dùng. Hãy chọn nơi bán chính hãng và xem chứng nhận, kết quả kiểm nghiệm; đừng chọn theo giá.";
+  } else {
+    if (rui < 20) ket = "<b>Mua online được.</b> Rủi ro chỉ khoảng " + rui + "%: phần lớn chất lượng bạn đã biết trước khi bấm mua.";
+    else if (rui <= 40) ket = "<b>Mua online được, nhưng chấp nhận có lần sai.</b> Rủi ro khoảng " + rui + "%.";
+    else ket = "<b>Nên thử tận tay trước.</b> Rủi ro khoảng " + rui + "%: chừng ấy chất lượng chỉ biết khi dùng.";
+    if (doi && e >= 20) ket += " Đổi trả không làm bạn biết thêm gì; nó chỉ chuyển rủi ro sang chỗ bán, và bạn vẫn tốn công gửi trả.";
+    if (!quen && t.e >= 40) ket += " Đã mua đúng món này rồi thì bật nút đầu tiên.";
+    if (c >= 25) ket += " Riêng " + c + "% là phần dùng rồi vẫn khó biết: ra tiệm cũng không kiểm được, chỉ trông vào uy tín người bán.";
+  }
+  o("t25a-ket").innerHTML = ket;
+  o("t25a-dt").innerHTML = ds.map(function (d) {
+    var nhom = quen && d[1] === "e" ? "s" : d[1], ghi = quen && d[1] === "e" ? " (phần lớn đã biết)" : "";
+    return '<li><i class="' + nhom + '" title="' + TEN[nhom] + '"></i><span>' + d[0] + ghi + "</span><b>" + d[2] + "</b></li>";
+  }).join("");
+}
+o("t25a-mon").querySelectorAll(".chip").forEach(function (c) {
+  c.addEventListener("click", function () {
+    mon = c.getAttribute("data-m");
+    o("t25a-mon").querySelectorAll(".chip").forEach(function (d) { d.setAttribute("aria-pressed", d === c ? "true" : "false"); });
+    ve();
+  });
+});
+["t25a-quen", "t25a-doi"].forEach(function (id) {
+  o(id).addEventListener("click", function () { o(id).setAttribute("aria-pressed", bat(id) ? "false" : "true"); ve(); });
+});
+ve();
+})();
+</script>
