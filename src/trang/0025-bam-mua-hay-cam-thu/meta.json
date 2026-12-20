@@ -14,7 +14,7 @@
   ],
   "khaiNiem": [
     { "id": "hang-tim-kiem", "ten": "Hàng tìm kiếm", "en": "search good", "nghia": "Món hàng mà người mua kiểm được chất lượng trước khi mua, chỉ bằng cách xem, đọc mô tả hay so thông số. Mua từ xa ít rủi ro, nên người mua chủ yếu so giá (Phillip Nelson, 1970)." },
-    { "id": "hang-trai-nghiem", "ten": "Hàng trải nghiệm", "en": "experience good", "nghia": "Món hàng mà người mua chỉ biết chất lượng sau khi dùng, như vị một món ăn hay độ vừa của đôi giày. Mua lại đúng món đã dùng thì phần chưa biết gần như hết (Phillip Nelson, 1970)." },
+    { "id": "hang-trai-nghiem", "ten": "Hàng trải nghiệm", "en": "experience good", "nghia": "Món hàng mà người mua chỉ biết chất lượng sau khi dùng, như vị một món ăn hay độ vừa của đôi giày. Mua lại đúng món đã dùng thì phần chưa biết gần như hết, nếu món đó đồng đều giữa các lần mua (Phillip Nelson, 1970)." },
     { "id": "hang-niem-tin", "ten": "Hàng niềm tin", "en": "credence good", "nghia": "Món hàng mà người mua khó biết chất lượng kể cả sau khi dùng, như thực phẩm chức năng hay một lần sửa xe. Người mua phải dựa vào uy tín người bán hoặc kiểm định của bên thứ ba (Michael Darby và Edi Karni, 1973)." }
   ]
 }
