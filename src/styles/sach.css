@@ -446,3 +446,13 @@ strong[id^="kn-"]:target { outline: none; background: var(--vang-nen); box-shado
 .chu-giai-ly { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; font-family: var(--chu-nhan); font-size: 0.8rem; color: var(--muc-nhat); }
 .chu-giai-ly span { white-space: nowrap; }
 .chu-giai-ly i { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 2px; margin-right: 0.3rem; vertical-align: -0.05rem; }
+/* Trang 25: thanh ba phần và danh sách đặc tính */
+.thanh-ngang.ba { display: flex; }
+.thanh-ngang.ba i { flex: none; border-radius: 0; }
+.chu-giai .dau.mat { background: var(--muc-nhat); opacity: 0.45; }
+.dac-tinh { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.25rem; font-family: var(--chu-nhan); font-size: 0.85rem; }
+.dac-tinh li { display: flex; align-items: baseline; gap: 0.5rem; }
+.dac-tinh i { flex: none; width: 0.6rem; height: 0.6rem; border-radius: 50%; }
+.dac-tinh b { margin-left: auto; font-variant-numeric: tabular-nums; }
+.dac-tinh i.s { background: var(--bien); } .dac-tinh i.e { background: var(--vang); } .dac-tinh i.c { background: var(--muc-nhat); opacity: 0.45; }
+
