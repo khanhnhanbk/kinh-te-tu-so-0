@@ -1,0 +1,189 @@
+---
+// Trang 26: Lương từ đâu ra. Câu hỏi, số dân, trang cha nằm ở meta.json cùng thư mục.
+import KN from '../../components/KN.astro';
+---
+
+  <p class="dan-nhap">Lương vẫn là đổi, chỉ thêm vài bước ở giữa. Bạn đổi giờ làm lấy tiền, rồi đổi tiền lấy gạo. Người trả lương là chủ, nhưng tiền của chủ đến từ khách mua thứ cả nhóm làm ra. Còn đổi thẳng như bó rau lấy con cá thì vấp ba chỗ: người cần thứ bạn làm ra hiếm khi có thứ bạn cần, thứ bạn làm ra không cất được lâu, và trong một nhóm thì không ai chỉ ra được món nào là của riêng mình.</p>
+
+  <h2>Tiệm bánh mì bốn người</h2>
+  <p>Cô Hạnh mở một tiệm bánh mì có một lò và một quầy. Tú nướng bánh, Lan đứng quầy, Minh chạy giao. Mỗi ngày tiệm bán được 280 ổ, mỗi ổ 15 nghìn. Thử trả công cho ba người theo hai cách và xem họ sống ra sao.</p>
+
+  <div class="thu" id="t26a">
+    <p class="nhan">Trả công bằng gì?</p>
+    <div class="hanh-dong" id="t26a-chon" role="group" aria-label="Cách trả công">
+      <button type="button" class="chip" data-m="banh" aria-pressed="true">Trả bằng bánh, như đổi rau lấy cá</button>
+      <button type="button" class="chip" data-m="luong" aria-pressed="false">Trả bằng lương</button>
+    </div>
+    <div class="nguoi-lam" id="t26a-nguoi" aria-live="polite"></div>
+    <p class="ket-luan" id="t26a-ket" aria-live="polite"></p>
+  </div>
+  <p class="chu-nho">Tiệm, tên người và các con số là giả định để minh họa. Trả bằng bánh nghĩa là chia đều 280 ổ cho bốn người, kể cả cô Hạnh: mỗi người 70 ổ một ngày.</p>
+
+  <p>Ô thứ hai của mỗi người kẹt vì thiếu <KN id="trung-khop-nhu-cau-kep">trùng khớp nhu cầu kép</KN>: chủ nhà cần tiền chứ không cần bánh. Ô thứ ba kẹt vì bánh không <KN id="cat-giu-gia-tri">cất giữ giá trị</KN> được: qua một đêm là cứng. Tiền gỡ được cả hai, đúng như ở những trang về <KN id="trao-doi-gian-tiep">trao đổi gián tiếp</KN>.</p>
+  <p>Ô thứ nhất thì tiền chưa đủ gỡ. Tú nướng cả 280 ổ, nhưng không có Lan đứng quầy thì khách xếp hàng bỏ đi. Không có Minh chạy giao thì khách ở xa không mua. Sản lượng của tiệm là của cả nhóm, không tách ra được phần nào của riêng ai. Hai nhà kinh tế Armen Alchian và Harold Demsetz (1972) gọi đây là sản xuất theo nhóm <em class="tn">(team production)</em>. Đổi thẳng thì phải đếm “phần của mình”, mà phần đó không đếm được.</p>
+  <p>Lương bỏ qua việc đếm. Hai bên thỏa thuận trước: Lan làm 8 tiếng, nhận 300 nghìn, bán đắt hay ế cũng vậy. Số tiền người làm nhận để đổi lấy thời gian và công sức, thỏa thuận theo giờ, ngày hay tháng thay vì theo từng món làm ra, là <strong id="kn-tien-luong">tiền lương</strong> <em class="tn">(wage)</em>.</p>
+
+  <h2>Vậy 300 nghìn lấy từ đâu?</h2>
+  <p>Mỗi ổ bánh 15 nghìn, trừ bột, thịt, rau và gas hết 7 nghìn, tiệm còn 8 nghìn. Lương của ba người lấy từ những khoản 8 nghìn đó. Câu hỏi của cô Hạnh vì thế rất cụ thể: thuê thêm một người thì tiệm bán thêm được bao nhiêu ổ?</p>
+
+  <div class="thu" id="t26b">
+    <p class="nhan">Cô Hạnh thuê đến người thứ mấy?</p>
+    <div class="bang-gia">
+      <div class="dong-gia"><span>Số người làm</span><span class="o-so"><button type="button" class="tru" data-o="t26b-n" aria-label="Bớt">−</button><input id="t26b-n" type="number" inputmode="numeric" min="1" max="6" step="1" value="4" aria-label="Số người làm ở tiệm, kể cả cô Hạnh"><button type="button" class="cong" data-o="t26b-n" aria-label="Thêm">+</button></span><span>người, kể cả cô Hạnh</span></div>
+      <div class="dong-gia"><span>Lương một ngày</span><span class="o-so"><button type="button" class="tru" data-o="t26b-l" aria-label="Bớt">−</button><input id="t26b-l" type="number" inputmode="numeric" min="100" max="700" step="50" value="300" aria-label="Lương một ngày, nghìn đồng"><button type="button" class="cong" data-o="t26b-l" aria-label="Thêm">+</button></span><span>nghìn đồng</span></div>
+      <div class="dong-gia"><span>Mỗi ổ còn lại</span><span class="o-so"><button type="button" class="tru" data-o="t26b-c" aria-label="Bớt">−</button><input id="t26b-c" type="number" inputmode="numeric" min="3" max="14" step="1" value="8" aria-label="Tiền còn lại mỗi ổ sau khi trừ nguyên liệu, nghìn đồng"><button type="button" class="cong" data-o="t26b-c" aria-label="Thêm">+</button></span><span>nghìn, sau bột, thịt, rau, gas</span></div>
+    </div>
+    <svg class="bieu-do" id="t26b-bd" viewBox="0 0 600 270" role="img" aria-labelledby="t26b-bd-ten"><title id="t26b-bd-ten">Số tiền mỗi người thuê thêm mang về cho tiệm mỗi ngày, so với lương một ngày</title></svg>
+    <p class="chu-giai"><span><span class="dau chi"></span>người đang thuê: phần làm thêm</span><span><span class="dau an"></span>lương một ngày</span></p>
+    <div class="do" aria-live="polite" style="margin-top:0.75rem">
+      <div><b id="t26b-them">320</b><span>nghìn, người cuối mang về</span></div>
+      <div><b id="t26b-luong">300</b><span>nghìn, lương người cuối</span></div>
+      <div class="vang-chu"><b id="t26b-chu">1.340</b><span>nghìn, cô Hạnh còn</span></div>
+    </div>
+    <p class="ket-luan" id="t26b-ket" aria-live="polite"></p>
+  </div>
+  <p class="chu-nho">Giả định: cô Hạnh làm một mình bán được 100 ổ một ngày. Người thứ hai giúp bán thêm 80 ổ, người thứ ba thêm 60, rồi 40, 20, 10. Người vào sau thêm ít hơn không phải vì làm kém, mà vì tiệm chỉ có một lò, một quầy: người thứ sáu phần lớn thời gian đứng chờ lò. Cột của người thứ k = số ổ thêm × tiền còn lại mỗi ổ. “Cô Hạnh còn” = tổng số ổ × tiền còn lại − lương mọi người được thuê, chưa trừ tiền mặt bằng.</p>
+
+  <p>Số tiền một người làm thêm mang về, tức phần sản lượng tăng thêm nhờ người đó tính ra tiền, gọi là <strong id="kn-gia-tri-san-pham-bien">giá trị sản phẩm cận biên của lao động</strong> <em class="tn">(value of the marginal product of labour)</em>. Nhà kinh tế người Mỹ John Bates Clark (1899) chỉ ra rằng chủ sẽ thuê thêm người cho tới khi con số này không còn cao hơn lương. Đó là <KN id="suy-nghi-can-bien">suy nghĩ ở cận biên</KN>, chỉ khác là lần này người cân nhắc là chủ tiệm.</p>
+  <p>Vậy lương không phải tiền chủ “cho”. Nó là một phần của số tiền khách trả cho những ổ bánh mà người làm giúp bán thêm. Thử tăng tiền còn lại mỗi ổ (khách chịu trả giá cao hơn): người thứ năm bắt đầu đáng thuê. Thử tăng lương: người thứ tư không còn đáng thuê nữa. Khi nhiều tiệm cùng tranh người giỏi thì lương bị đẩy lên gần phần người đó làm ra, vì tiệm nào trả thấp quá sẽ mất người sang tiệm khác.</p>
+
+  <h2>Sao cô Hạnh không mua bánh của Tú từng ổ?</h2>
+  <p>Cô Hạnh có thể làm theo kiểu đổi thẳng: Tú tự mua bột, nướng xong bán cho cô Hạnh mỗi ổ một giá. Lan mua lại từ cô Hạnh để bán, Minh mua của Lan để chở đi. Mỗi bước là một lần mặc cả. Ổ cháy thì ai chịu? Lò hỏng giữa trưa thì ai trả? Ngày nào cũng phải thỏa thuận lại từ đầu.</p>
+  <p>Năm 1937, nhà kinh tế người Anh Ronald Coase (Nobel 1991) hỏi: nếu chợ tốt như vậy thì sao vẫn có công ty, nơi người ta làm theo lời chủ chứ không mua bán với nhau? Ông trả lời: vì mỗi lần dùng chợ đều tốn. Công sức và thời gian bỏ ra để đổi được với nhau, từ tìm người, mặc cả, thỏa thuận tới kiểm xem bên kia làm đúng chưa, gọi là <strong id="kn-chi-phi-giao-dich">chi phí giao dịch</strong> <em class="tn">(transaction costs)</em>. Hợp đồng lương gộp hàng trăm lần mặc cả nhỏ thành một lần: “làm theo việc tiệm cần, mỗi ngày 300 nghìn”.</p>
+  <p>Hợp đồng đó còn chia lại rủi ro. Ngày mưa tiệm chỉ bán 150 ổ, còn 1,2 triệu, trả lương ba người xong cô Hạnh còn 300 nghìn. Ngày lễ bán 350 ổ, cô Hạnh còn 1,9 triệu. Lương của Lan thì hai ngày như nhau. Nhà kinh tế Frank Knight (1921) gọi phần lời lỗ bấp bênh này là phần thưởng của người chịu rủi ro: người làm nhận phần chắc, người chủ nhận phần không chắc.</p>
+
+  <h2>Tiền lương chạy một vòng</h2>
+  <p>Khách mua bánh của cô Hạnh trả bằng lương họ nhận ở chỗ làm khác. Lan lấy lương mua gạo, người bán gạo lấy tiền đó trả lương người chở gạo, người chở gạo sáng hôm sau ghé tiệm mua bánh mì. Mỗi người chỉ làm một việc, nhờ <KN id="phan-cong-lao-dong">phân công lao động</KN>, và tiền chạy vòng để ai cũng đổi được với tất cả mọi người. Rau đổi cá vẫn còn đó, chỉ là chia nhỏ thành nhiều bước có tiền đứng giữa.</p>
+
+  <h2>Trả lời gọn</h2>
+  <ul class="gon">
+    <li>Lương đến từ khách: khách trả tiền cho thứ cả nhóm làm ra, chủ lấy phần đó trả lương.</li>
+    <li>Mỗi người được thuê vì phần họ làm thêm, tính ra tiền, ít nhất bằng lương của họ.</li>
+    <li>Không đổi thẳng vì người cần thứ bạn làm ra hiếm khi có thứ bạn cần, và nhiều thứ không cất được lâu.</li>
+    <li>Trong một nhóm không tách được phần của riêng ai, nên trả theo thời gian dễ hơn chia theo sản phẩm.</li>
+    <li>Một hợp đồng lương rẻ hơn hàng trăm lần mặc cả mỗi ngày (Coase).</li>
+    <li>Lương cố định chuyển rủi ro ngày ế sang người chủ; đổi lại, ngày đắt hàng phần lời thêm cũng về người chủ.</li>
+  </ul>
+
+  <div class="cau-hoi-lon">
+    <p class="nhan">Mảnh ghép thứ hai mươi sáu cho câu hỏi ngây thơ</p>
+    <p>Cô Hạnh trả người thứ ba 300 nghìn: người đó +300, cô Hạnh −300, cộng lại bằng không. Nhưng có người thứ ba, tiệm bán thêm 60 ổ, mang về 480 nghìn trước đó chưa có. Người làm được 300 nghìn, cô Hạnh giữ 180 nghìn, khách có thêm 60 ổ bánh. Còn nếu cô Hạnh thuê người thứ năm, người chỉ giúp bán thêm 160 nghìn mà vẫn nhận 300 nghìn? Tiền lương vẫn cộng trừ bằng không, nhưng tổng thứ làm ra có còn lớn hơn phần bỏ ra không?</p>
+  </div>
+
+  <details class="gap">
+    <summary>Ghi nhớ và từ khóa</summary>
+    <ul class="gon">
+      <li>Lương là đổi giờ làm lấy tiền, rồi tiền lấy thứ mình cần.</li>
+      <li>Tiền lương lấy từ tiền khách trả cho phần người làm giúp làm thêm.</li>
+      <li>Chủ thuê thêm người tới khi phần làm thêm không còn cao hơn lương.</li>
+      <li>Công ty có mặt vì một hợp đồng rẻ hơn mặc cả từng món.</li>
+    </ul>
+    <div class="bang"><table>
+      <thead><tr><th>Tiếng Việt</th><th>Tiếng Anh</th><th>Nghĩa ngắn</th></tr></thead>
+      <tbody>
+        <tr><td>Tiền lương</td><td>wage</td><td>Giá của thời gian và công sức người làm</td></tr>
+        <tr><td>Giá trị sản phẩm cận biên của lao động</td><td>value of the marginal product of labour</td><td>Phần một người làm thêm, tính ra tiền</td></tr>
+        <tr><td>Chi phí giao dịch</td><td>transaction costs</td><td>Công sức để tìm, mặc cả và thỏa thuận</td></tr>
+        <tr><td>Sản xuất theo nhóm</td><td>team production</td><td>Sản lượng chung, không tách được phần của từng người</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+  <details class="gap">
+    <summary>Tự kiểm tra (3 câu)</summary>
+    <p><strong>1.</strong> Lương một ngày 300 nghìn, mỗi ổ còn 8 nghìn. Người thứ năm giúp bán thêm 20 ổ. Có nên thuê không?</p>
+    <details class="nho-mo"><summary>Đáp án</summary><p>Không. Người đó mang về 20 × 8 = 160 nghìn, ít hơn lương 300 nghìn, nên cô Hạnh bớt 140 nghìn mỗi ngày.</p></details>
+    <p style="margin-top:1rem"><strong>2.</strong> Vì sao tiệm trả Lan theo ngày chứ không theo số ổ Lan làm ra?</p>
+    <details class="nho-mo"><summary>Đáp án</summary><p>Vì Lan không làm ra ổ nào riêng. Sản lượng là của cả nhóm (sản xuất theo nhóm), nên trả theo thời gian dễ hơn đếm phần của từng người.</p></details>
+    <p style="margin-top:1rem"><strong>3.</strong> Coase hỏi gì, và ông trả lời ra sao?</p>
+    <details class="nho-mo"><summary>Đáp án</summary><p>Nếu chợ tốt thì sao vẫn có công ty? Vì mỗi lần mua bán đều tốn chi phí giao dịch; một hợp đồng lương gộp nhiều lần mặc cả nhỏ thành một.</p></details>
+  </details>
+  <details class="gap nguon">
+    <summary>Nguồn</summary>
+    <ol>
+      <li>Ronald Coase, “The Nature of the Firm”, <em>Economica</em> 4(16), 1937, 386–405. <a href="https://doi.org/10.1111/j.1468-0335.1937.tb00002.x" target="_blank" rel="noopener">doi.org/10.1111/j.1468-0335.1937.tb00002.x</a>. Coase nhận giải Nobel kinh tế 1991.</li>
+      <li>Armen Alchian và Harold Demsetz, “Production, Information Costs, and Economic Organization”, <em>American Economic Review</em> 62(5), 1972, 777–795: sản xuất theo nhóm và vì sao cần người giám sát nhận phần còn lại.</li>
+      <li>John Bates Clark, <em>The Distribution of Wealth</em>, 1899: lương theo năng suất cận biên của lao động.</li>
+      <li>Frank Knight, <em>Risk, Uncertainty and Profit</em>, 1921: lợi nhuận là phần thưởng cho người gánh sự bấp bênh.</li>
+      <li>N. Gregory Mankiw, <em>Principles of Economics</em>, chương 2 (sơ đồ vòng chu chuyển) và chương 18 (thị trường các yếu tố sản xuất: cầu lao động và giá trị sản phẩm cận biên).</li>
+      <li>Tiệm bánh, số ổ bán thêm của từng người, giá, lương và tiền nguyên liệu là giả định để minh họa, không phải số đo của tiệm thật nào.</li>
+    </ol>
+  </details>
+
+<script is:inline>
+(function () {
+function o(id) { return document.getElementById(id); }
+function so(v, k) { return v.toLocaleString("vi-VN", { maximumFractionDigits: k == null ? 2 : k }); }
+
+/* Trò 1: trả công bằng bánh (chia đều 70 ổ) hay bằng lương. Mỗi người ba ô giống nhau. */
+var NGUOI = [
+  { ten: "Tú", viec: "nướng bánh", phan: "Tú nướng cả 280 ổ. Chia đều 70 ổ thì Tú thấy thiệt, mà lấy hết thì Lan, Minh lấy gì?" },
+  { ten: "Lan", viec: "đứng quầy", phan: "Lan không nướng ổ nào, nhưng thiếu Lan thì khách xếp hàng bỏ đi. Ổ nào là của Lan?" },
+  { ten: "Minh", viec: "chạy giao", phan: "Khách ở xa có bánh là nhờ Minh, nhưng Minh không làm ra ổ nào. Phần của Minh là bao nhiêu?" }
+];
+var mode = "banh";
+function veA() {
+  var h = "";
+  NGUOI.forEach(function (p) {
+    var dong = mode === "banh"
+      ? [["ket", "<b>Chia phần:</b> " + p.phan], ["ket", "<b>Trả tiền nhà:</b> chủ nhà cần tiền, không nhận 2.100 ổ bánh mỗi tháng."], ["ket", "<b>Để dành:</b> bánh qua một đêm là cứng, không cất được tới cuối tháng."]]
+      : [["duoc", "<b>Chia phần:</b> ghi sẵn trong thỏa thuận, 300 nghìn một ngày, không phải đếm ổ."], ["duoc", "<b>Trả tiền nhà:</b> chủ nhà nhận tiền, dù không ăn bánh mì."], ["duoc", "<b>Để dành:</b> tiền để tới cuối tháng vẫn đủ số."]];
+    h += "<div><b>" + p.ten + "</b> <span>" + p.viec + "</span><ul>" + dong.map(function (d) { return '<li class="' + d[0] + '">' + d[1] + "</li>"; }).join("") + "</ul></div>";
+  });
+  o("t26a-nguoi").innerHTML = h;
+  o("t26a-ket").innerHTML = mode === "banh"
+    ? "<b>Cả chín ô đều kẹt.</b> Ba người có bánh mà không sống được bằng bánh: không chia được phần, không trả được tiền nhà, không để dành được."
+    : "<b>Cả chín ô đều thông.</b> Mỗi ngày 280 khách trả 4,2 triệu. Tiệm trả 1,96 triệu tiền nguyên liệu, trả lương ba người 900 nghìn, cô Hạnh còn 1,34 triệu và trả tiền mặt bằng từ phần đó.";
+}
+o("t26a-chon").querySelectorAll(".chip").forEach(function (c) {
+  c.addEventListener("click", function () {
+    mode = c.getAttribute("data-m");
+    o("t26a-chon").querySelectorAll(".chip").forEach(function (d) { d.setAttribute("aria-pressed", d === c ? "true" : "false"); });
+    veA();
+  });
+});
+veA();
+
+/* Trò 2: cô Hạnh làm một mình 100 ổ; người thứ 2..6 bán thêm 80, 60, 40, 20, 10 ổ. Cột = số ổ thêm × tiền còn lại mỗi ổ (nghìn). */
+var THEM = [80, 60, 40, 20, 10], GOC = 100;
+function lay(id) { var e = o(id), v = Math.round(+e.value); v = Math.min(+e.max, Math.max(+e.min, isNaN(v) ? +e.min : v)); e.value = v; return v; }
+function veB() {
+  var n = lay("t26b-n"), l = lay("t26b-l"), c = lay("t26b-c");
+  var thue = n - 1, tong = GOC, i;
+  for (i = 0; i < thue; i++) tong += THEM[i];
+  var chu = tong * c - l * thue;
+  var vua = 0; while (vua < 5 && THEM[vua] * c >= l) vua++; /* số người thuê có lời nhất */
+  /* biểu đồ */
+  var W = 600, H = 270, L = 50, R = 16, T = 22, B = 34, maxY = Math.max(l, THEM[0] * c) * 1.15;
+  var y = function (v) { return T + (H - T - B) * (1 - v / maxY); }, bw = (W - L - R) / 5, s = "<title id=\"t26b-bd-ten\">Số tiền mỗi người thuê thêm mang về cho tiệm mỗi ngày, so với lương một ngày</title>";
+  [0, 0.5, 1].forEach(function (f) { var v = Math.round(maxY * f / 1.15 / 50) * 50; s += '<line class="luoi" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '"/><text class="truc" x="' + (L - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + v + "</text>"; });
+  THEM.forEach(function (t, k) {
+    var v = t * c, x = L + k * bw + bw * 0.18, w = bw * 0.64;
+    s += '<rect class="' + (k < thue ? "cot-thue" : "cot-bo") + '" x="' + x + '" y="' + y(v) + '" width="' + w + '" height="' + (y(0) - y(v)) + '" rx="3"/>';
+    s += '<text class="so-cot" x="' + (x + w / 2) + '" y="' + (y(v) - 6) + '" text-anchor="middle">' + v + "</text>";
+    s += '<text class="truc" x="' + (x + w / 2) + '" y="' + (H - B + 16) + '" text-anchor="middle">người thứ ' + (k + 2) + "</text>";
+  });
+  s += '<line class="duong-luong" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(l) + '" y2="' + y(l) + '"/>';
+  s += '<text class="truc" x="' + L + '" y="' + (T - 8) + '">nghìn đồng mỗi ngày</text>';
+  o("t26b-bd").innerHTML = s;
+  /* ô số và kết luận */
+  var them = thue ? THEM[thue - 1] * c : 0;
+  o("t26b-them").textContent = thue ? so(them, 0) : "–";
+  o("t26b-luong").textContent = thue ? so(l, 0) : "–";
+  o("t26b-chu").textContent = so(chu, 0);
+  var ket;
+  if (!thue) ket = "<b>Cô Hạnh làm một mình: 100 ổ, còn " + so(GOC * c, 0) + " nghìn.</b> Bấm + để thuê người đầu tiên.";
+  else if (them >= l) ket = "<b>Người thứ " + n + " mang về " + so(them, 0) + " nghìn, lương " + so(l, 0) + " nghìn: cô Hạnh giữ thêm " + so(them - l, 0) + " nghìn.</b> Lương người này lấy từ chính những ổ bánh người đó giúp bán thêm.";
+  else ket = "<b>Người thứ " + n + " chỉ mang về " + so(them, 0) + " nghìn mà lương " + so(l, 0) + " nghìn: thuê người này cô Hạnh bớt " + so(l - them, 0) + " nghìn mỗi ngày.</b> Phần thiếu phải lấy từ phần người khác làm ra.";
+  ket += " Với lương và giá này, thuê " + (vua ? "đến người thứ " + (vua + 1) : "thêm ai cũng lỗ") + " là có lời nhất.";
+  o("t26b-ket").innerHTML = ket;
+}
+o("t26b").querySelectorAll(".tru, .cong").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var e = o(b.getAttribute("data-o"));
+    e.value = +e.value + (b.classList.contains("cong") ? 1 : -1) * +e.step; veB();
+  });
+});
+["t26b-n", "t26b-l", "t26b-c"].forEach(function (id) { o(id).addEventListener("change", veB); });
+veB();
+})();
+</script>

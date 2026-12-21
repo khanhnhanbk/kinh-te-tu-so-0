@@ -456,3 +456,17 @@ strong[id^="kn-"]:target { outline: none; background: var(--vang-nen); box-shado
 .dac-tinh b { margin-left: auto; font-variant-numeric: tabular-nums; }
 .dac-tinh i.s { background: var(--bien); } .dac-tinh i.e { background: var(--vang); } .dac-tinh i.c { background: var(--muc-nhat); opacity: 0.45; }
 
+
+/* Trang 26: ba người làm ở tiệm bánh mì, trả công bằng bánh hay bằng lương */
+.nguoi-lam { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 0.6rem; font-family: var(--chu-nhan); font-size: 0.88rem; }
+.nguoi-lam > div { background: var(--giay); border-radius: 10px; padding: 0.7rem 0.8rem; }
+.nguoi-lam > div > b { font-family: var(--chu-tieu-de); font-size: 1.05rem; }
+.nguoi-lam > div > span { color: var(--muc-nhat); }
+.nguoi-lam ul { list-style: none; margin: 0.45rem 0 0; padding: 0; display: grid; gap: 0.35rem; }
+.nguoi-lam li::before { font-weight: 700; margin-right: 0.3rem; }
+.nguoi-lam li.duoc::before { content: "✓"; color: var(--bien); }
+.nguoi-lam li.ket::before { content: "✗"; color: #c0504d; }
+.bieu-do .cot-thue { fill: var(--bien); }
+.bieu-do .cot-bo { fill: var(--vien); }
+.bieu-do .duong-luong { stroke: var(--vang); stroke-width: 2.5; stroke-dasharray: 7 5; }
+.bieu-do .so-cot { font-family: var(--chu-nhan); font-size: 12px; font-weight: 600; fill: var(--muc); }
