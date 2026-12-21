@@ -40,5 +40,6 @@ Chạy ở máy: `pnpm install`, rồi `pnpm dev`. Mỗi trang là một thư m�
 | 23 | Làm thế nào để biết một sản phẩm hiếm hay không? | Hiếm so với ai | 21 |
 | 24 | Làm sao kiếm được 1.000 đô la trong 7 ngày ở TP.HCM, bằng mọi giá nhưng phải hợp pháp? | 1.000 đô trong 7 ngày | 23 |
 | 25 | Món nào mua online được, món nào phải thử tận tay? | Bấm mua hay cầm thử | 21 |
+| 26 | Lương đến từ đâu? Sao không đổi thẳng như hồi xưa, bó rau lấy con cá? | Lương từ đâu ra | 3 |
 
 Phụ lục: [Thuật ngữ](https://khanhnhanbk.github.io/kinh-te-tu-so-0/thuat-ngu/), tự gom mọi khái niệm của các trang.

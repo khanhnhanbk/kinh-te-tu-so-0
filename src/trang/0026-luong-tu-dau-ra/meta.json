@@ -1,0 +1,20 @@
+{
+  "so": 26,
+  "slug": "luong-tu-dau-ra",
+  "ten": "Lương từ đâu ra",
+  "cauHoi": "Lương đến từ đâu? Sao không đổi thẳng như hồi xưa, bó rau lấy con cá?",
+  "cha": "rau-doi-ca",
+  "danSo": null,
+  "ngay": "2026-12-21",
+  "moTa": "Lương vẫn là đổi, chỉ thêm vài bước ở giữa: giờ làm đổi lấy tiền, tiền đổi lấy gạo. Vào một tiệm bánh mì bốn người, thử trả công bằng bánh rồi bằng lương, rồi tự quyết thuê đến người thứ mấy để thấy lương lấy từ đâu.",
+  "goiY": [
+    "Vì sao cùng một việc mà lương ở thành phố cao hơn ở quê?",
+    "Máy móc làm được việc thì lương người làm có giảm không?",
+    "Tăng lương tối thiểu thì người làm có lợi hay mất việc?"
+  ],
+  "khaiNiem": [
+    { "id": "tien-luong", "ten": "Tiền lương", "en": "wage", "nghia": "Giá của lao động: số tiền người làm nhận để đổi lấy thời gian và công sức của mình, thỏa thuận trước theo giờ, ngày hay tháng chứ không đếm theo từng món làm ra." },
+    { "id": "gia-tri-san-pham-bien", "ten": "Giá trị sản phẩm cận biên của lao động", "en": "value of the marginal product of labour", "nghia": "Số tiền mà một người làm thêm mang về: phần sản lượng tăng thêm nhờ người đó, tính ra tiền. Chủ thuê thêm người cho tới khi số này không còn cao hơn lương (John Bates Clark, 1899)." },
+    { "id": "chi-phi-giao-dich", "ten": "Chi phí giao dịch", "en": "transaction costs", "nghia": "Công sức và thời gian bỏ ra để đổi được với nhau: tìm người, mặc cả, thỏa thuận và kiểm xem bên kia làm đúng chưa. Doanh nghiệp ra đời một phần vì nó gộp nhiều lần mặc cả nhỏ thành một hợp đồng (Ronald Coase, 1937; Nobel 1991)." }
+  ]
+}
